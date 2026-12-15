@@ -912,9 +912,17 @@
 
         // IMPRIMIR ACTA OFICIAL DE EXAMEN
         // IMPRIMIR ACTA OFICIAL DE EXAMEN (CON MEMBRETE INSTITUCIONAL PROFESIONAL)
+        // IMPRIMIR ACTA OFICIAL DE EXAMEN (CON EDICIÓN MANUAL DE FECHA, LOGO Y FIRMA SECRETARIO DE NOTAS)
         window.imprimirActaExamen = (idDoc) => {
             const evaluacion = window.datosExamenes.find(e => e.id === idDoc);
             if(!evaluacion) return;
+
+            const fechaOriginal = evaluacion.fechaRegistro ? evaluacion.fechaRegistro.toDate().toLocaleString('es-CO') : new Date().toLocaleString('es-CO');
+            
+            // Permite conservar la fecha automática o escribir una fecha/año manual
+            const fechaPersonalizada = prompt("Confirma o edita manualmente la FECHA Y AÑO de presentación/expedición para esta acta:", fechaOriginal);
+            if (fechaPersonalizada === null) return; // Si pulsa Cancelar, no abre impresión
+            const fechaTexto = fechaPersonalizada.trim() !== "" ? fechaPersonalizada.trim() : fechaOriginal;
 
             const puntaje = parseFloat(evaluacion.puntaje) || 0;
             const esAprobado = puntaje >= window.umbralAprobacion;
@@ -922,10 +930,11 @@
             const colorEstado = esAprobado ? '#059669' : '#dc2626';
             const fondoEstado = esAprobado ? '#ecfdf5' : '#fef2f2';
             const bordeEstado = esAprobado ? '#a7f3d0' : '#fecaca';
-            const fechaTexto = evaluacion.fechaRegistro ? evaluacion.fechaRegistro.toDate().toLocaleString('es-CO') : new Date().toLocaleString('es-CO');
             const codigoActa = idDoc.substring(0, 8).toUpperCase();
+
             const baseUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
             const logoUrl = baseUrl + 'logo-elite.png';
+            const firmaMilkarUrl = baseUrl + 'firma-milkar.jpg';
 
             const html = `
                 <html>
@@ -940,40 +949,42 @@
                         .franja-superior { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, #1f3565 0%, #2a5298 70%, #d4af37 100%); }
                         
                         /* MEMBRETE INSTITUCIONAL */
-                        .membrete { display: flex; align-items: center; justify-content: space-between; border-bottom: 2.5px solid #1f3565; padding-bottom: 14px; margin-top: 4px; gap: 16px; }
-                        .membrete-logo { width: 88px; height: 88px; object-fit: contain; flex-shrink: 0; }
+                        .membrete { display: flex; align-items: center; justify-content: space-between; border-bottom: 2.5px solid #1f3565; padding-bottom: 12px; margin-top: 4px; gap: 14px; }
+                        .membrete-logo { width: 82px; height: 82px; object-fit: contain; flex-shrink: 0; }
                         .membrete-info { flex: 1; text-align: center; }
-                        .membrete-info h1 { margin: 0; color: #1f3565; font-size: 23px; font-weight: 900; letter-spacing: 0.8px; text-transform: uppercase; }
-                        .membrete-info .lema { color: #2a5298; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; margin: 2px 0 5px 0; }
-                        .membrete-info .legal { font-size: 10.5px; color: #475569; line-height: 1.4; }
+                        .membrete-info h1 { margin: 0; color: #1f3565; font-size: 22px; font-weight: 900; letter-spacing: 0.8px; text-transform: uppercase; }
+                        .membrete-info .lema { color: #2a5298; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; margin: 2px 0 4px 0; }
+                        .membrete-info .legal { font-size: 10px; color: #475569; line-height: 1.38; }
                         .membrete-radicado { text-align: right; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; font-size: 10.5px; color: #334155; flex-shrink: 0; }
                         .membrete-radicado strong { display: block; color: #1f3565; font-size: 12px; margin-top: 2px; }
 
-                        .titulo-doc { text-align: center; margin: 18px 0 14px 0; }
-                        .titulo-doc h2 { margin: 0; font-size: 16px; color: #1f3565; text-transform: uppercase; letter-spacing: 1px; background: #eef2f7; display: inline-block; padding: 7px 22px; border-radius: 20px; border: 1px solid #cbd5e1; }
+                        .titulo-doc { text-align: center; margin: 14px 0 10px 0; }
+                        .titulo-doc h2 { margin: 0; font-size: 15px; color: #1f3565; text-transform: uppercase; letter-spacing: 1px; background: #eef2f7; display: inline-block; padding: 6px 22px; border-radius: 20px; border: 1px solid #cbd5e1; }
                         
-                        .intro-texto { font-size: 13px; color: #334155; text-align: justify; line-height: 1.55; margin-bottom: 16px; }
+                        .intro-texto { font-size: 12.5px; color: #334155; text-align: justify; line-height: 1.5; margin-bottom: 14px; }
 
                         /* RECUADRO DE CALIFICACIÓN */
-                        .score-box { background: ${fondoEstado}; border: 2px solid ${bordeEstado}; border-radius: 12px; padding: 16px 20px; text-align: center; margin-bottom: 18px; }
-                        .score { font-size: 38px; font-weight: 900; color: ${colorEstado}; line-height: 1; }
-                        .dictamen { font-weight: 800; font-size: 14px; color: ${colorEstado}; margin-top: 6px; text-transform: uppercase; letter-spacing: 1.2px; }
-                        .criterio { font-size: 11.5px; color: #64748b; margin-top: 3px; }
+                        .score-box { background: ${fondoEstado}; border: 2px solid ${bordeEstado}; border-radius: 12px; padding: 14px 18px; text-align: center; margin-bottom: 16px; }
+                        .score { font-size: 36px; font-weight: 900; color: ${colorEstado}; line-height: 1; }
+                        .dictamen { font-weight: 800; font-size: 13.5px; color: ${colorEstado}; margin-top: 5px; text-transform: uppercase; letter-spacing: 1.2px; }
+                        .criterio { font-size: 11px; color: #64748b; margin-top: 3px; }
 
                         /* TABLA DE DATOS */
-                        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 18px; }
-                        th, td { padding: 10px 14px; border: 1px solid #cbd5e1; }
-                        th { background: #f8fafc; color: #1f3565; text-align: left; width: 34%; font-weight: 700; text-transform: uppercase; font-size: 11.5px; letter-spacing: 0.4px; }
+                        table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 12px; }
+                        th, td { padding: 9px 13px; border: 1px solid #cbd5e1; }
+                        th { background: #f8fafc; color: #1f3565; text-align: left; width: 34%; font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.4px; }
                         td { color: #0f172a; font-weight: 600; }
 
-                        /* FIRMA Y PIE DE MEMBRETE */
-                        .firma-bloque { margin-top: 28px; display: flex; justify-content: space-around; text-align: center; }
-                        .firma-caja { width: 240px; }
-                        .linea-firma { border-top: 1.5px solid #1f3565; margin-bottom: 6px; }
-                        .firma-caja strong { display: block; font-size: 12px; color: #1f3565; text-transform: uppercase; }
+                        /* FIRMAS Y LIMPIEZA DE FONDO */
+                        .firma-bloque { margin-top: 10px; display: flex; justify-content: space-around; align-items: flex-end; text-align: center; }
+                        .firma-caja { width: 250px; display: flex; flex-direction: column; align-items: center; }
+                        .firma-espacio { height: 54px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 2px; }
+                        .firma-img { max-height: 52px; max-width: 210px; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.45) brightness(1.08); }
+                        .linea-firma { width: 100%; border-top: 1.5px solid #1f3565; margin-bottom: 5px; }
+                        .firma-caja strong { display: block; font-size: 11.5px; color: #1f3565; text-transform: uppercase; }
                         .firma-caja span { font-size: 10.5px; color: #64748b; font-weight: 600; }
 
-                        .footer-membrete { margin-top: 22px; border-top: 2px solid #1f3565; padding-top: 10px; text-align: center; font-size: 10.5px; color: #475569; line-height: 1.45; }
+                        .footer-membrete { margin-top: 14px; border-top: 2px solid #1f3565; padding-top: 8px; text-align: center; font-size: 10px; color: #475569; line-height: 1.4; }
                         .footer-membrete strong { color: #1f3565; }
                     </style>
                 </head>
@@ -1003,7 +1014,7 @@
                             </div>
 
                             <p class="intro-texto">
-                                La Dirección Académica y el Sistema Institucional de Evaluación del <strong>Instituto Técnico Élite</strong> hacen constar que el(la) estudiante/profesional relacionado(a) a continuación presentó y culminó su evaluación de competencias académicas en la plataforma institucional, obteniendo los siguientes resultados oficiales:
+                                En cumplimiento de lo dispuesto en la Ley 115 de 1994, el Decreto Único Reglamentario 1075 de 2015 y el Sistema Institucional de Evaluación (SIEE), la Dirección Académica del <strong>Instituto Técnico Élite</strong> hace constar que el(la) estudiante/profesional relacionado(a) a continuación presentó y culminó su evaluación de competencias académicas en la plataforma institucional, obteniendo los siguientes resultados oficiales:
                             </p>
 
                             <div class="score-box">
@@ -1025,27 +1036,31 @@
                         <div>
                             <div class="firma-bloque">
                                 <div class="firma-caja">
+                                    <div class="firma-espacio"></div>
                                     <div class="linea-firma"></div>
                                     <strong>Coordinación Académica</strong>
                                     <span>Instituto Técnico Élite</span>
                                 </div>
                                 <div class="firma-caja">
+                                    <div class="firma-espacio">
+                                        <img src="${firmaMilkarUrl}" alt="Firma Secretario de Notas" class="firma-img" onerror="this.style.display='none'">
+                                    </div>
                                     <div class="linea-firma"></div>
-                                    <strong>Registro y Control</strong>
-                                    <span>Validación Digital Institucional</span>
+                                    <strong>MILKAR DÍAZ</strong>
+                                    <span>Secretario de Notas</span>
                                 </div>
                             </div>
 
                             <div class="footer-membrete">
                                 <strong>Instituto Técnico Élite</strong> • NIT: 1063178581-2 • Web: www.institutoelite.edu.co<br>
                                 Dirección: Carrera 27 - Calle 21 - N° 113 Apto 102, Barrio San Miguel, Lorica - Córdoba • Tel: 304 577 8728 / 305 342 4943<br>
-                                <span style="font-size: 9.5px; color: #64748b;">Documento generado automáticamente el ${new Date().toLocaleString('es-CO')}</span>
+                                <span style="font-size: 9px; color: #64748b;">Documento oficial expedido el ${fechaTexto}</span>
                             </div>
                         </div>
                     </div>
                     <script>
                         window.onload = function() {
-                            setTimeout(function() { window.print(); window.close(); }, 350);
+                            setTimeout(function() { window.print(); window.close(); }, 450);
                         };
                     <\/script>
                 </body>
