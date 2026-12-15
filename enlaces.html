@@ -932,11 +932,11 @@
                 <head>
                     <title>Acta Oficial de Calificación - ${evaluacion.nombre}</title>
                     <style>
-                        @page { size: letter; margin: 14mm 16mm; }
+                        @page { size: letter; margin: 10mm 14mm; }
                         * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-                        body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; margin: 0; padding: 0; background: #fff; }
+                        html, body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; margin: 0; padding: 0; background: #fff; height: 100%; }
                         
-                        .hoja { border: 2px solid #1f3565; border-radius: 10px; padding: 26px 32px; min-height: 94vh; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+                        .hoja { border: 2px solid #1f3565; border-radius: 10px; padding: 18px 26px; height: 256mm; max-height: 256mm; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; page-break-after: avoid; break-inside: avoid; }
                         .franja-superior { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, #1f3565 0%, #2a5298 70%, #d4af37 100%); }
                         
                         /* MEMBRETE INSTITUCIONAL */
