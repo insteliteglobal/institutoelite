@@ -599,6 +599,38 @@
         </div>
     </div>
 
+    <!-- MODAL PERSONALIZADO PARA FECHA DE ACTA OFICIAL -->
+    <div class="modal-overlay" id="modalFechaActa">
+        <div class="modal-content" style="max-width: 480px;">
+            <div class="modal-header" style="background: linear-gradient(to right, #1f3565, #2a5298); color: white;">
+                <h3 style="color: white; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-calendar-check"></i> Expedición de Acta Oficial
+                </h3>
+                <button class="btn-close" onclick="cerrarModalFechaActa()" style="color: rgba(255,255,255,0.8);"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 13.5px; color: #475569; margin-bottom: 16px; line-height: 1.5;">
+                    Confirma o edita manualmente la <strong>fecha y año</strong> que aparecerán en el Acta Oficial de Calificación de <strong id="nombreEstudianteActa" style="color: #1f3565;"></strong>:
+                </p>
+                <div class="modal-form-group" style="margin-bottom: 14px;">
+                    <label style="color: #1f3565; font-weight: 700;">Seleccionar en calendario (opcional):</label>
+                    <input type="date" id="selectorCalendarioActa" onchange="sincronizarCalendarioActa(this.value)" style="cursor: pointer;">
+                </div>
+                <div class="modal-form-group" style="margin-bottom: 6px;">
+                    <label style="color: #1f3565; font-weight: 700;">Texto exacto de Fecha y Año en el Acta:</label>
+                    <input type="text" id="inputFechaActaManual" placeholder="Ej: 14/12/2026, 4:20:52 p. m. o 14 de diciembre de 2026" style="font-weight: 600;">
+                </div>
+                <small style="color: #64748b; font-size: 11.5px;">Puedes escribir cualquier formato de fecha o año directamente en el recuadro.</small>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancelar" onclick="cerrarModalFechaActa()">Cancelar</button>
+                <button class="btn-guardar" onclick="confirmarImpresionActa()" style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-print"></i> Generar e Imprimir Acta
+                </button>
+            </div>
+        </div>
+    </div>
+
     <div id="toast"><i class="fas fa-check-circle"></i> <span>Acción realizada exitosamente</span></div>
 
     <!-- SCRIPT DE INTERFAZ -->
@@ -676,6 +708,23 @@
 
         function cerrarModalReporte() {
             document.getElementById('modalReporteExamen').classList.remove('active');
+        }
+
+        function cerrarModalFechaActa() {
+            document.getElementById('modalFechaActa').classList.remove('active');
+            window.idActaParaImprimir = null;
+        }
+
+        function sincronizarCalendarioActa(valorIso) {
+            if (!valorIso) return;
+            const partes = valorIso.split('-');
+            if (partes.length === 3) {
+                const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+                const anio = partes[0];
+                const mes = meses[parseInt(partes[1], 10) - 1];
+                const dia = parseInt(partes[2], 10);
+                document.getElementById('inputFechaActaManual').value = `${dia} de ${mes} de ${anio}`;
+            }
         }
     </script>
     
@@ -910,19 +959,38 @@
             document.getElementById('modalReporteExamen').classList.add('active');
         };
 
-        // IMPRIMIR ACTA OFICIAL DE EXAMEN
-        // IMPRIMIR ACTA OFICIAL DE EXAMEN (CON MEMBRETE INSTITUCIONAL PROFESIONAL)
-        // IMPRIMIR ACTA OFICIAL DE EXAMEN (CON EDICIÓN MANUAL DE FECHA, LOGO Y FIRMA SECRETARIO DE NOTAS)
+        // 1. ABRIR MODAL INSTITUCIONAL PARA CONFIRMAR O EDITAR FECHA
         window.imprimirActaExamen = (idDoc) => {
             const evaluacion = window.datosExamenes.find(e => e.id === idDoc);
-            if(!evaluacion) return;
+            if (!evaluacion) return;
 
-            const fechaOriginal = evaluacion.fechaRegistro ? evaluacion.fechaRegistro.toDate().toLocaleString('es-CO') : new Date().toLocaleString('es-CO');
-            
-            // Permite conservar la fecha automática o escribir una fecha/año manual
-            const fechaPersonalizada = prompt("Confirma o edita manualmente la FECHA Y AÑO de presentación/expedición para esta acta:", fechaOriginal);
-            if (fechaPersonalizada === null) return; // Si pulsa Cancelar, no abre impresión
-            const fechaTexto = fechaPersonalizada.trim() !== "" ? fechaPersonalizada.trim() : fechaOriginal;
+            const fechaOriginal = evaluacion.fechaRegistro
+                ? evaluacion.fechaRegistro.toDate().toLocaleString('es-CO')
+                : new Date().toLocaleString('es-CO');
+
+            window.idActaParaImprimir = idDoc;
+            document.getElementById('nombreEstudianteActa').innerText = evaluacion.nombre;
+            document.getElementById('inputFechaActaManual').value = fechaOriginal;
+            document.getElementById('selectorCalendarioActa').value = '';
+            document.getElementById('modalFechaActa').classList.add('active');
+        };
+
+        // 2. GENERAR E IMPRIMIR ACTA OFICIAL CON LA FECHA CONFIRMADA
+        window.confirmarImpresionActa = () => {
+            const idDoc = window.idActaParaImprimir;
+            if (!idDoc) return;
+
+            const evaluacion = window.datosExamenes.find(e => e.id === idDoc);
+            if (!evaluacion) return;
+
+            const fechaOriginal = evaluacion.fechaRegistro
+                ? evaluacion.fechaRegistro.toDate().toLocaleString('es-CO')
+                : new Date().toLocaleString('es-CO');
+
+            const inputVal = document.getElementById('inputFechaActaManual').value.trim();
+            const fechaTexto = inputVal !== "" ? inputVal : fechaOriginal;
+
+            cerrarModalFechaActa();
 
             const puntaje = parseFloat(evaluacion.puntaje) || 0;
             const esAprobado = puntaje >= window.umbralAprobacion;
