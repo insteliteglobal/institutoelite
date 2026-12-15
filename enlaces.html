@@ -911,6 +911,7 @@
         };
 
         // IMPRIMIR ACTA OFICIAL DE EXAMEN
+        // IMPRIMIR ACTA OFICIAL DE EXAMEN (CON MEMBRETE INSTITUCIONAL PROFESIONAL)
         window.imprimirActaExamen = (idDoc) => {
             const evaluacion = window.datosExamenes.find(e => e.id === idDoc);
             if(!evaluacion) return;
@@ -918,56 +919,140 @@
             const puntaje = parseFloat(evaluacion.puntaje) || 0;
             const esAprobado = puntaje >= window.umbralAprobacion;
             const estadoTexto = esAprobado ? 'APROBADO' : 'NO APROBADO';
+            const colorEstado = esAprobado ? '#059669' : '#dc2626';
+            const fondoEstado = esAprobado ? '#ecfdf5' : '#fef2f2';
+            const bordeEstado = esAprobado ? '#a7f3d0' : '#fecaca';
             const fechaTexto = evaluacion.fechaRegistro ? evaluacion.fechaRegistro.toDate().toLocaleString('es-CO') : new Date().toLocaleString('es-CO');
+            const codigoActa = idDoc.substring(0, 8).toUpperCase();
+            const baseUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+            const logoUrl = baseUrl + 'logo-elite.png';
 
             const html = `
                 <html>
                 <head>
-                    <title>Acta de Calificación - ${evaluacion.nombre}</title>
+                    <title>Acta Oficial de Calificación - ${evaluacion.nombre}</title>
                     <style>
-                        body { font-family: 'Arial', sans-serif; padding: 40px; color: #0f172a; }
-                        .header { text-align: center; border-bottom: 3px solid #1f3565; padding-bottom: 15px; margin-bottom: 25px; }
-                        .header h1 { margin: 0; color: #1f3565; font-size: 24px; text-transform: uppercase; }
-                        .header p { margin: 5px 0 0 0; color: #64748b; font-size: 14px; }
-                        .score-box { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 25px; }
-                        .score { font-size: 34px; font-weight: bold; color: ${esAprobado ? '#059669' : '#dc2626'}; }
-                        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
-                        td, th { padding: 12px; border: 1px solid #cbd5e1; }
-                        th { background: #f8fafc; text-align: left; }
-                        .footer { margin-top: 60px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 15px; }
+                        @page { size: letter; margin: 14mm 16mm; }
+                        * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+                        body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; margin: 0; padding: 0; background: #fff; }
+                        
+                        .hoja { border: 2px solid #1f3565; border-radius: 10px; padding: 26px 32px; min-height: 94vh; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+                        .franja-superior { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, #1f3565 0%, #2a5298 70%, #d4af37 100%); }
+                        
+                        /* MEMBRETE INSTITUCIONAL */
+                        .membrete { display: flex; align-items: center; justify-content: space-between; border-bottom: 2.5px solid #1f3565; padding-bottom: 14px; margin-top: 4px; gap: 16px; }
+                        .membrete-logo { width: 88px; height: 88px; object-fit: contain; flex-shrink: 0; }
+                        .membrete-info { flex: 1; text-align: center; }
+                        .membrete-info h1 { margin: 0; color: #1f3565; font-size: 23px; font-weight: 900; letter-spacing: 0.8px; text-transform: uppercase; }
+                        .membrete-info .lema { color: #2a5298; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; margin: 2px 0 5px 0; }
+                        .membrete-info .legal { font-size: 10.5px; color: #475569; line-height: 1.4; }
+                        .membrete-radicado { text-align: right; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; font-size: 10.5px; color: #334155; flex-shrink: 0; }
+                        .membrete-radicado strong { display: block; color: #1f3565; font-size: 12px; margin-top: 2px; }
+
+                        .titulo-doc { text-align: center; margin: 18px 0 14px 0; }
+                        .titulo-doc h2 { margin: 0; font-size: 16px; color: #1f3565; text-transform: uppercase; letter-spacing: 1px; background: #eef2f7; display: inline-block; padding: 7px 22px; border-radius: 20px; border: 1px solid #cbd5e1; }
+                        
+                        .intro-texto { font-size: 13px; color: #334155; text-align: justify; line-height: 1.55; margin-bottom: 16px; }
+
+                        /* RECUADRO DE CALIFICACIÓN */
+                        .score-box { background: ${fondoEstado}; border: 2px solid ${bordeEstado}; border-radius: 12px; padding: 16px 20px; text-align: center; margin-bottom: 18px; }
+                        .score { font-size: 38px; font-weight: 900; color: ${colorEstado}; line-height: 1; }
+                        .dictamen { font-weight: 800; font-size: 14px; color: ${colorEstado}; margin-top: 6px; text-transform: uppercase; letter-spacing: 1.2px; }
+                        .criterio { font-size: 11.5px; color: #64748b; margin-top: 3px; }
+
+                        /* TABLA DE DATOS */
+                        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 18px; }
+                        th, td { padding: 10px 14px; border: 1px solid #cbd5e1; }
+                        th { background: #f8fafc; color: #1f3565; text-align: left; width: 34%; font-weight: 700; text-transform: uppercase; font-size: 11.5px; letter-spacing: 0.4px; }
+                        td { color: #0f172a; font-weight: 600; }
+
+                        /* FIRMA Y PIE DE MEMBRETE */
+                        .firma-bloque { margin-top: 28px; display: flex; justify-content: space-around; text-align: center; }
+                        .firma-caja { width: 240px; }
+                        .linea-firma { border-top: 1.5px solid #1f3565; margin-bottom: 6px; }
+                        .firma-caja strong { display: block; font-size: 12px; color: #1f3565; text-transform: uppercase; }
+                        .firma-caja span { font-size: 10.5px; color: #64748b; font-weight: 600; }
+
+                        .footer-membrete { margin-top: 22px; border-top: 2px solid #1f3565; padding-top: 10px; text-align: center; font-size: 10.5px; color: #475569; line-height: 1.45; }
+                        .footer-membrete strong { color: #1f3565; }
                     </style>
                 </head>
                 <body>
-                    <div class="header">
-                        <h1>Instituto Técnico Élite</h1>
-                        <p>Acta Oficial de Calificación y Rendimiento Académico</p>
-                    </div>
+                    <div class="hoja">
+                        <div class="franja-superior"></div>
+                        <div>
+                            <div class="membrete">
+                                <img src="${logoUrl}" alt="Logo Élite" class="membrete-logo" onerror="this.style.display='none'">
+                                <div class="membrete-info">
+                                    <h1>Instituto Técnico Élite</h1>
+                                    <div class="lema">Educación que Transforma</div>
+                                    <div class="legal">
+                                        Institución de Educación para el Trabajo y el Desarrollo Humano<br>
+                                        <strong>NIT:</strong> 1063178581-2 • Licencia de Funcionamiento Res. N° 3566 del 22 de dic. de 2025<br>
+                                        Secretaría de Educación Municipal de Santa Cruz de Lorica
+                                    </div>
+                                </div>
+                                <div class="membrete-radicado">
+                                    ACTA N°
+                                    <strong>${codigoActa}</strong>
+                                </div>
+                            </div>
 
-                    <div class="score-box">
-                        <div class="score">${evaluacion.puntaje}%</div>
-                        <div style="font-weight: bold; margin-top: 5px; text-transform: uppercase; letter-spacing: 1px;">DICTAMEN OFICIAL: ${estadoTexto}</div>
-                        <small style="color: #64748b;">(Criterio mínimo requerido: ${window.umbralAprobacion}%)</small>
-                    </div>
+                            <div class="titulo-doc">
+                                <h2>Acta Oficial de Calificación y Rendimiento Académico</h2>
+                            </div>
 
-                    <table>
-                        <tr><th>Estudiante / Evaluado:</th><td>${evaluacion.nombre}</td></tr>
-                        <tr><th>Documento de Identidad:</th><td>${evaluacion.documento}</td></tr>
-                        <tr><th>Profesión / Área:</th><td>${evaluacion.profesion || 'No especificada'}</td></tr>
-                        <tr><th>Evaluación Presentada:</th><td>${evaluacion.examen}</td></tr>
-                        <tr><th>Aciertos Obtenidos:</th><td>${evaluacion.aciertos} de ${evaluacion.totalPreguntas} preguntas</td></tr>
-                        <tr><th>Fecha de Presentación:</th><td>${fechaTexto}</td></tr>
-                    </table>
+                            <p class="intro-texto">
+                                La Dirección Académica y el Sistema Institucional de Evaluación del <strong>Instituto Técnico Élite</strong> hacen constar que el(la) estudiante/profesional relacionado(a) a continuación presentó y culminó su evaluación de competencias académicas en la plataforma institucional, obteniendo los siguientes resultados oficiales:
+                            </p>
 
-                    <div class="footer">
-                        <p>Documento expedido por el Sistema Institucional de Calificación del Instituto Técnico Élite.</p>
-                        <p>Generado el: ${new Date().toLocaleString('es-CO')}</p>
+                            <div class="score-box">
+                                <div class="score">${evaluacion.puntaje}%</div>
+                                <div class="dictamen">Dictamen Oficial: ${estadoTexto}</div>
+                                <div class="criterio">Criterio mínimo institucional de aprobación: ${window.umbralAprobacion}%</div>
+                            </div>
+
+                            <table>
+                                <tr><th>Estudiante / Evaluado(a):</th><td>${evaluacion.nombre}</td></tr>
+                                <tr><th>Documento de Identidad:</th><td>${evaluacion.documento}</td></tr>
+                                <tr><th>Profesión / Área:</th><td>${evaluacion.profesion || 'No especificada'}</td></tr>
+                                <tr><th>Programa / Evaluación:</th><td>${evaluacion.examen}</td></tr>
+                                <tr><th>Aciertos Obtenidos:</th><td>${evaluacion.aciertos} de ${evaluacion.totalPreguntas} preguntas evaluadas</td></tr>
+                                <tr><th>Fecha de Presentación:</th><td>${fechaTexto}</td></tr>
+                            </table>
+                        </div>
+
+                        <div>
+                            <div class="firma-bloque">
+                                <div class="firma-caja">
+                                    <div class="linea-firma"></div>
+                                    <strong>Coordinación Académica</strong>
+                                    <span>Instituto Técnico Élite</span>
+                                </div>
+                                <div class="firma-caja">
+                                    <div class="linea-firma"></div>
+                                    <strong>Registro y Control</strong>
+                                    <span>Validación Digital Institucional</span>
+                                </div>
+                            </div>
+
+                            <div class="footer-membrete">
+                                <strong>Instituto Técnico Élite</strong> • NIT: 1063178581-2 • Web: www.institutoelite.edu.co<br>
+                                Dirección: Carrera 27 - Calle 21 - N° 113 Apto 102, Barrio San Miguel, Lorica - Córdoba • Tel: 304 577 8728 / 305 342 4943<br>
+                                <span style="font-size: 9.5px; color: #64748b;">Documento generado automáticamente el ${new Date().toLocaleString('es-CO')}</span>
+                            </div>
+                        </div>
                     </div>
-                    <script>window.onload = function() { window.print(); window.close(); }<\/script>
+                    <script>
+                        window.onload = function() {
+                            setTimeout(function() { window.print(); window.close(); }, 350);
+                        };
+                    <\/script>
                 </body>
                 </html>
             `;
 
-            const ventana = window.open('', '_blank', 'width=800,height=900');
+            const ventana = window.open('', '_blank', 'width=850,height=950');
             ventana.document.write(html);
             ventana.document.close();
         };
