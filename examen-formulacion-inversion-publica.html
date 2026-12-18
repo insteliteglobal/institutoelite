@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Final: Técnico Laboral en Formulación y Proyecto de Inversión Pública | Instituto Técnico Élite</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f3f5f8; color: #1f2a44; }
+
+        /* NAVBAR */
+        .navbar { background: #1f3565; color: white; display: flex; justify-content: space-between; align-items: center; padding: 15px 60px; position: sticky; top: 0; z-index: 1000; }
+        .logo { font-weight: 600; font-size: 18px; }
+        .navbar nav { display: flex; align-items: center; }
+        .navbar nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 15px; transition: opacity 0.3s; }
+        .navbar nav a:hover { opacity: 0.8; }
+        .btn-blanco { background: white; color: #1f3565 !important; padding: 6px 14px; border-radius: 6px; font-weight: 600; }
+        .menu-toggle { display: none; font-size: 26px; cursor: pointer; }
+
+        /* PORTADA */
+        .hero { height: 180px; background: linear-gradient(rgba(31,53,101,0.85),rgba(42,82,152,0.85)), url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80"); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 0 20px; }
+        .hero h1 { font-size: 26px; max-width: 900px; }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor { padding: 40px 20px; max-width: 950px; margin: auto; }
+        .form-evaluacion { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+
+        /* PESTAÑAS (TABS) */
+        .tab-buttons { display: flex; border-bottom: 2px solid #e0e6ed; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn { background: none; border: none; padding: 15px 20px; font-size: 15px; font-weight: 600; color: #666; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s; flex-grow: 1; text-align: center; }
+        .tab-btn:hover { color: #1f3565; background: #f8fafc; }
+        .tab-btn.active { color: #1f3565; border-bottom: 3px solid #1f3565; background: #f0f4f8; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ESTILOS DE CAMPOS Y PREGUNTAS */
+        .section-title { color: #1f3565; border-bottom: 2px solid #e0e6ed; padding-bottom: 10px; margin-bottom: 25px; margin-top: 20px; font-size: 20px; }
+        .form-group { margin-bottom: 20px; transition: all 0.3s; }
+        label.field-label { display: block; font-weight: bold; color: #333; margin-bottom: 8px; font-size: 14.5px; }
+        input[type="text"], input[type="date"] { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; transition: border-color 0.3s, box-shadow 0.3s; }
+        input[type="text"]:focus, input[type="date"]:focus { border-color: #1f3565; outline: none; box-shadow: 0 0 0 3px rgba(31,53,101,0.1); }
+
+        .question-block { background: #f9fafb; padding: 20px; border-radius: 8px; margin-bottom: 25px; border-left: 4px solid #1f3565; transition: all 0.3s; }
+        .question-text { font-weight: 600; margin-bottom: 15px; color: #1f2a44; font-size: 15.5px; line-height: 1.45; }
+        .options-group label { display: flex; align-items: flex-start; padding: 12px 14px; background: white; border: 1px solid #e0e6ed; border-radius: 6px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; font-size: 14.5px; line-height: 1.4; color: #334155; }
+        .options-group label:hover { border-color: #1f3565; background: #f0f4f8; }
+        .options-group input[type="radio"] { margin-right: 12px; margin-top: 3px; width: 18px; height: 18px; accent-color: #1f3565; flex-shrink: 0; }
+
+        /* VALIDACIÓN VISUAL */
+        .error-highlight { border-color: #dc3545 !important; box-shadow: 0 0 5px rgba(220, 53, 69, 0.4); }
+        .question-block.error-highlight { border-left: 4px solid #dc3545; background-color: #fff8f8; }
+
+        /* BOTONES */
+        .action-buttons { display: flex; justify-content: space-between; margin-top: 30px; border-top: 2px solid #e0e6ed; padding-top: 25px; }
+        .btn-nav { background: #e2e8f0; color: #1f2a44; padding: 12px 25px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .btn-nav:hover { background: #cbd5e1; }
+        .btn-enviar { background: #1f3565; color: white; padding: 15px 40px; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.3s; }
+        .btn-enviar:hover { background: #152446; box-shadow: 0 4px 10px rgba(31,53,101,0.3); }
+
+        /* WHATSAPP */
+        .whatsapp { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; }
+
+        /* MODALES */
+        .modal-overlay, .loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: opacity 0.3s; }
+        .modal-overlay { background: rgba(0,0,0,0.6); }
+        .loading-overlay { background: rgba(255,255,255,0.95); flex-direction: column; z-index: 3000; }
+        .modal-overlay.active, .loading-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box { background: white; padding: 30px; border-radius: 12px; text-align: center; max-width: 420px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: translateY(-20px); transition: transform 0.3s; }
+        .modal-overlay.active .modal-box { transform: translateY(0); }
+        .modal-icon { font-size: 50px; color: #dc3545; margin-bottom: 15px; }
+        .modal-title { color: #1f3565; font-size: 22px; margin-bottom: 10px; }
+        .modal-text { color: #555; font-size: 15px; margin-bottom: 20px; }
+        .btn-cerrar-modal { background: #1f3565; color: white; border: none; padding: 10px 25px; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #1f3565; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin-bottom: 15px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* RESULTADO FINAL */
+        #resultadoFinal { display: none; text-align: center; padding: 20px 0; }
+        .resultado-card { background: white; max-width: 650px; margin: auto; padding: 40px 30px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .nota-circulo { width: 130px; height: 130px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 800; color: white; margin: 0 auto 20px auto; }
+        .nota-aprobado { background: #10b981; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35); }
+        .nota-reprobado { background: #ef4444; box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35); }
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+            .navbar { padding: 15px 25px; }
+            .menu-toggle { display: block; }
+            .navbar nav { position: absolute; top: 65px; left: 0; width: 100%; background: #1f3565; flex-direction: column; display: none; }
+            .navbar nav a { margin: 15px 0; }
+            .navbar nav.active { display: flex; }
+            .action-buttons { flex-direction: column; gap: 15px; }
+            .btn-nav, .btn-enviar { width: 100%; justify-content: center; }
+            .hero h1 { font-size: 20px; }
+            .tab-btn { padding: 10px; font-size: 14px; width: 100%; border-bottom: 1px solid #e0e6ed; }
+            .tab-btn.active { border-bottom: 1px solid #1f3565; border-left: 4px solid #1f3565; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="modal-overlay" id="alertaModal">
+        <div class="modal-box">
+            <i class="fas fa-exclamation-circle modal-icon"></i>
+            <h3 class="modal-title">Preguntas Pendientes</h3>
+            <p class="modal-text">Hemos marcado en rojo las preguntas sin responder y nos desplazamos a la sección correspondiente.</p>
+            <button class="btn-cerrar-modal" onclick="cerrarModal()">Entendido</button>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingPdf">
+        <div class="spinner"></div>
+        <h3 style="color:#1f3565;">Procesando y Calificando Evaluación...</h3>
+        <p style="color:#666;">Guardando registro institucional en tiempo real.</p>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">Instituto Técnico Élite</div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="menu">
+            <a href="inicio.html">Inicio</a>
+            <a href="oferta-academica.html">Oferta Académica</a>
+            <a href="pagos-en-linea.html">Pagos en línea</a>
+            <a href="quienes-somos.html">Quiénes somos</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="certificados.html">Certificados</a>
+            <a class="btn-blanco" href="https://INSTITUTOELITE.q10.com/Preinscripcion">Inscribirse</a>
+            <a class="btn-blanco" href="https://institutoelite.edu.co">Inicio</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="heroSection">
+        <h1>Evaluación Final: Técnico Laboral en Formulación y Proyecto de Inversión Pública</h1>
+    </section>
+
+    <section class="contenedor">
+        <div class="form-evaluacion" id="contenedorForm">
+            <form id="evaluacionForm">
+                
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-user-graduate"></i> Datos del Estudiante / Profesional</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px;">
+                        <div class="form-group">
+                            <label class="field-label">Nombre del estudiante:</label>
+                            <input type="text" id="nombreEstudiante" required placeholder="Nombres y Apellidos">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Profesión / Área:</label>
+                            <input type="text" id="profesionEstudiante" required placeholder="Su profesión o área">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Documento de identidad:</label>
+                            <input type="text" id="documentoEstudiante" required placeholder="Ej. 1000123456">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Fecha:</label>
+                            <input type="date" id="fechaActual" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTROLES DE PESTAÑAS -->
+                <div class="tab-buttons" id="tabControls">
+                    <button type="button" class="tab-btn active" onclick="openTab(event, 'tab1')">1. Planeación, Diagnóstico y Estructuración (1-16)</button>
+                    <button type="button" class="tab-btn" onclick="openTab(event, 'tab2')">2. Evaluación, MGA Web, Sistemas DNP y Seguimiento (17-32)</button>
+                    <button type="button" class="tab-btn" onclick="openTab(event, 'tab3')">3. Casos Prácticos de Inversión Pública (33-40)</button>
+                </div>
+
+                <!-- PESTAÑA 1 -->
+                <div id="tab1" class="tab-content active">
+                    <h2 class="section-title"><i class="fas fa-landmark"></i> Parte 1: Planeación, Diagnóstico, Marco Lógico y Estructuración</h2>
+
+                    <!-- P1 -->
+                    <div class="question-block">
+                        <div class="question-text">1. En el ciclo de la inversión pública, ¿cuál es la relación lógica y secuencial entre planeación, presupuesto, proyecto, ejecución y evaluación?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P1" value="A"> A) Primero se ejecuta el gasto en campo y al finalizar el año se redacta el proyecto para justificar las facturas.</label>
+                            <label><input type="radio" name="P1" value="B" data-correct="true"> B) Los planes estratégicos definen metas y prioridades; los proyectos traducen esas metas en alternativas técnicas viables; el presupuesto asigna recursos para su ejecución y la evaluación verifica resultados e impactos.</label>
+                            <label><input type="radio" name="P1" value="C"> C) El presupuesto es independiente de los planes de desarrollo y no exige la existencia de un proyecto registrado.</label>
+                            <label><input type="radio" name="P1" value="D"> D) La evaluación únicamente se aplica a proyectos privados con ánimo de lucro.</label>
+                        </div>
+                    </div>
+
+                    <!-- P2 -->
+                    <div class="question-block">
+                        <div class="question-text">2. ¿Cuál es la función del banco de programas y proyectos de inversión pública según el ámbito nacional o territorial?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P2" value="A"> A) Otorgar créditos personales de libre inversión a contratistas del Estado.</label>
+                            <label><input type="radio" name="P2" value="B" data-correct="true"> B) Registrar, organizar y custodiar proyectos formulados y viabilizados que cumplen requisitos metodológicos, permitiendo su priorización y programación presupuestal.</label>
+                            <label><input type="radio" name="P2" value="C"> C) Reemplazar al concejo municipal o al congreso en la aprobación de impuestos.</label>
+                            <label><input type="radio" name="P2" value="D"> D) Archivar únicamente facturas de servicios públicos de las alcaldías.</label>
+                        </div>
+                    </div>
+
+                    <!-- P3 -->
+                    <div class="question-block">
+                        <div class="question-text">3. Al relacionar una necesidad comunitaria con un proyecto de inversión pública, ¿qué condición debe cumplirse respecto a la competencia institucional?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P3" value="A"> A) Cualquier entidad pública puede financiar cualquier necesidad sin importar sus funciones legales.</label>
+                            <label><input type="radio" name="P3" value="B" data-correct="true"> B) La iniciativa debe estar alineada con las metas del plan de desarrollo vigente y corresponder legalmente a las competencias del actor institucional que la formula y ejecuta.</label>
+                            <label><input type="radio" name="P3" value="C"> C) Basta con que la necesidad sea publicada en redes sociales para asignar presupuesto de inversión.</label>
+                            <label><input type="radio" name="P3" value="D"> D) La competencia se define exclusivamente por el valor económico del contrato.</label>
+                        </div>
+                    </div>
+
+                    <!-- P4 -->
+                    <div class="question-block">
+                        <div class="question-text">4. ¿Qué caracteriza a la etapa de preinversión dentro del ciclo de un proyecto de inversión pública?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P4" value="A"> A) La entrega definitiva de la obra terminada a la comunidad y su mantenimiento anual.</label>
+                            <label><input type="radio" name="P4" value="B" data-correct="true"> B) Comprende la identificación del problema, la preparación de alternativas, la evaluación ex ante y la decisión de viabilidad antes de comprometer recursos de ejecución.</label>
+                            <label><input type="radio" name="P4" value="C"> C) La liquidación contable de los contratos de interventoría.</label>
+                            <label><input type="radio" name="P4" value="D"> D) La recaudación de impuestos prediales en el municipio.</label>
+                        </div>
+                    </div>
+
+                    <!-- P5 -->
+                    <div class="question-block">
+                        <div class="question-text">5. En un diagnóstico verificable de inversión pública, ¿por qué es indispensable delimitar población, territorio, magnitud y línea base con evidencia?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P5" value="A"> A) Para extender el número de páginas del documento aunque los datos no sean reales.</label>
+                            <label><input type="radio" name="P5" value="B" data-correct="true"> B) Porque permite cuantificar el punto de partida del problema, focalizar correctamente a los beneficiarios y medir posteriormente si la intervención generó el cambio esperado.</label>
+                            <label><input type="radio" name="P5" value="C"> C) Porque la línea base solo sirve para calcular las comisiones bancarias.</label>
+                            <label><input type="radio" name="P5" value="D"> D) Para evitar realizar consultas a las comunidades afectadas.</label>
+                        </div>
+                    </div>
+
+                    <!-- P6 -->
+                    <div class="question-block">
+                        <div class="question-text">6. En la metodología de Marco Lógico, ¿cuál es la regla técnica correcta para redactar el "problema central" en un árbol de problemas?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P6" value="A"> A) Expresarlo como la ausencia de una solución específica, por ejemplo: "Falta de un puente nuevo".</label>
+                            <label><input type="radio" name="P6" value="B" data-correct="true"> B) Formularlo como una situación negativa existente que afecta a una población delimitada, sin anticipar una solución única ni confundirlo con una de sus causas o efectos.</label>
+                            <label><input type="radio" name="P6" value="C"> C) Redactarlo como un objetivo positivo en verbo infinitivo.</label>
+                            <label><input type="radio" name="P6" value="D"> D) Combinar tres problemas distintos de diferentes sectores en un solo enunciado.</label>
+                        </div>
+                    </div>
+
+                    <!-- P7 -->
+                    <div class="question-block">
+                        <div class="question-text">7. Al transformar el árbol de problemas en árbol de objetivos, las "causas directas" y los "efectos" se convierten respectivamente en:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P7" value="A"> A) Presupuestos e impuestos.</label>
+                            <label><input type="radio" name="P7" value="B" data-correct="true"> B) Medios (objetivos específicos/componentes) y fines (impactos esperados), manteniendo una relación causal comprobable y coherente.</label>
+                            <label><input type="radio" name="P7" value="C"> C) Riesgos externos y sanciones fiscales.</label>
+                            <label><input type="radio" name="P7" value="D"> D) Contratos de suministro y actas de liquidación.</label>
+                        </div>
+                    </div>
+
+                    <!-- P8 -->
+                    <div class="question-block">
+                        <div class="question-text">8. ¿Cuál es el propósito del análisis de actores (participantes) en la identificación de un proyecto público?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P8" value="A"> A) Excluir a los grupos con opiniones distintas para agilizar el trámite.</label>
+                            <label><input type="radio" name="P8" value="B" data-correct="true"> B) Identificar a las entidades, comunidades y grupos interesados, comprender sus intereses, posición y capacidad de influencia, y definir estrategias de participación y gestión de conflictos.</label>
+                            <label><input type="radio" name="P8" value="C"> C) Asignar el contrato directamente al actor con mayor influencia política.</label>
+                            <label><input type="radio" name="P8" value="D"> D) Reemplazar los estudios técnicos de ingeniería por encuestas informales.</label>
+                        </div>
+                    </div>
+
+                    <!-- P9 -->
+                    <div class="question-block">
+                        <div class="question-text">9. En el marco lógico, las alternativas de solución se derivan principalmente de:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P9" value="A"> A) La copia literal de proyectos ejecutados en otro país sin análisis de contexto.</label>
+                            <label><input type="radio" name="P9" value="B" data-correct="true"> B) El análisis de los medios del árbol de objetivos, combinando acciones viables, complementarias y mutuamente excluyentes que atiendan las causas del problema.</label>
+                            <label><input type="radio" name="P9" value="C"> C) Los efectos negativos más visibles del problema central.</label>
+                            <label><input type="radio" name="P9" value="D"> D) El presupuesto disponible únicamente para viáticos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P10 -->
+                    <div class="question-block">
+                        <div class="question-text">10. En la preparación y estructuración de una alternativa, ¿qué representa la cadena de valor (insumos, actividades, productos y resultados)?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P10" value="A"> A) El listado de proveedores comerciales inscritos en cámara de comercio.</label>
+                            <label><input type="radio" name="P10" value="B" data-correct="true"> B) La secuencia articulada mediante la cual los insumos permiten ejecutar actividades que generan bienes o servicios (productos) orientados a lograr un cambio o resultado en la población beneficiaria.</label>
+                            <label><input type="radio" name="P10" value="C"> C) La estructura salarial de la planta administrativa permanente.</label>
+                            <label><input type="radio" name="P10" value="D"> D) El calendario de vacaciones de los servidores públicos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P11 -->
+                    <div class="question-block">
+                        <div class="question-text">11. Al estimar costos y fuentes de financiación en la estructuración del proyecto, una "memoria de cálculo" rigurosa garantiza:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P11" value="A"> A) Que el presupuesto pueda modificarse arbitrariamente sin soportes técnicos.</label>
+                            <label><input type="radio" name="P11" value="B" data-correct="true"> B) Que cada costo esté sustentado en cantidades, unidades, precios unitarios de referencia y cotizaciones verificables, asegurando trazabilidad y coherencia con el cronograma.</label>
+                            <label><input type="radio" name="P11" value="C"> C) Que no sea necesario identificar la fuente de financiación de cada actividad.</label>
+                            <label><input type="radio" name="P11" value="D"> D) Que el proyecto omita los costos de administración, interventoría o mitigación ambiental.</label>
+                        </div>
+                    </div>
+
+                    <!-- P12 -->
+                    <div class="question-block">
+                        <div class="question-text">12. ¿Cuál es la diferencia entre "población de referencia", "población afectada" y "población objetivo" en la preparación de un proyecto?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P12" value="A"> A) Son sinónimos exactos que siempre deben tener el mismo número de habitantes.</label>
+                            <label><input type="radio" name="P12" value="B" data-correct="true"> B) La de referencia es la población total del área estudiada; la afectada es la que padece el problema; y la objetivo es el subgrupo que será atendido directamente por el proyecto según metas y recursos.</label>
+                            <label><input type="radio" name="P12" value="C"> C) La población objetivo incluye exclusivamente a los funcionarios ejecutores.</label>
+                            <label><input type="radio" name="P12" value="D"> D) La población afectada corresponde solo a habitantes de otros municipios.</label>
+                        </div>
+                    </div>
+
+                    <!-- P13 -->
+                    <div class="question-block">
+                        <div class="question-text">13. En la etapa de preparación técnica, ¿qué se analiza en el estudio de "localización" y "sostenibilidad"?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P13" value="A"> A) Únicamente el color de la fachada de las instalaciones proyectadas.</label>
+                            <label><input type="radio" name="P13" value="B" data-correct="true"> B) La ubicación óptima considerando accesibilidad, uso del suelo y riesgos ambientales, junto con la capacidad institucional y financiera para operar y mantener el servicio después de terminada la inversión.</label>
+                            <label><input type="radio" name="P13" value="C"> C) Exclusivamente la preferencia personal del alcalde saliente.</label>
+                            <label><input type="radio" name="P13" value="D"> D) La duración de la garantía comercial de los computadores de oficina.</label>
+                        </div>
+                    </div>
+
+                    <!-- P14 -->
+                    <div class="question-block">
+                        <div class="question-text">14. ¿Qué papel cumple la identificación de riesgos y responsabilidades en la estructuración de un proyecto de inversión pública?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P14" value="A"> A) Impedir que el proyecto se ejecute ante cualquier incertidumbre menor.</label>
+                            <label><input type="radio" name="P14" value="B" data-correct="true"> B) Anticipar eventos técnicos, ambientales, institucionales o financieros que puedan afectar metas o costos, definiendo probabilidad, impacto, medidas de mitigación y responsable asignado.</label>
+                            <label><input type="radio" name="P14" value="C"> C) Trasladar toda la responsabilidad legal a la comunidad beneficiaria.</label>
+                            <label><input type="radio" name="P14" value="D"> D) Sustituir el cronograma de actividades por una lista de deseos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P15 -->
+                    <div class="question-block">
+                        <div class="question-text">15. En el diseño de cronogramas para un proyecto público, ¿por qué las actividades deben vincularse directamente con los productos y metas?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P15" value="A"> A) Para distribuir los pagos de manera igualitaria sin importar el avance real.</label>
+                            <label><input type="radio" name="P15" value="B" data-correct="true"> B) Para establecer secuencias lógicas, dependencias, hitos verificables y tiempos realistas que permitan controlar el cumplimiento físico y financiero durante la ejecución.</label>
+                            <label><input type="radio" name="P15" value="C"> C) Para ocultar posibles retrasos frente a los entes de control.</label>
+                            <label><input type="radio" name="P15" value="D"> D) Porque los cronogramas solo se utilizan en proyectos privados de construcción.</label>
+                        </div>
+                    </div>
+
+                    <!-- P16 -->
+                    <div class="question-block">
+                        <div class="question-text">16. Cuando un proyecto de inversión pública incorpora un análisis ambiental y de gestión del riesgo de desastres en su estructuración, el objetivo central es:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P16" value="A"> A) Cumplir un trámite formal de copia y pega sin visitar el predio.</label>
+                            <label><input type="radio" name="P16" value="B" data-correct="true"> B) Prevenir, mitigar o compensar impactos negativos sobre el entorno y reducir la vulnerabilidad física y social de la infraestructura y los beneficiarios frente a amenazas.</label>
+                            <label><input type="radio" name="P16" value="C"> C) Aumentar artificialmente el valor del proyecto sin justificación técnica.</label>
+                            <label><input type="radio" name="P16" value="D"> D) Eximir al ejecutor de obtener licencias o permisos ambientales obligatorios.</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <div></div>
+                        <button type="button" class="btn-nav" onclick="irA('tab2')">Siguiente: Evaluación, MGA y Seguimiento <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 2 -->
+                <div id="tab2" class="tab-content">
+                    <h2 class="section-title"><i class="fas fa-chart-line"></i> Parte 2: Evaluación Ex Ante, MGA Web, Sistemas DNP y Seguimiento</h2>
+
+                    <!-- P17 -->
+                    <div class="question-block">
+                        <div class="question-text">17. En la evaluación ex ante de proyectos de inversión pública, ¿qué distingue a la evaluación económica y social frente a la evaluación financiera privada?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P17" value="A"> A) La evaluación social solo analiza las utilidades monetarias para los socios inversionistas.</label>
+                            <label><input type="radio" name="P17" value="B" data-correct="true"> B) La evaluación financiera mide flujos a precios de mercado para el ejecutor; la económica y social valora beneficios y costos para toda la sociedad usando precios sombra (razones precio cuenta) y externalidades.</label>
+                            <label><input type="radio" name="P17" value="C"> C) La evaluación financiera no utiliza indicadores de rentabilidad ni tasa de descuento.</label>
+                            <label><input type="radio" name="P17" value="D"> D) Ambas evaluaciones prohíben considerar el bienestar de la población vulnerable.</label>
+                        </div>
+                    </div>
+
+                    <!-- P18 -->
+                    <div class="question-block">
+                        <div class="question-text">18. En un análisis de rentabilidad de un proyecto, si el Valor Presente Neto (VPN) es mayor que cero (VPN &gt; 0) a la tasa de descuento correspondiente, esto indica que:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P18" value="A"> A) El proyecto destruye valor y debe descartarse inmediatamente.</label>
+                            <label><input type="radio" name="P18" value="B" data-correct="true"> B) Los beneficios actualizados superan a los costos actualizados, generando valor neto positivo bajo los supuestos analizados.</label>
+                            <label><input type="radio" name="P18" value="C"> C) El proyecto no requiere presupuesto ni cronograma de ejecución.</label>
+                            <label><input type="radio" name="P18" value="D"> D) Los costos son infinitamente mayores que los beneficios esperados.</label>
+                        </div>
+                    </div>
+
+                    <!-- P19 -->
+                    <div class="question-block">
+                        <div class="question-text">19. ¿Qué propósito cumple el "análisis de sensibilidad" en la evaluación ex ante de un proyecto de inversión?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P19" value="A"> A) Evaluar el clima organizacional de las oficinas administrativas.</label>
+                            <label><input type="radio" name="P19" value="B" data-correct="true"> B) Examinar cómo cambian los indicadores de viabilidad (como VPN o relación beneficio-costo) cuando varían supuestos críticos como costos, demanda o tiempos de ejecución.</label>
+                            <label><input type="radio" name="P19" value="C"> C) Asegurar que ningún riesgo externo afecte el proyecto en el futuro.</label>
+                            <label><input type="radio" name="P19" value="D"> D) Eliminar la necesidad de justificar los precios unitarios del presupuesto.</label>
+                        </div>
+                    </div>
+
+                    <!-- P20 -->
+                    <div class="question-block">
+                        <div class="question-text">20. Al emitir un concepto formativo de viabilidad o recomendación técnica sobre una iniciativa de inversión, el formulador debe:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P20" value="A"> A) Firmar como ordenador del gasto oficial y aprobar el desembolso bancario.</label>
+                            <label><input type="radio" name="P20" value="B" data-correct="true"> B) Sustentar sus hallazgos con evidencia, indicar condiciones pendientes o supuestos y plantear una ruta de programación sin usurpar la decisión oficial de la autoridad competente.</label>
+                            <label><input type="radio" name="P20" value="C"> C) Emitir una aprobación incondicional omitiendo las falencias técnicas detectadas.</label>
+                            <label><input type="radio" name="P20" value="D"> D) Ocultar los criterios multicriterio utilizados en la valoración.</label>
+                        </div>
+                    </div>
+
+                    <!-- P21 -->
+                    <div class="question-block">
+                        <div class="question-text">21. ¿Qué es la Metodología General Ajustada (MGA Web) administrada por el Departamento Nacional de Planeación (DNP)?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P21" value="A"> A) Un portal de comercio electrónico para comprar suministros de papelería.</label>
+                            <label><input type="radio" name="P21" value="B" data-correct="true"> B) La herramienta informática estándar en Colombia para registrar de forma estructurada y trazable la identificación, preparación, evaluación y programación de proyectos de inversión pública.</label>
+                            <label><input type="radio" name="P21" value="C"> C) Una red social interna para difundir noticias municipales.</label>
+                            <label><input type="radio" name="P21" value="D"> D) Un software contable exclusivo para calcular nóminas privadas.</label>
+                        </div>
+                    </div>
+
+                    <!-- P22 -->
+                    <div class="question-block">
+                        <div class="question-text">22. Al diligenciar un proyecto en MGA Web o en un ambiente simulado equivalente, ¿qué regla de consistencia y seguridad de la información debe cumplirse?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P22" value="A"> A) Compartir las credenciales institucionales en grupos públicos para acelerar la digitación.</label>
+                            <label><input type="radio" name="P22" value="B" data-correct="true"> B) Respaldar cada campo con sustento metodológico coherente, evitar el uso de datos reservados o credenciales ajenas y llevar control de versiones frente a las observaciones.</label>
+                            <label><input type="radio" name="P22" value="C"> C) Digitar cifras aleatorias en costos para completar los campos obligatorios y corregirlas después de contratar.</label>
+                            <label><input type="radio" name="P22" value="D"> D) Omitir la vinculación de indicadores de producto y de gestión.</label>
+                        </div>
+                    </div>
+
+                    <!-- P23 -->
+                    <div class="question-block">
+                        <div class="question-text">23. En la plataforma MGA Web, la consistencia entre las cadenas de valor exige que:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P23" value="A"> A) Los productos sean totalmente ajenos a los objetivos específicos formulados.</label>
+                            <label><input type="radio" name="P23" value="B" data-correct="true"> B) Cada objetivo específico tenga asociados productos del catálogo sectorial, actividades con costos coherentes e indicadores medibles alineados con la meta del proyecto.</label>
+                            <label><input type="radio" name="P23" value="C"> C) Todas las actividades tengan el mismo costo exacto sin relación con sus insumos.</label>
+                            <label><input type="radio" name="P23" value="D"> D) Se dejen en blanco las fuentes de financiación del horizonte de inversión.</label>
+                        </div>
+                    </div>
+
+                    <!-- P24 -->
+                    <div class="question-block">
+                        <div class="question-text">24. ¿Cuál es la finalidad principal del Sistema Unificado de Inversiones y Finanzas Públicas (SUIFP)?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P24" value="A"> A) Liquidar impuestos de renta de personas naturales.</label>
+                            <label><input type="radio" name="P24" value="B" data-correct="true"> B) Integrar el registro, la viabilización, la programación presupuestal y la trazabilidad de los proyectos de inversión pública en el marco del ciclo de inversión del Estado.</label>
+                            <label><input type="radio" name="P24" value="C"> C) Reemplazar los bancos territoriales de alimentos.</label>
+                            <label><input type="radio" name="P24" value="D"> D) Administrar únicamente historias clínicas de hospitales públicos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P25 -->
+                    <div class="question-block">
+                        <div class="question-text">25. Dentro del ecosistema de sistemas de inversión del DNP, ¿qué función cumple la Plataforma Integrada de Inversión Pública (PIIP)?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P25" value="A"> A) Gestionar la correspondencia física de las alcaldías.</label>
+                            <label><input type="radio" name="P25" value="B" data-correct="true"> B) Consolidar la gestión y el seguimiento integral de los proyectos de inversión pública, facilitando la interoperabilidad, el control de estados y el monitoreo de avances físicos y financieros.</label>
+                            <label><input type="radio" name="P25" value="C"> C) Emitir diplomas universitarios de posgrado.</label>
+                            <label><input type="radio" name="P25" value="D"> D) Reemplazar los estudios de suelos en obras de infraestructura.</label>
+                        </div>
+                    </div>
+
+                    <!-- P26 -->
+                    <div class="question-block">
+                        <div class="question-text">26. En la gestión de un expediente de proyecto ante un banco de proyectos territorial o sistema del DNP, ¿cómo deben atenderse las observaciones técnicas?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P26" value="A"> A) Ignorando las observaciones y volviendo a enviar el mismo archivo sin cambios.</label>
+                            <label><input type="radio" name="P26" value="B" data-correct="true"> B) Mediante una matriz o respuesta trazable que documente cada ajuste realizado, actualice el soporte correspondiente, controle la versión del expediente y respete los roles de revisión.</label>
+                            <label><input type="radio" name="P26" value="C"> C) Borrando los soportes anteriores sin dejar registro histórico.</label>
+                            <label><input type="radio" name="P26" value="D"> D) Solicitando verbalmente que el revisor omita los controles documentales.</label>
+                        </div>
+                    </div>
+
+                    <!-- P27 -->
+                    <div class="question-block">
+                        <div class="question-text">27. En el seguimiento de un proyecto en ejecución, ¿qué indica un avance físico del 45 % frente a un avance financiero (pagado/ejecutado) del 85 %?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P27" value="A"> A) Una ejecución eficiente sin ninguna desviación relevante.</label>
+                            <label><input type="radio" name="P27" value="B" data-correct="true"> B) Una alerta crítica de desviación desfavorable entre recursos comprometidos y bienes o servicios realmente entregados, que exige análisis causal y acciones correctivas inmediatas.</label>
+                            <label><input type="radio" name="P27" value="C"> C) Que el proyecto ya puede cerrarse y liquidarse con éxito total.</label>
+                            <label><input type="radio" name="P27" value="D"> D) Que los indicadores de resultado ya superaron la meta final.</label>
+                        </div>
+                    </div>
+
+                    <!-- P28 -->
+                    <div class="question-block">
+                        <div class="question-text">28. En un sistema de indicadores de seguimiento, ¿cuál es la diferencia entre un "indicador de producto" y un "indicador de resultado"?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P28" value="A"> A) No existe ninguna diferencia; ambos miden exactamente las mismas facturas pagadas.</label>
+                            <label><input type="radio" name="P28" value="B" data-correct="true"> B) El indicador de producto mide los bienes o servicios entregados directamente por el proyecto (ej. aulas construidas); el de resultado mide el cambio generado en las condiciones de la población (ej. aumento en cobertura escolar).</label>
+                            <label><input type="radio" name="P28" value="C"> C) El indicador de resultado se calcula antes de redactar el problema.</label>
+                            <label><input type="radio" name="P28" value="D"> D) El indicador de producto solo aplica a proyectos de salud.</label>
+                        </div>
+                    </div>
+
+                    <!-- P29 -->
+                    <div class="question-block">
+                        <div class="question-text">29. ¿Qué elementos mínimos debe contener un informe ejecutivo de seguimiento para apoyar la toma de decisiones gerenciales?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P29" value="A"> A) Únicamente fotografías sin cifras ni fechas de corte.</label>
+                            <label><input type="radio" name="P29" value="B" data-correct="true"> B) Estado de avance físico y financiero frente a lo programado, análisis de desviaciones, alertas y riesgos actualizados, hitos pendientes, recomendaciones y límites del análisis.</label>
+                            <label><input type="radio" name="P29" value="C"> C) Solo el listado de correos electrónicos del equipo formulador.</label>
+                            <label><input type="radio" name="P29" value="D"> D) Opiniones personales sin soporte en los indicadores registrados.</label>
+                        </div>
+                    </div>
+
+                    <!-- P30 -->
+                    <div class="question-block">
+                        <div class="question-text">30. Durante el cierre de un proyecto de inversión pública, ¿qué garantiza una adecuada gestión documental del expediente?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P30" value="A"> A) Eliminar todos los borradores y soportes financieros para liberar espacio en el disco.</label>
+                            <label><input type="radio" name="P30" value="B" data-correct="true"> B) Consolidar la versión controlada final con actas de entrega, indicadores cumplidos, lecciones aprendidas, condiciones pendientes y trazabilidad lista para auditorías o evaluación ex post.</label>
+                            <label><input type="radio" name="P30" value="C"> C) Guardar los documentos únicamente en el teléfono personal del contratista.</label>
+                            <label><input type="radio" name="P30" value="D"> D) Modificar retroactivamente la línea base inicial para que coincida con los resultados obtenidos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P31 -->
+                    <div class="question-block">
+                        <div class="question-text">31. En una auditoría de calidad de un expediente integrador de inversión pública, ¿cuál de los siguientes hallazgos se considera una "inconsistencia crítica"?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P31" value="A"> A) Usar un tipo de letra diferente en la portada del anexo fotográfico.</label>
+                            <label><input type="radio" name="P31" value="B" data-correct="true"> B) Que el costo total de las actividades no coincida con la sumatoria de las fuentes de financiación ni con las metas de producto definidas en la cadena de valor.</label>
+                            <label><input type="radio" name="P31" value="C"> C) Incluir un glosario de siglas al final del documento.</label>
+                            <label><input type="radio" name="P31" value="D"> D) Numerar las tablas de manera consecutiva en formato numérico.</label>
+                        </div>
+                    </div>
+
+                    <!-- P32 -->
+                    <div class="question-block">
+                        <div class="question-text">32. Al sustentar técnicamente un proyecto formativo ante un comité evaluador, una práctica ética y profesional indispensable es:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P32" value="A"> A) Garantizar que no existe ningún riesgo posible ni supuestos por validar.</label>
+                            <label><input type="radio" name="P32" value="B" data-correct="true"> B) Defender las decisiones con base en evidencia verificable, responder objeciones con transparencia y reconocer explícitamente los límites, riesgos y condiciones pendientes del proyecto.</label>
+                            <label><input type="radio" name="P32" value="C"> C) Presentar cifras estimadas como si fueran certificaciones oficiales del DNP.</label>
+                            <label><input type="radio" name="P32" value="D"> D) Evitar mencionar la metodología utilizada en la evaluación ex ante.</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" class="btn-nav" onclick="irA('tab1')"><i class="fas fa-arrow-left"></i> Anterior</button>
+                        <button type="button" class="btn-nav" onclick="irA('tab3')">Siguiente: Casos Prácticos <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 3 -->
+                <div id="tab3" class="tab-content">
+                    <h2 class="section-title"><i class="fas fa-balance-scale"></i> Parte 3: Casos Prácticos de Formulación, Gestión y Control de Inversión Pública</h2>
+                    <p style="color: #64748b; margin-bottom: 25px;">Analice cada caso práctico aplicando criterios técnicos, metodológicos y de trazabilidad en inversión pública, y seleccione la decisión más acertada.</p>
+
+                    <!-- P33 -->
+                    <div class="question-block">
+                        <div class="question-text">33. CASO 1: Un equipo municipal formula un proyecto rural y redacta el problema central así: "Falta de construcción de un centro de acopio de plátano en la vereda El Progreso". Al revisar el expediente, ¿qué corrección metodológica debe realizarse?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P33" value="A"> A) Dejarlo igual porque indica claramente qué obra se desea contratar.</label>
+                            <label><input type="radio" name="P33" value="B" data-correct="true"> B) Reformular el problema central como una situación negativa que afecta a la población (por ejemplo: "Altas pérdidas poscosecha y bajos ingresos de los productores de plátano en la vereda El Progreso"), permitiendo evaluar más de una alternativa de solución.</label>
+                            <label><input type="radio" name="P33" value="C"> C) Eliminarlo del árbol de problemas y empezar directamente por las facturas.</label>
+                            <label><input type="radio" name="P33" value="D"> D) Escribir únicamente el valor total estimado en millones de pesos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P34 -->
+                    <div class="question-block">
+                        <div class="question-text">34. CASO 2: En la estructuración de un proyecto de mejoramiento de vías terciarias, el presupuesto incluye una partida global de "$1.200 millones para obras varias" sin cantidades de obra, precios unitarios ni memoria de cálculo. ¿Qué decisión procede en control de calidad?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P34" value="A"> A) Aprobar la partida global porque agiliza el registro en el banco de proyectos.</label>
+                            <label><input type="radio" name="P34" value="B" data-correct="true"> B) Devolver con observación crítica para que se desagregue la partida en actividades, insumos, cantidades, unidades y precios unitarios de referencia debidamente soportados en una memoria de cálculo trazable.</label>
+                            <label><input type="radio" name="P34" value="C"> C) Reducir la cifra a la mitad de forma arbitraria sin revisar los planos.</label>
+                            <label><input type="radio" name="P34" value="D"> D) Registrar la obra como un gasto de funcionamiento recurrente sin proyecto.</label>
+                        </div>
+                    </div>
+
+                    <!-- P35 -->
+                    <div class="question-block">
+                        <div class="question-text">35. CASO 3: Al comparar dos alternativas en la evaluación ex ante para dotar de agua potable a un corregimiento, la Alternativa A tiene un VPN social de $450 millones y la Alternativa B tiene un VPN social de $120 millones, pero al aplicar análisis de sensibilidad ante un aumento del 20 % en energía, el VPN de A cae a -$30 millones mientras B se mantiene en $95 millones. ¿Cuál es el análisis técnico correcto?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P35" value="A"> A) Elegir la Alternativa A sin advertencias porque en el escenario base tenía el VPN más alto.</label>
+                            <label><input type="radio" name="P35" value="B" data-correct="true"> B) Documentar que la Alternativa A es altamente sensible al costo energético y presenta riesgo de inviabilidad; ponderar la robustez y sostenibilidad de la Alternativa B junto con criterios técnicos y de riesgo antes de recomendar.</label>
+                            <label><input type="radio" name="P35" value="C"> C) Descartar el análisis de sensibilidad para que ambas alternativas parezcan igualmente seguras.</label>
+                            <label><input type="radio" name="P35" value="D"> D) Ejecutar las dos alternativas simultáneamente en el mismo predio.</label>
+                        </div>
+                    </div>
+
+                    <!-- P36 -->
+                    <div class="question-block">
+                        <div class="question-text">36. CASO 4: Un estudiante en práctica de apoyo a formulación necesita replicar un proyecto en un ambiente simulado equivalente a MGA Web. Un compañero le ofrece prestarle su usuario y contraseña oficial de una entidad pública para cargar datos reales de beneficiarios. ¿Cuál debe ser la actuación ética y técnica?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P36" value="A"> A) Aceptar las credenciales para que el ejercicio formativo sea más realista.</label>
+                            <label><input type="radio" name="P36" value="B" data-correct="true"> B) Rechazar el uso de credenciales ajenas y datos reales reservados; trabajar exclusivamente en el ambiente simulado autorizado con datos anonimizados o ficticios debidamente documentados.</label>
+                            <label><input type="radio" name="P36" value="C"> C) Subir únicamente los números de cédula de los beneficiarios sin sus nombres.</label>
+                            <label><input type="radio" name="P36" value="D"> D) Registrar el proyecto real como borrador y enviarlo a viabilización oficial sin autorización.</label>
+                        </div>
+                    </div>
+
+                    <!-- P37 -->
+                    <div class="question-block">
+                        <div class="question-text">37. CASO 5: Un proyecto territorial recibe tres observaciones formales en el banco de proyectos: inconsistencia en la línea base, ausencia de certificado de uso del suelo y error en la suma de la vigencia 2027. ¿Cómo debe organizarse la respuesta para garantizar trazabilidad?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P37" value="A"> A) Responder en un correo breve diciendo "ya todo quedó listo" sin adjuntar soportes.</label>
+                            <label><input type="radio" name="P37" value="B" data-correct="true"> B) Generar una nueva versión controlada del expediente acompañada de un cuadro de respuesta a observaciones que detalle cada hallazgo, el ajuste exacto efectuado, la evidencia adjunta y el responsable de la verificación.</label>
+                            <label><input type="radio" name="P37" value="C"> C) Corregir únicamente la suma matemática y omitir el certificado de uso del suelo.</label>
+                            <label><input type="radio" name="P37" value="D"> D) Crear un proyecto nuevo con otro nombre para evitar responder las observaciones previas.</label>
+                        </div>
+                    </div>
+
+                    <!-- P38 -->
+                    <div class="question-block">
+                        <div class="question-text">38. CASO 6: A los cuatro meses de ejecución de un proyecto de dotación tecnológica escolar, el seguimiento reporta 30 % de avance físico frente a 60 % programado, debido a retrasos en la entrega del proveedor y a que la sala eléctrica no está adecuada. ¿Qué debe contener el informe ejecutivo de seguimiento?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P38" value="A"> A) Reportar 60 % de avance físico para evitar alarmar a la dirección.</label>
+                            <label><input type="radio" name="P38" value="B" data-correct="true"> B) Registrar el retraso real (-30 puntos porcentuales), explicar las causas raíz (proveedor e infraestructura eléctrica), actualizar el mapa de riesgos, proponer un plan de choque con responsables y fechas, y escalar decisiones pendientes.</label>
+                            <label><input type="radio" name="P38" value="C"> C) Omitir el problema de la adecuación eléctrica hasta que lleguen los equipos.</label>
+                            <label><input type="radio" name="P38" value="D"> D) Cambiar la meta original del cronograma para que el 30 % aparezca como cumplido.</label>
+                        </div>
+                    </div>
+
+                    <!-- P39 -->
+                    <div class="question-block">
+                        <div class="question-text">39. CASO 7: En el diseño de una iniciativa de saneamiento básico, el equipo identifica que los beneficios no se mantendrán si la comunidad no cuenta con una junta administradora capacitada para la operación y mantenimiento. ¿Dónde y cómo debe integrarse este hallazgo?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P39" value="A"> A) Ignorarlo porque la operación futura no hace parte de la sostenibilidad del proyecto.</label>
+                            <label><input type="radio" name="P39" value="B" data-correct="true"> B) En el componente de sostenibilidad institucional y social, incorporando un producto o actividad específica de fortalecimiento comunitario con costos, metas, indicadores y esquema de mantenimiento posinversión.</label>
+                            <label><input type="radio" name="P39" value="C"> C) Solo como una nota informal al margen del último folio del expediente.</label>
+                            <label><input type="radio" name="P39" value="D"> D) Trasladando la obra a un sector económico diferente sin relación con el agua potable.</label>
+                        </div>
+                    </div>
+
+                    <!-- P40 -->
+                    <div class="question-block">
+                        <div class="question-text">40. CASO 8: Un técnico laboral consolida su expediente integrador de inversión pública y descubre al hacer la auditoría final que la población objetivo declarada en el diagnóstico es de 1.500 personas, pero las metas de los productos y el presupuesto solo alcanzan para atender a 900. ¿Cuál es la decisión técnica correcta antes de sustentar el proyecto?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P40" value="A"> A) Dejar ambas cifras distintas esperando que el jurado no note la diferencia.</label>
+                            <label><input type="radio" name="P40" value="B" data-correct="true"> B) Corregir la inconsistencia crítica antes de la entrega: o se ajusta la población objetivo focalizada a 900 beneficiarios con criterios técnicos claros y se documenta la brecha restante, o se amplía el alcance y el presupuesto con sustento en fuentes verificables.</label>
+                            <label><input type="radio" name="P40" value="C"> C) Borrar la sección de metas de producto del expediente.</label>
+                            <label><input type="radio" name="P40" value="D"> D) Prometer en la sustentación que se atenderá a las 1.500 personas con el mismo presupuesto sin ajustar las cantidades.</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" class="btn-nav" onclick="irA('tab2')"><i class="fas fa-arrow-left"></i> Anterior</button>
+                        <button type="button" class="btn-enviar" onclick="procesarYCalificar()">
+                            <i class="fas fa-paper-plane"></i> Finalizar y Calificar
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- RESULTADO FINAL OCULTO -->
+        <div id="resultadoFinal">
+            <div class="resultado-card">
+                <div id="iconoNota" class="nota-circulo"></div>
+                <h2 style="color: #1f3565; margin-bottom: 12px; font-size: 26px;" id="tituloResultado"></h2>
+                <p style="color: #475569; font-size: 17px; margin-bottom: 25px; line-height: 1.5;" id="detalleResultado"></p>
+                
+                <div style="background: #f8fafc; border-left: 4px solid #1f3565; padding: 16px 20px; border-radius: 6px; font-size: 14.5px; text-align: left; color: #334155; margin-bottom: 30px;">
+                    <i class="fas fa-check-circle" style="color: #10b981; margin-right: 6px;"></i>
+                    Los resultados y el reporte detallado de aciertos fueron guardados en el sistema institucional.
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/573045778728" class="whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script>
+        document.getElementById('fechaActual').valueAsDate = new Date();
+
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("active");
+        }
+
+        function openTab(evt, tabId) {
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            window.scrollTo({ top: document.getElementById('contenedorForm').offsetTop - 60, behavior: 'smooth' });
+        }
+
+        function irA(tabId) {
+            let index = tabId === 'tab1' ? 0 : tabId === 'tab2' ? 1 : 2;
+            document.querySelectorAll('.tab-btn')[index].click();
+        }
+
+        function cerrarModal() {
+            document.getElementById("alertaModal").classList.remove("active");
+        }
+    </script>
+
+    <!-- FIREBASE Y CALIFICACIÓN AUTOMÁTICA -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB_p4Ha6LhDneiqxu-HLFt9G8BRnszH1ho",
+            authDomain: "elite-matriculas.firebaseapp.com",
+            projectId: "elite-matriculas",
+            storageBucket: "elite-matriculas.firebasestorage.app",
+            messagingSenderId: "836674120343",
+            appId: "1:836674120343:web:c4ae124456a764045b97d2"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const NOTA_APROBATORIA = 70;
+        const TOTAL_PREGUNTAS = 40;
+
+        window.procesarYCalificar = async function() {
+            const nombre = document.getElementById('nombreEstudiante').value.trim();
+            const profesion = document.getElementById('profesionEstudiante').value.trim();
+            const documento = document.getElementById('documentoEstudiante').value.trim();
+
+            if (!nombre || !profesion || !documento) {
+                alert("Por favor complete sus datos personales (Nombre, Profesión/Área y Documento).");
+                window.scrollTo({ top: document.getElementById('contenedorForm').offsetTop - 60, behavior: 'smooth' });
+                return;
+            }
+
+            let esValido = true;
+            let primerIncompleto = null;
+            document.querySelectorAll('.error-highlight').forEach(el => el.classList.remove('error-highlight'));
+
+            document.querySelectorAll('.question-block').forEach((block) => {
+                const seleccion = block.querySelector('input[type="radio"]:checked');
+                if (!seleccion) {
+                    esValido = false;
+                    block.classList.add('error-highlight');
+                    if (!primerIncompleto) primerIncompleto = block;
+                }
+            });
+
+            if (!esValido) {
+                const tabPadre = primerIncompleto.closest('.tab-content');
+                if (tabPadre && !tabPadre.classList.contains('active')) {
+                    const tabId = tabPadre.id;
+                    const index = tabId === 'tab1' ? 0 : tabId === 'tab2' ? 1 : 2;
+                    document.querySelectorAll('.tab-btn')[index].click();
+                }
+
+                document.getElementById('alertaModal').classList.add('active');
+                setTimeout(() => {
+                    primerIncompleto.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 400);
+                return;
+            }
+
+            document.getElementById('loadingPdf').classList.add('active');
+
+            let correctas = 0;
+            let reporte = [];
+
+            document.querySelectorAll('.question-block').forEach((block, idx) => {
+                const textoPregunta = block.querySelector('.question-text').innerText;
+                const radioSeleccionado = block.querySelector('input[type="radio"]:checked');
+                const esCorrecta = radioSeleccionado.hasAttribute('data-correct');
+
+                if (esCorrecta) correctas++;
+
+                const radioCorrecto = block.querySelector('input[type="radio"][data-correct="true"]');
+                const textoDado = radioSeleccionado.parentElement.innerText.trim();
+                const textoCorrecto = radioCorrecto ? radioCorrecto.parentElement.innerText.trim() : '';
+
+                reporte.push({
+                    numero: idx + 1,
+                    pregunta: textoPregunta,
+                    respuestaDada: textoDado,
+                    respuestaCorrecta: textoCorrecto,
+                    esCorrecta: esCorrecta
+                });
+            });
+
+            const puntaje = Math.round((correctas / TOTAL_PREGUNTAS) * 100);
+            const estado = puntaje >= NOTA_APROBATORIA ? "Aprobado" : "No Aprobado";
+
+            const payloadExamen = {
+                origen: "Examen",
+                examen: "Técnico Laboral en Formulación y Proyecto de Inversión Pública",
+                nombre: nombre,
+                profesion: profesion,
+                documento: documento,
+                fechaRegistro: serverTimestamp(),
+                puntaje: puntaje,
+                estado: estado,
+                aciertos: correctas,
+                totalPreguntas: TOTAL_PREGUNTAS,
+                reporte: reporte
+            };
+
+            try {
+                await addDoc(collection(db, "evaluaciones"), payloadExamen);
+
+                document.getElementById('loadingPdf').classList.remove('active');
+                document.getElementById('contenedorForm').style.display = 'none';
+                document.getElementById('heroSection').style.display = 'none';
+
+                const divRes = document.getElementById('resultadoFinal');
+                const circulo = document.getElementById('iconoNota');
+                divRes.style.display = 'block';
+
+                circulo.innerText = puntaje + "%";
+                if (estado === "Aprobado") {
+                    circulo.className = "nota-circulo nota-aprobado";
+                    document.getElementById('tituloResultado').innerText = "¡Felicitaciones! Has Aprobado";
+                } else {
+                    circulo.className = "nota-circulo nota-reprobado";
+                    document.getElementById('tituloResultado').innerText = "Evaluación No Aprobada";
+                }
+
+                document.getElementById('detalleResultado').innerText = `Has obtenido ${correctas} aciertos sobre ${TOTAL_PREGUNTAS} preguntas evaluadas. La calificación mínima requerida para aprobar es ${NOTA_APROBATORIA}%.`;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                console.error("Error al guardar en Firebase:", error);
+                document.getElementById('loadingPdf').classList.remove('active');
+                alert("Hubo un inconveniente al registrar la evaluación. Por favor verifica tu conexión a internet.");
+            }
+        };
+
+        document.addEventListener('change', function(e) {
+            if(e.target.type === 'radio') {
+                e.target.closest('.question-block').classList.remove('error-highlight');
+            }
+        });
+    </script>
+</body>
+</html>

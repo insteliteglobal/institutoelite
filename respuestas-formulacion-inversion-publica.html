@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Pedagógico de Respuestas | Técnico Laboral en Formulación y Proyecto de Inversión Pública</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1f3565;
+            --secondary: #2a5298;
+            --accent: #10b981;
+            --bg-body: #f3f5f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2a44;
+            --text-muted: #5a6a85;
+            --border-color: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg-body); color: var(--text-main); line-height: 1.6; padding: 30px 15px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        .report-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 35px 30px; border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(31, 53, 101, 0.15); margin-bottom: 30px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+        .report-title h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+        .report-title p { font-size: 14px; opacity: 0.9; }
+
+        .report-badge {
+            background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(5px);
+            padding: 10px 18px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px;
+        }
+
+        .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .stat-card .num { font-size: 24px; font-weight: 800; color: var(--primary); }
+        .stat-card .lbl { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+
+        .module-header {
+            background: #eef2f7; color: var(--primary); padding: 14px 20px;
+            border-radius: 10px; font-weight: 800; font-size: 16px; margin: 35px 0 20px 0;
+            display: flex; align-items: center; gap: 10px; border-left: 5px solid var(--primary);
+        }
+
+        .item-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .item-num { display: inline-block; font-size: 12px; font-weight: 800; background: var(--primary); color: white; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; text-transform: uppercase; }
+        .item-question { font-size: 15.5px; font-weight: 700; color: var(--text-main); margin-bottom: 15px; line-height: 1.45; }
+        
+        .correct-answer-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #065f46; font-weight: 600; }
+        .correct-answer-box i { margin-top: 3px; color: var(--accent); }
+        .justification-box { background: #f8fafc; border-left: 3px solid var(--secondary); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13.5px; color: #475569; }
+        .justification-box strong { color: var(--primary); }
+
+        @media print { body { background: white; padding: 0; } .report-header { box-shadow: none; border-radius: 0; } .item-card { break-inside: avoid; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header class="report-header">
+        <div class="report-title">
+            <h1>Informe Pedagógico y Matriz de Respuestas</h1>
+            <p>Técnico Laboral en Formulación y Proyecto de Inversión Pública | Instituto Técnico Élite</p>
+        </div>
+        <div class="report-badge">
+            <i class="fas fa-check-double"></i> 40 Reactivos Calibrados
+        </div>
+    </header>
+
+    <section class="stats-bar">
+        <div class="stat-card">
+            <div class="num">40</div>
+            <div class="lbl">Preguntas Totales</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">2.5 pts</div>
+            <div class="lbl">Valor por Pregunta</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">70%</div>
+            <div class="lbl">Umbral de Aprobación (28 aciertos)</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">100%</div>
+            <div class="lbl">Opción Múltiple / Casos</div>
+        </div>
+    </section>
+
+    <div class="module-header">
+        <i class="fas fa-landmark"></i> Planeación, Diagnóstico, Marco Lógico y Estructuración (Preguntas 1 a 16)
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 1</span>
+        <div class="item-question">En el ciclo de la inversión pública, ¿cuál es la relación lógica y secuencial entre planeación, presupuesto, proyecto, ejecución y evaluación?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Los planes estratégicos definen metas y prioridades; los proyectos traducen esas metas en alternativas técnicas viables; el presupuesto asigna recursos para su ejecución y la evaluación verifica resultados e impactos.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La articulación del ciclo garantiza que cada peso presupuestado responda a metas públicas planificadas y evaluables.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 2</span>
+        <div class="item-question">¿Cuál es la función del banco de programas y proyectos de inversión pública según el ámbito nacional o territorial?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Registrar, organizar y custodiar proyectos formulados y viabilizados que cumplen requisitos metodológicos, permitiendo su priorización y programación presupuestal.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Actúa como filtro técnico y registro oficial antes de asignar recursos de inversión.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 3</span>
+        <div class="item-question">Al relacionar una necesidad comunitaria con un proyecto de inversión pública, ¿qué condición debe cumplirse respecto a la competencia institucional?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La iniciativa debe estar alineada con las metas del plan de desarrollo vigente y corresponder legalmente a las competencias del actor institucional que la formula y ejecuta.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Ninguna entidad pública puede invertir recursos fuera del marco de sus competencias y metas de desarrollo.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 4</span>
+        <div class="item-question">¿Qué caracteriza a la etapa de preinversión dentro del ciclo de un proyecto de inversión pública?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Comprende la identificación del problema, la preparación de alternativas, la evaluación ex ante y la decisión de viabilidad antes de comprometer recursos de ejecución.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Reduce el riesgo técnico, social y financiero antes de iniciar la ejecución.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 5</span>
+        <div class="item-question">En un diagnóstico verificable de inversión pública, ¿por qué es indispensable delimitar población, territorio, magnitud y línea base con evidencia?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Porque permite cuantificar el punto de partida del problema, focalizar correctamente a los beneficiarios y medir posteriormente si la intervención generó el cambio esperado.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Sin línea base ni evidencia verificable no es posible demostrar el impacto de la inversión.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 6</span>
+        <div class="item-question">En la metodología de Marco Lógico, ¿cuál es la regla técnica correcta para redactar el "problema central" en un árbol de problemas?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Formularlo como una situación negativa existente que afecta a una población delimitada, sin anticipar una solución única ni confundirlo con una de sus causas o efectos.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Evitar la "falta de solución" permite analizar distintas alternativas viables de intervención.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 7</span>
+        <div class="item-question">Al transformar el árbol de problemas en árbol de objetivos, las "causas directas" y los "efectos" se convierten respectivamente en:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Medios (objetivos específicos/componentes) y fines (impactos esperados), manteniendo una relación causal comprobable y coherente.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Convierte la lógica negativa del diagnóstico en una ruta positiva de objetivos e impactos.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 8</span>
+        <div class="item-question">¿Cuál es el propósito del análisis de actores (participantes) en la identificación de un proyecto público?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Identificar a las entidades, comunidades y grupos interesados, comprender sus intereses, posición y capacidad de influencia, y definir estrategias de participación y gestión de conflictos.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Mejora la legitimidad, apropiación comunitaria y gobernabilidad del proyecto.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 9</span>
+        <div class="item-question">En el marco lógico, las alternativas de solución se derivan principalmente de:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) El análisis de los medios del árbol de objetivos, combinando acciones viables, complementarias y mutuamente excluyentes que atiendan las causas del problema.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Las alternativas surgen directamente de las acciones operativas asociadas a los medios del árbol.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 10</span>
+        <div class="item-question">En la preparación y estructuración de una alternativa, ¿qué representa la cadena de valor (insumos, actividades, productos y resultados)?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La secuencia articulada mediante la cual los insumos permiten ejecutar actividades que generan bienes o servicios (productos) orientados a lograr un cambio o resultado en la población beneficiaria.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Es el eje estructural de la planeación orientada a resultados y de la MGA Web.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 11</span>
+        <div class="item-question">Al estimar costos y fuentes de financiación en la estructuración del proyecto, una "memoria de cálculo" rigurosa garantiza:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Que cada costo esté sustentado en cantidades, unidades, precios unitarios de referencia y cotizaciones verificables, asegurando trazabilidad y coherencia con el cronograma.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Evita sobrecostos, estimaciones globales sin sustento y observaciones en bancos de proyectos.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 12</span>
+        <div class="item-question">¿Cuál es la diferencia entre "población de referencia", "población afectada" y "población objetivo" en la preparación de un proyecto?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La de referencia es la población total del área estudiada; la afectada es la que padece el problema; y la objetivo es el subgrupo que será atendido directamente por el proyecto según metas y recursos.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Permite dimensionar correctamente el alcance real y el presupuesto requerido.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 13</span>
+        <div class="item-question">En la etapa de preparación técnica, ¿qué se analiza en el estudio de "localización" y "sostenibilidad"?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La ubicación óptima considerando accesibilidad, uso del suelo y riesgos ambientales, junto con la capacidad institucional y financiera para operar y mantener el servicio después de terminada la inversión.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Asegura que la inversión sea viable en el sitio elegido y perdure en el tiempo.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 14</span>
+        <div class="item-question">¿Qué papel cumple la identificación de riesgos y responsabilidades en la estructuración de un proyecto de inversión pública?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Anticipar eventos técnicos, ambientales, institucionales o financieros que puedan afectar metas o costos, definiendo probabilidad, impacto, medidas de mitigación y responsable asignado.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Permite gestionar proactivamente las contingencias antes y durante la ejecución.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 15</span>
+        <div class="item-question">En el diseño de cronogramas para un proyecto público, ¿por qué las actividades deben vincularse directamente con los productos y metas?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Para establecer secuencias lógicas, dependencias, hitos verificables y tiempos realistas que permitan controlar el cumplimiento físico y financiero durante la ejecución.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Facilita la programación presupuestal y el seguimiento oportuno de hitos.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 16</span>
+        <div class="item-question">Cuando un proyecto de inversión pública incorpora un análisis ambiental y de gestión del riesgo de desastres en su estructuración, el objetivo central es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Prevenir, mitigar o compensar impactos negativos sobre el entorno y reducir la vulnerabilidad física y social de la infraestructura y los beneficiarios frente a amenazas.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Protege el medio ambiente y la continuidad del servicio frente a eventos adversos.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-chart-line"></i> Evaluación Ex Ante, MGA Web, Sistemas DNP y Seguimiento (Preguntas 17 a 32)
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 17</span>
+        <div class="item-question">En la evaluación ex ante de proyectos de inversión pública, ¿qué distingue a la evaluación económica y social frente a la evaluación financiera privada?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La evaluación financiera mide flujos a precios de mercado para el ejecutor; la económica y social valora beneficios y costos para toda la sociedad usando precios sombra (razones precio cuenta) y externalidades.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> En inversión pública prima el bienestar social neto sobre la rentabilidad privada aislada.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 18</span>
+        <div class="item-question">En un análisis de rentabilidad de un proyecto, si el Valor Presente Neto (VPN) es mayor que cero (VPN &gt; 0) a la tasa de descuento correspondiente, esto indica que:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Los beneficios actualizados superan a los costos actualizados, generando valor neto positivo bajo los supuestos analizados.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Un VPN positivo es criterio favorable de eficiencia en la evaluación ex ante.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 19</span>
+        <div class="item-question">¿Qué propósito cumple el "análisis de sensibilidad" en la evaluación ex ante de un proyecto de inversión?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Examinar cómo cambian los indicadores de viabilidad (como VPN o relación beneficio-costo) cuando varían supuestos críticos como costos, demanda o tiempos de ejecución.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Mide la robustez del proyecto ante escenarios desfavorables o variaciones de precios.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 20</span>
+        <div class="item-question">Al emitir un concepto formativo de viabilidad o recomendación técnica sobre una iniciativa de inversión, el formulador debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Sustentar sus hallazgos con evidencia, indicar condiciones pendientes o supuestos y plantear una ruta de programación sin usurpar la decisión oficial de la autoridad competente.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Mantiene rigor ético y respeta las competencias institucionales de aprobación.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 21</span>
+        <div class="item-question">¿Qué es la Metodología General Ajustada (MGA Web) administrada por el Departamento Nacional de Planeación (DNP)?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La herramienta informática estándar en Colombia para registrar de forma estructurada y trazable la identificación, preparación, evaluación y programación de proyectos de inversión pública.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Estandariza el lenguaje técnico y metodológico de todos los proyectos públicos del país.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 22</span>
+        <div class="item-question">Al diligenciar un proyecto en MGA Web o en un ambiente simulado equivalente, ¿qué regla de consistencia y seguridad de la información debe cumplirse?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Respaldar cada campo con sustento metodológico coherente, evitar el uso de datos reservados o credenciales ajenas y llevar control de versiones frente a las observaciones.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Protege la integridad de la información pública y la seguridad de las cuentas institucionales.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 23</span>
+        <div class="item-question">En la plataforma MGA Web, la consistencia entre las cadenas de valor exige que:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Cada objetivo específico tenga asociados productos del catálogo sectorial, actividades con costos coherentes e indicadores medibles alineados con la meta del proyecto.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Garantiza coherencia vertical y horizontal entre planeación técnica y presupuesto.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 24</span>
+        <div class="item-question">¿Cuál es la finalidad principal del Sistema Unificado de Inversiones y Finanzas Públicas (SUIFP)?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Integrar el registro, la viabilización, la programación presupuestal y la trazabilidad de los proyectos de inversión pública en el marco del ciclo de inversión del Estado.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Centraliza la gestión y trazabilidad financiera y técnica de las inversiones públicas.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 25</span>
+        <div class="item-question">Dentro del ecosistema de sistemas de inversión del DNP, ¿qué función cumple la Plataforma Integrada de Inversión Pública (PIIP)?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Consolidar la gestión y el seguimiento integral de los proyectos de inversión pública, facilitando la interoperabilidad, el control de estados y el monitoreo de avances físicos y financieros.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Permite monitorear el ciclo completo de inversión en un entorno interoperable.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 26</span>
+        <div class="item-question">En la gestión de un expediente de proyecto ante un banco de proyectos territorial o sistema del DNP, ¿cómo deben atenderse las observaciones técnicas?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Mediante una matriz o respuesta trazable que documente cada ajuste realizado, actualice el soporte correspondiente, controle la versión del expediente y respete los roles de revisión.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Asegura transparencia y agiliza los ciclos de verificación y viabilidad.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 27</span>
+        <div class="item-question">En el seguimiento de un proyecto en ejecución, ¿qué indica un avance físico del 45 % frente a un avance financiero (pagado/ejecutado) del 85 %?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Una alerta crítica de desviación desfavorable entre recursos comprometidos y bienes o servicios realmente entregados, que exige análisis causal y acciones correctivas inmediatas.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Evidencia un desequilibrio grave que podría derivar en desfinanciamiento o incumplimiento.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 28</span>
+        <div class="item-question">En un sistema de indicadores de seguimiento, ¿cuál es la diferencia entre un "indicador de producto" y un "indicador de resultado"?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) El indicador de producto mide los bienes o servicios entregados directamente por el proyecto (ej. aulas construidas); el de resultado mide el cambio generado en las condiciones de la población (ej. aumento en cobertura escolar).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Distingue entre la entrega operativa del proyecto y el cambio real en la sociedad.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 29</span>
+        <div class="item-question">¿Qué elementos mínimos debe contener un informe ejecutivo de seguimiento para apoyar la toma de decisiones gerenciales?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Estado de avance físico y financiero frente a lo programado, análisis de desviaciones, alertas y riesgos actualizados, hitos pendientes, recomendaciones y límites del análisis.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Proporciona evidencia sintetizada para corregir oportunamente el rumbo del proyecto.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 30</span>
+        <div class="item-question">Durante el cierre de un proyecto de inversión pública, ¿qué garantiza una adecuada gestión documental del expediente?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Consolidar la versión controlada final con actas de entrega, indicadores cumplidos, lecciones aprendidas, condiciones pendientes y trazabilidad lista para auditorías o evaluación ex post.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Respalda la rendición de cuentas y la memoria institucional ante órganos de control.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 31</span>
+        <div class="item-question">En una auditoría de calidad de un expediente integrador de inversión pública, ¿cuál de los siguientes hallazgos se considera una "inconsistencia crítica"?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Que el costo total de las actividades no coincida con la sumatoria de las fuentes de financiación ni con las metas de producto definidas en la cadena de valor.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Rompe la coherencia técnica y presupuestal indispensable para viabilizar un proyecto.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 32</span>
+        <div class="item-question">Al sustentar técnicamente un proyecto formativo ante un comité evaluador, una práctica ética y profesional indispensable es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Defender las decisiones con base en evidencia verificable, responder objeciones con transparencia y reconocer explícitamente los límites, riesgos y condiciones pendientes del proyecto.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Fortalece la credibilidad técnica y la transparencia en la gestión pública.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-balance-scale"></i> Casos Prácticos de Formulación, Gestión y Control de Inversión Pública (Preguntas 33 a 40)
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 33</span>
+        <div class="item-question">CASO 1: Formulación del problema central como "Falta de construcción de un centro de acopio de plátano en la vereda El Progreso".</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Reformular el problema central como una situación negativa que afecta a la población (por ejemplo: "Altas pérdidas poscosecha y bajos ingresos de los productores de plátano en la vereda El Progreso"), permitiendo evaluar más de una alternativa de solución.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Corrige el error clásico de redactar el problema como la ausencia de una obra única.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 34</span>
+        <div class="item-question">CASO 2: Presupuesto de vías terciarias con partida global de "$1.200 millones para obras varias" sin cantidades ni memoria de cálculo.</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Devolver con observación crítica para que se desagregue la partida en actividades, insumos, cantidades, unidades y precios unitarios de referencia debidamente soportados en una memoria de cálculo trazable.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Garantiza trazabilidad y control económico en la etapa de preparación.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 35</span>
+        <div class="item-question">CASO 3: Evaluación ex ante donde la Alternativa A tiene mayor VPN base pero se vuelve negativa (-$30M) ante un aumento del 20 % en energía, mientras B sigue positiva ($95M).</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Documentar que la Alternativa A es altamente sensible al costo energético y presenta riesgo de inviabilidad; ponderar la robustez y sostenibilidad de la Alternativa B junto con criterios técnicos y de riesgo antes de recomendar.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El análisis de sensibilidad protege la inversión frente a escenarios adversos.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 36</span>
+        <div class="item-question">CASO 4: Préstamo de usuario y contraseña oficial de una entidad pública para cargar datos reales en una práctica formativa.</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Rechazar el uso de credenciales ajenas y datos reales reservados; trabajar exclusivamente en el ambiente simulado autorizado con datos anonimizados o ficticios debidamente documentados.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Protege la seguridad de la información y la legalidad de los sistemas oficiales.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 37</span>
+        <div class="item-question">CASO 5: Atención a tres observaciones técnicas en un banco de proyectos (línea base, uso del suelo y error de suma en vigencia 2027).</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Generar una nueva versión controlada del expediente acompañada de un cuadro de respuesta a observaciones que detalle cada hallazgo, el ajuste exacto efectuado, la evidencia adjunta y el responsable de la verificación.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Permite auditoría clara y cierre efectivo de cada observación técnica.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 38</span>
+        <div class="item-question">CASO 6: Proyecto escolar con 30 % de avance físico frente a 60 % programado por retrasos del proveedor e inadecuación eléctrica.</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Registrar el retraso real (-30 puntos porcentuales), explicar las causas raíz (proveedor e infraestructura eléctrica), actualizar el mapa de riesgos, proponer un plan de choque con responsables y fechas, y escalar decisiones pendientes.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La gestión de seguimiento se basa en datos reales y planes correctivos accionables.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 39</span>
+        <div class="item-question">CASO 7: Necesidad de capacitar a una junta administradora comunitaria para garantizar la operación de una obra de saneamiento básico.</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) En el componente de sostenibilidad institucional y social, incorporando un producto o actividad específica de fortalecimiento comunitario con costos, metas, indicadores y esquema de mantenimiento posinversión.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Asegura la continuidad del servicio una vez concluida la etapa de inversión.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 40</span>
+        <div class="item-question">CASO 8: Inconsistencia entre población objetivo declarada (1.500 personas) y alcance real de metas/presupuesto (900 personas).</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Corregir la inconsistencia crítica antes de la entrega: o se ajusta la población objetivo focalizada a 900 beneficiarios con criterios técnicos claros y se documenta la brecha restante, o se amplía el alcance y el presupuesto con sustento en fuentes verificables.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Garantiza coherencia entre diagnóstico, metas físicas y recursos presupuestados.</div>
+    </article>
+
+</div>
+
+</body>
+</html>
