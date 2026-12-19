@@ -1362,6 +1362,7 @@
                     <div class="resumen-card"><div class="val" style="color:#059669;">${aprobados}</div><div class="lbl">Aprobados (≥ ${window.umbralAprobacion}%)</div></div>
                     <div class="resumen-card"><div class="val">${promedio}%</div><div class="lbl">Promedio General</div></div>
                 </div>
+                ${renderizarBotonesConsolidados(cedula, resultados)}
                 <div class="tabla-scroll">
                     <table class="tabla-historial">
                         <thead>
@@ -1683,6 +1684,273 @@
                                 <strong>Instituto Técnico Élite</strong> • NIT: 1063178581-2 • Web: www.institutoelite.edu.co<br>
                                 Dirección: Carrera 27 - Calle 21 - N° 113 Apto 102, Barrio San Miguel, Lorica - Córdoba • Tel: 304 577 8728 / 305 342 4943<br>
                                 <span style="font-size: 9px; color: #64748b;">Documento oficial expedido el ${fechaTexto}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <script>window.onload = function() { setTimeout(function() { window.print(); window.close(); }, 450); };<\/script>
+                </body>
+                </html>
+            `;
+            const ventana = window.open('', '_blank', 'width=850,height=950');
+            ventana.document.write(html);
+            ventana.document.close();
+        };
+
+        // ============================================================
+        // ACTA FINAL CONSOLIDADA FILTRADA POR PROGRAMA / TÉCNICO
+        // (Para agregar un nuevo técnico en el futuro, solo añade una entrada aquí)
+        // ============================================================
+        const PROGRAMAS_CONSOLIDADOS = [
+            {
+                id: 'fip',
+                nombre: 'Técnico Laboral en Formulación y Proyecto de Inversión Pública',
+                etiquetaBoton: 'Acta Consolidada: Formulación e Inversión Pública',
+                totalEsperado: 9, // 8 módulos + 1 examen final
+                coincide: (nombreExamen) => {
+                    const n = String(nombreExamen || '').toUpperCase();
+                    return n.startsWith('FIP - MÓDULO') || n.startsWith('FIP - MODULO') || n.includes('FORMULACIÓN Y PROYECTO DE INVERSIÓN PÚBLICA') || n.includes('FORMULACION Y PROYECTO DE INVERSION PUBLICA');
+                }
+            }
+        ];
+
+        // Genera un botón por cada programa modular en el que el estudiante tenga exámenes
+        window.renderizarBotonesConsolidados = (cedula, resultados) => {
+            let botonesHtml = '';
+            PROGRAMAS_CONSOLIDADOS.forEach(prog => {
+                const delPrograma = resultados.filter(r => prog.coincide(r.examen));
+                if (delPrograma.length > 0) {
+                    botonesHtml += `
+                        <button type="button" class="btn-guardar" onclick="abrirModalFechaActaFinal('${cedula}', '${prog.id}')" style="background: linear-gradient(to right, #1f3565, #2a5298); display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; box-shadow: 0 4px 12px rgba(31,53,101,0.18); font-size: 13.5px;">
+                            <i class="fas fa-file-signature"></i> ${prog.etiquetaBoton} (${delPrograma.length}/${prog.totalEsperado})
+                        </button>
+                    `;
+                }
+            });
+
+            if (!botonesHtml) return '';
+            return `<div style="margin-bottom: 18px; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">${botonesHtml}</div>`;
+        };
+
+        window.abrirModalFechaActaFinal = (cedula, programaId) => {
+            const prog = PROGRAMAS_CONSOLIDADOS.find(p => p.id === programaId);
+            if (!prog) return;
+
+            const resultados = window.datosExamenes.filter(
+                e => String(e.documento || '').trim() === String(cedula).trim() && prog.coincide(e.examen)
+            );
+            if (resultados.length === 0) {
+                alert("No hay evaluaciones registradas de este programa para generar el acta consolidada.");
+                return;
+            }
+
+            window.cedulaActaFinal = cedula;
+            window.programaActaFinal = programaId;
+            window.esImpresionFinal = true;
+
+            const hoy = new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' });
+            document.getElementById('nombreEstudianteActa').innerText = resultados[0].nombre + " — " + prog.nombre;
+            document.getElementById('inputFechaActaManual').value = hoy;
+            document.getElementById('selectorCalendarioActa').value = '';
+            document.getElementById('modalFechaActa').classList.add('active');
+        };
+
+        const _originalConfirmar = window.confirmarImpresionActa;
+        window.confirmarImpresionActa = () => {
+            if (window.esImpresionFinal) {
+                window.esImpresionFinal = false;
+                const cedula = window.cedulaActaFinal;
+                const programaId = window.programaActaFinal;
+                const inputVal = document.getElementById('inputFechaActaManual').value.trim();
+                const fechaTexto = inputVal !== "" ? inputVal : new Date().toLocaleDateString('es-CO');
+                cerrarModalFechaActa();
+                window.generarPdfActaFinalConsolidada(cedula, programaId, fechaTexto);
+            } else {
+                _originalConfirmar();
+            }
+        };
+
+        window.generarPdfActaFinalConsolidada = (cedula, programaId, fechaTexto) => {
+            const prog = PROGRAMAS_CONSOLIDADOS.find(p => p.id === programaId);
+            if (!prog) return;
+
+            // Solo toma los exámenes que pertenecen a este técnico laboral
+            let resultados = window.datosExamenes.filter(
+                e => String(e.documento || '').trim() === String(cedula).trim() && prog.coincide(e.examen)
+            );
+            if (resultados.length === 0) return;
+
+            // Ordenar cronológicamente (del primero al último)
+            resultados.sort((a, b) => {
+                const ta = a.fechaRegistro ? a.fechaRegistro.toDate().getTime() : 0;
+                const tb = b.fechaRegistro ? b.fechaRegistro.toDate().getTime() : 0;
+                return ta - tb;
+            });
+
+            const estudiante = resultados[0];
+            const total = resultados.length;
+            const aprobados = resultados.filter(r => (parseFloat(r.puntaje) || 0) >= window.umbralAprobacion).length;
+            const sumaPuntajes = resultados.reduce((acc, r) => acc + (parseFloat(r.puntaje) || 0), 0);
+            const promedio = Math.round(sumaPuntajes / total);
+            const completoYAprobado = (aprobados === total) && (total >= prog.totalEsperado);
+
+            const estadoFinal = completoYAprobado ? 'APROBADO' : 'EN PROCESO / PENDIENTE';
+            const colorEstado = completoYAprobado ? '#059669' : '#d97706';
+            const fondoEstado = completoYAprobado ? '#ecfdf5' : '#fffbeb';
+            const bordeEstado = completoYAprobado ? '#a7f3d0' : '#fcd34d';
+            const codigoActa = 'CON-' + prog.id.toUpperCase() + '-' + String(cedula).slice(-4);
+
+            const baseUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+            const logoUrl = baseUrl + 'logo-elite.png';
+            const firmaMilkarUrl = baseUrl + 'firma-milkar.jpg';
+            const firmaFernandoUrl = baseUrl + 'firma-fernando.png';
+
+            let filasHtml = '';
+            resultados.forEach((d, idx) => {
+                const p = parseFloat(d.puntaje) || 0;
+                const ok = p >= window.umbralAprobacion;
+                const fCorta = d.fechaRegistro ? d.fechaRegistro.toDate().toLocaleDateString('es-CO') : 'N/A';
+                filasHtml += `
+                    <tr>
+                        <td style="text-align:center; font-weight:700; color:#1f3565;">${idx + 1}</td>
+                        <td style="font-weight:600; color:#0f172a;">${d.examen}</td>
+                        <td style="text-align:center; white-space:nowrap;">${fCorta}</td>
+                        <td style="text-align:center;">${d.aciertos}/${d.totalPreguntas}</td>
+                        <td style="text-align:center; font-weight:800; color:${ok ? '#059669' : '#dc2626'};">${d.puntaje}%</td>
+                        <td style="text-align:center; font-weight:700; font-size:9.5px; color:${ok ? '#059669' : '#dc2626'};">${ok ? 'APROBADO' : 'NO APROB.'}</td>
+                    </tr>
+                `;
+            });
+
+            const html = `
+                <html>
+                <head>
+                    <title>Acta Final Consolidada - ${estudiante.nombre}</title>
+                    <style>
+                        @page { size: letter; margin: 9mm 13mm; }
+                        * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+                        html, body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; margin: 0; padding: 0; background: #fff; height: 100%; }
+                        .hoja { border: 2px solid #1f3565; border-radius: 10px; padding: 14px 22px; height: 258mm; max-height: 258mm; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; page-break-after: avoid; break-inside: avoid; }
+                        .franja-superior { position: absolute; top: 0; left: 0; right: 0; height: 7px; background: linear-gradient(90deg, #1f3565 0%, #2a5298 70%, #d4af37 100%); }
+                        .membrete { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #1f3565; padding-bottom: 9px; margin-top: 3px; gap: 12px; }
+                        .membrete-logo { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
+                        .membrete-info { flex: 1; text-align: center; }
+                        .membrete-info h1 { margin: 0; color: #1f3565; font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; }
+                        .membrete-info .lema { color: #2a5298; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin: 1px 0 3px 0; }
+                        .membrete-info .legal { font-size: 9.2px; color: #475569; line-height: 1.32; }
+                        .membrete-radicado { text-align: right; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 7px; padding: 6px 10px; font-size: 9.5px; color: #334155; flex-shrink: 0; }
+                        .membrete-radicado strong { display: block; color: #1f3565; font-size: 11px; margin-top: 1px; }
+                        .titulo-doc { text-align: center; margin: 10px 0 7px 0; }
+                        .titulo-doc h2 { margin: 0; font-size: 13.5px; color: #1f3565; text-transform: uppercase; letter-spacing: 0.8px; background: #eef2f7; display: inline-block; padding: 5px 18px; border-radius: 20px; border: 1px solid #cbd5e1; }
+                        .intro-texto { font-size: 11px; color: #334155; text-align: justify; line-height: 1.42; margin-bottom: 10px; }
+                        .datos-est { width: 100%; border-collapse: collapse; font-size: 10.8px; margin-bottom: 10px; }
+                        .datos-est th, .datos-est td { padding: 5px 9px; border: 1px solid #cbd5e1; }
+                        .datos-est th { background: #f8fafc; color: #1f3565; text-align: left; width: 22%; font-weight: 700; text-transform: uppercase; font-size: 9.5px; }
+                        .datos-est td { color: #0f172a; font-weight: 600; width: 28%; }
+                        .tabla-notas { width: 100%; border-collapse: collapse; font-size: 10.2px; margin-bottom: 10px; }
+                        .tabla-notas th { background: #1f3565; color: white; padding: 6px 8px; border: 1px solid #1f3565; font-size: 9.5px; text-transform: uppercase; }
+                        .tabla-notas td { padding: 5.5px 8px; border: 1px solid #cbd5e1; line-height: 1.25; }
+                        .tabla-notas tr:nth-child(even) td { background: #f8fafc; }
+                        .resumen-final { display: flex; justify-content: space-between; align-items: center; background: ${fondoEstado}; border: 1.8px solid ${bordeEstado}; border-radius: 10px; padding: 10px 18px; margin-bottom: 8px; }
+                        .resumen-item { text-align: center; }
+                        .resumen-item .lbl { font-size: 9.5px; color: #475569; font-weight: 700; text-transform: uppercase; }
+                        .resumen-item .val { font-size: 18px; font-weight: 900; color: ${colorEstado}; }
+                        .firma-bloque { margin-top: 8px; display: flex; justify-content: space-around; align-items: flex-end; text-align: center; }
+                        .firma-caja { width: 230px; display: flex; flex-direction: column; align-items: center; }
+                        .firma-espacio { height: 48px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 2px; }
+                        .firma-img { max-height: 46px; max-width: 195px; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.45) brightness(1.08); }
+                        .linea-firma { width: 100%; border-top: 1.5px solid #1f3565; margin-bottom: 4px; }
+                        .firma-caja strong { display: block; font-size: 10.5px; color: #1f3565; text-transform: uppercase; }
+                        .firma-caja span { font-size: 9.5px; color: #64748b; font-weight: 600; }
+                        .footer-membrete { margin-top: 10px; border-top: 2px solid #1f3565; padding-top: 6px; text-align: center; font-size: 9.2px; color: #475569; line-height: 1.35; }
+                        .footer-membrete strong { color: #1f3565; }
+                    </style>
+                </head>
+                <body>
+                    <div class="hoja">
+                        <div class="franja-superior"></div>
+                        <div>
+                            <div class="membrete">
+                                <img src="${logoUrl}" alt="Logo Élite" class="membrete-logo" onerror="this.style.display='none'">
+                                <div class="membrete-info">
+                                    <h1>Instituto Técnico Élite</h1>
+                                    <div class="lema">Educación que Transforma</div>
+                                    <div class="legal">
+                                        Institución de Educación para el Trabajo y el Desarrollo Humano<br>
+                                        <strong>NIT:</strong> 1063178581-2 • Licencia de Funcionamiento Res. N° 3566 del 22 de dic. de 2025<br>
+                                        Secretaría de Educación Municipal de Santa Cruz de Lorica
+                                    </div>
+                                </div>
+                                <div class="membrete-radicado">ACTA CONSOLIDADA<strong>${codigoActa}</strong></div>
+                            </div>
+
+                            <div class="titulo-doc"><h2>Acta Final Consolidada de Calificaciones</h2></div>
+
+                            <p class="intro-texto">
+                                En cumplimiento de la Ley 115 de 1994, la Ley 1064 de 2006, el Decreto Único Reglamentario 1075 de 2015 y el Sistema Institucional de Evaluación (SIEE), la Dirección Académica del <strong>Instituto Técnico Élite</strong> certifica el consolidado oficial de evaluaciones correspondientes exclusivamente al programa <strong>${prog.nombre}</strong>:
+                            </p>
+
+                            <table class="datos-est">
+                                <tr>
+                                    <th>Estudiante:</th><td>${estudiante.nombre}</td>
+                                    <th>Documento:</th><td>${cedula}</td>
+                                </tr>
+                                <tr>
+                                    <th>Programa:</th><td>${prog.nombre}</td>
+                                    <th>Criterio Aprobación:</th><td>Mínimo ${window.umbralAprobacion}%</td>
+                                </tr>
+                            </table>
+
+                            <table class="tabla-notas">
+                                <thead>
+                                    <tr>
+                                        <th style="width:6%; text-align:center;">N°</th>
+                                        <th style="width:46%;">Evaluación / Módulo</th>
+                                        <th style="width:14%; text-align:center;">Fecha</th>
+                                        <th style="width:11%; text-align:center;">Aciertos</th>
+                                        <th style="width:10%; text-align:center;">Nota</th>
+                                        <th style="width:13%; text-align:center;">Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${filasHtml}
+                                </tbody>
+                            </table>
+
+                            <div class="resumen-final">
+                                <div class="resumen-item">
+                                    <div class="lbl">Progreso del Programa</div>
+                                    <div class="val" style="color:#1f3565;">${aprobados} / ${prog.totalEsperado}</div>
+                                </div>
+                                <div class="resumen-item">
+                                    <div class="lbl">Promedio del Programa</div>
+                                    <div class="val">${promedio}%</div>
+                                </div>
+                                <div class="resumen-item">
+                                    <div class="lbl">Dictamen Consolidado</div>
+                                    <div class="val" style="font-size:14.5px; letter-spacing:0.6px;">${estadoFinal}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="firma-bloque">
+                                <div class="firma-caja">
+                                    <div class="firma-espacio"><img src="${firmaFernandoUrl}" alt="Firma Coordinación Académica" class="firma-img" onerror="this.style.display='none'"></div>
+                                    <div class="linea-firma"></div>
+                                    <strong>FERNANDO MENESES</strong>
+                                    <span>Coordinación Académica</span>
+                                </div>
+                                <div class="firma-caja">
+                                    <div class="firma-espacio"><img src="${firmaMilkarUrl}" alt="Firma Secretario de Notas" class="firma-img" onerror="this.style.display='none'"></div>
+                                    <div class="linea-firma"></div>
+                                    <strong>MILKAR DÍAZ</strong>
+                                    <span>Secretario de Notas</span>
+                                </div>
+                            </div>
+                            <div class="footer-membrete">
+                                <strong>Instituto Técnico Élite</strong> • NIT: 1063178581-2 • Web: www.institutoelite.edu.co<br>
+                                Dirección: Carrera 27 - Calle 21 - N° 113 Apto 102, Barrio San Miguel, Lorica - Córdoba • Tel: 304 577 8728 / 305 342 4943<br>
+                                <span style="font-size: 8.5px; color: #64748b;">Documento consolidado oficial expedido el ${fechaTexto}</span>
                             </div>
                         </div>
                     </div>
