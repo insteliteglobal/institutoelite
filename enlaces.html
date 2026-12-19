@@ -1700,12 +1700,23 @@
         // ACTA FINAL CONSOLIDADA FILTRADA POR PROGRAMA / TÉCNICO
         // (Para agregar un nuevo técnico en el futuro, solo añade una entrada aquí)
         // ============================================================
-        const PROGRAMAS_CONSOLIDADOS = [
+       const PROGRAMAS_CONSOLIDADOS = [
             {
                 id: 'fip',
                 nombre: 'Técnico Laboral en Formulación y Proyecto de Inversión Pública',
                 etiquetaBoton: 'Acta Consolidada: Formulación e Inversión Pública',
-                totalEsperado: 9, // 8 módulos + 1 examen final
+                totalEsperado: 9,
+                modulosEsperados: [
+                    { label: 'FIP - Módulo 1: Estado, planeación e inversión pública', match: (n) => n.includes('MODULO 1') || n.includes('MÓDULO 1') },
+                    { label: 'FIP - Módulo 2: Identificación de problemas, actores y marco lógico', match: (n) => n.includes('MODULO 2') || n.includes('MÓDULO 2') },
+                    { label: 'FIP - Módulo 3: Preparación y estructuración del proyecto', match: (n) => n.includes('MODULO 3') || n.includes('MÓDULO 3') },
+                    { label: 'FIP - Módulo 4: Evaluación, viabilidad y programación', match: (n) => n.includes('MODULO 4') || n.includes('MÓDULO 4') },
+                    { label: 'FIP - Módulo 5: Aplicación práctica en MGA Web', match: (n) => n.includes('MODULO 5') || n.includes('MÓDULO 5') },
+                    { label: 'FIP - Módulo 6: Gestión y registro en sistemas DNP', match: (n) => n.includes('MODULO 6') || n.includes('MÓDULO 6') },
+                    { label: 'FIP - Módulo 7: Seguimiento, indicadores, riesgos y cierre', match: (n) => n.includes('MODULO 7') || n.includes('MÓDULO 7') },
+                    { label: 'FIP - Módulo 8: Proyecto integrador de inversión pública', match: (n) => n.includes('MODULO 8') || n.includes('MÓDULO 8') },
+                    { label: 'Examen Final: Técnico Laboral en Formulación y Proyecto de Inversión Pública', match: (n) => n.includes('FORMULACIÓN Y PROYECTO') || n.includes('FORMULACION Y PROYECTO') }
+                ],
                 coincide: (nombreExamen) => {
                     const n = String(nombreExamen || '').toUpperCase();
                     return n.startsWith('FIP - MÓDULO') || n.startsWith('FIP - MODULO') || n.includes('FORMULACIÓN Y PROYECTO DE INVERSIÓN PÚBLICA') || n.includes('FORMULACION Y PROYECTO DE INVERSION PUBLICA');
@@ -1805,21 +1816,37 @@
             const firmaFernandoUrl = baseUrl + 'firma-fernando.png';
 
             let filasHtml = '';
-            resultados.forEach((d, idx) => {
-                const p = parseFloat(d.puntaje) || 0;
-                const ok = p >= window.umbralAprobacion;
-                const fCorta = d.fechaRegistro ? d.fechaRegistro.toDate().toLocaleDateString('es-CO') : 'N/A';
-                filasHtml += `
-                    <tr>
-                        <td style="text-align:center; font-weight:700; color:#1f3565;">${idx + 1}</td>
-                        <td style="font-weight:600; color:#0f172a;">${d.examen}</td>
-                        <td style="text-align:center; white-space:nowrap;">${fCorta}</td>
-                        <td style="text-align:center;">${d.aciertos}/${d.totalPreguntas}</td>
-                        <td style="text-align:center; font-weight:800; color:${ok ? '#059669' : '#dc2626'};">${d.puntaje}%</td>
-                        <td style="text-align:center; font-weight:700; font-size:9.5px; color:${ok ? '#059669' : '#dc2626'};">${ok ? 'APROBADO' : 'NO APROB.'}</td>
-                    </tr>
-                `;
-            });
+            if (prog.modulosEsperados) {
+                prog.modulosEsperados.forEach((mod, idx) => {
+                    const encontrado = resultados.find(r => mod.match(String(r.examen || '').toUpperCase()));
+                    if (encontrado) {
+                        const p = parseFloat(encontrado.puntaje) || 0;
+                        const ok = p >= window.umbralAprobacion;
+                        const fCorta = encontrado.fechaRegistro ? encontrado.fechaRegistro.toDate().toLocaleDateString('es-CO') : 'N/A';
+                        filasHtml += `
+                            <tr>
+                                <td style="text-align:center; font-weight:700; color:#1f3565;">${idx + 1}</td>
+                                <td style="font-weight:600; color:#0f172a;">${encontrado.examen}</td>
+                                <td style="text-align:center; white-space:nowrap;">${fCorta}</td>
+                                <td style="text-align:center;">${encontrado.aciertos}/${encontrado.totalPreguntas}</td>
+                                <td style="text-align:center; font-weight:800; color:${ok ? '#059669' : '#dc2626'};">${encontrado.puntaje}%</td>
+                                <td style="text-align:center; font-weight:700; font-size:9.5px; color:${ok ? '#059669' : '#dc2626'};">${ok ? 'APROBADO' : 'NO APROB.'}</td>
+                            </tr>
+                        `;
+                    } else {
+                        filasHtml += `
+                            <tr style="background:#f8fafc; color:#94a3b8;">
+                                <td style="text-align:center; font-weight:700;">${idx + 1}</td>
+                                <td style="font-weight:500;">${mod.label}</td>
+                                <td style="text-align:center;">—</td>
+                                <td style="text-align:center;">—</td>
+                                <td style="text-align:center; font-weight:700;">—</td>
+                                <td style="text-align:center; font-weight:700; font-size:9.5px; color:#d97706;">PENDIENTE</td>
+                            </tr>
+                        `;
+                    }
+                });
+            }
 
             const html = `
                 <html>
