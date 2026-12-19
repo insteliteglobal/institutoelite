@@ -596,6 +596,11 @@
                         <i class="fas fa-chevron-down tecnico-chevron"></i>
                     </div>
                     <div class="tecnico-body">
+                        <div style="margin-bottom: 16px; display: flex; justify-content: flex-end;">
+                            <button type="button" class="btn-mod btn-mod-wa" style="flex: 0 0 auto; padding: 10px 18px; font-size: 13px; border-radius: 10px;" onclick="compartirPaqueteFIP()">
+                                <i class="fab fa-whatsapp"></i> Compartir paquete completo (9 evaluaciones)
+                            </button>
+                        </div>
                         <div class="modulos-grid">
                             <!-- MÓDULO 1 -->
                             <div class="modulo-mini-card">
@@ -1056,6 +1061,23 @@
                 navigator.clipboard.writeText(mensaje).then(() => mostrarToast("Mensaje copiado al portapapeles"));
                 window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`, '_blank');
             }
+        }
+
+        function compartirPaqueteFIP() {
+            const baseUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+            const mensaje = `¡Hola! 👋 Aquí tienes el paquete completo de evaluaciones del *Técnico Laboral en Formulación y Proyecto de Inversión Pública* (Instituto Técnico Élite):\n\n` +
+                `1️⃣ *Módulo 1:* ${baseUrl}examen-fip-mod1.html\n` +
+                `2️⃣ *Módulo 2:* ${baseUrl}examen-fip-mod2.html\n` +
+                `3️⃣ *Módulo 3:* ${baseUrl}examen-fip-mod3.html\n` +
+                `4️⃣ *Módulo 4:* ${baseUrl}examen-fip-mod4.html\n` +
+                `5️⃣ *Módulo 5:* ${baseUrl}examen-fip-mod5.html\n` +
+                `6️⃣ *Módulo 6:* ${baseUrl}examen-fip-mod6.html\n` +
+                `7️⃣ *Módulo 7:* ${baseUrl}examen-fip-mod7.html\n` +
+                `8️⃣ *Módulo 8:* ${baseUrl}examen-fip-mod8.html\n` +
+                `🏆 *Examen Final:* ${baseUrl}examen-formulacion-inversion-publica.html\n\n` +
+                `Te recomendamos presentarlas en orden. ¡Éxitos! 🎓`;
+
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`, '_blank');
         }
 
         function mostrarToast(mensaje) {
