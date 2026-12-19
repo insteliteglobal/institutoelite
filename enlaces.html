@@ -1065,19 +1065,29 @@
 
         function compartirPaqueteFIP() {
             const baseUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
-            const mensaje = `¡Hola! 👋 Aquí tienes el paquete completo de evaluaciones del *Técnico Laboral en Formulación y Proyecto de Inversión Pública* (Instituto Técnico Élite):\n\n` +
-                `1️⃣ *Módulo 1:* ${baseUrl}examen-fip-mod1.html\n` +
-                `2️⃣ *Módulo 2:* ${baseUrl}examen-fip-mod2.html\n` +
-                `3️⃣ *Módulo 3:* ${baseUrl}examen-fip-mod3.html\n` +
-                `4️⃣ *Módulo 4:* ${baseUrl}examen-fip-mod4.html\n` +
-                `5️⃣ *Módulo 5:* ${baseUrl}examen-fip-mod5.html\n` +
-                `6️⃣ *Módulo 6:* ${baseUrl}examen-fip-mod6.html\n` +
-                `7️⃣ *Módulo 7:* ${baseUrl}examen-fip-mod7.html\n` +
-                `8️⃣ *Módulo 8:* ${baseUrl}examen-fip-mod8.html\n` +
-                `🏆 *Examen Final:* ${baseUrl}examen-formulacion-inversion-publica.html\n\n` +
-                `Te recomendamos presentarlas en orden. ¡Éxitos! 🎓`;
+            const lineas = [
+                'Hola, aqui tienes el paquete completo de evaluaciones del *Tecnico Laboral en Formulacion y Proyecto de Inversion Publica* (Instituto Tecnico Elite):',
+                '',
+                '1. *Modulo 1:* ' + baseUrl + 'examen-fip-mod1.html',
+                '2. *Modulo 2:* ' + baseUrl + 'examen-fip-mod2.html',
+                '3. *Modulo 3:* ' + baseUrl + 'examen-fip-mod3.html',
+                '4. *Modulo 4:* ' + baseUrl + 'examen-fip-mod4.html',
+                '5. *Modulo 5:* ' + baseUrl + 'examen-fip-mod5.html',
+                '6. *Modulo 6:* ' + baseUrl + 'examen-fip-mod6.html',
+                '7. *Modulo 7:* ' + baseUrl + 'examen-fip-mod7.html',
+                '8. *Modulo 8:* ' + baseUrl + 'examen-fip-mod8.html',
+                '*Examen Final:* ' + baseUrl + 'examen-formulacion-inversion-publica.html',
+                '',
+                'Te recomendamos presentarlas en orden. Exitos.'
+            ];
+            const mensaje = lineas.join('\n');
 
-            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`, '_blank');
+            // Copia también al portapapeles por si quieres pegarlo directo
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(mensaje).catch(() => {});
+            }
+
+            window.open('https://wa.me/?text=' + encodeURIComponent(mensaje), '_blank');
         }
 
         function mostrarToast(mensaje) {
