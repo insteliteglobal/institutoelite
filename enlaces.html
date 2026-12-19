@@ -1388,8 +1388,8 @@
                         <td style="white-space:nowrap;">${fTxt}</td>
                         <td style="font-weight:800; color:${ok ? '#059669' : '#dc2626'};">${d.puntaje}%</td>
                         <td><span class="crm-badge ${badgeCls}">${estTxt}</span></td>
-                        <td>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <td style="white-space:nowrap;">
+                            <div style="display:flex; gap:6px; flex-wrap:nowrap; align-items:center;">
                                 <button class="btn-crm btn-proceso" onclick="verReporteExamen('${d.id}')"><i class="fas fa-list-check"></i> Ver</button>
                                 <button class="btn-crm btn-imprimir" onclick="imprimirActaExamen('${d.id}')"><i class="fas fa-print"></i> Acta</button>
                             </div>
