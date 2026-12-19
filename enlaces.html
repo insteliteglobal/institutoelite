@@ -584,7 +584,7 @@
                 </div>
 
                 <!-- ACORDEÓN TÉCNICO LABORAL: FORMULACIÓN Y PROYECTO DE INVERSIÓN PÚBLICA -->
-                <div class="tecnico-accordion open" data-category="tecnicos" data-title="Tecnico Laboral Formulacion Proyecto Inversion Publica MGA SUIFP PIIP DNP Modulos Practicas" id="acc-fip">
+                <div class="tecnico-accordion" data-category="tecnicos" data-title="Tecnico Laboral Formulacion Proyecto Inversion Publica MGA SUIFP PIIP DNP Modulos Practicas" id="acc-fip">
                     <div class="tecnico-header" onclick="toggleAcordeon('acc-fip')">
                         <div class="tecnico-header-info">
                             <div class="tecnico-header-icon"><i class="fas fa-landmark"></i></div>
@@ -1018,7 +1018,18 @@
         }
 
         function toggleAcordeon(id) {
-            document.getElementById(id).classList.toggle('open');
+            const actual = document.getElementById(id);
+            const estabaAbierto = actual.classList.contains('open');
+
+            // Cierra todos los demás técnicos abiertos
+            document.querySelectorAll('.tecnico-accordion').forEach(acc => {
+                acc.classList.remove('open');
+            });
+
+            // Si no estaba abierto, lo abre ahora
+            if (!estabaAbierto) {
+                actual.classList.add('open');
+            }
         }
 
         async function compartir(titulo, urlRelativa) {
