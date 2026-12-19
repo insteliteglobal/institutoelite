@@ -87,10 +87,16 @@
         .tab-content.active { display: block; animation: fadeSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
         @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
-        .search-bar { margin-bottom: 35px; position: relative; display: flex; align-items: center; }
+        .search-bar { margin-bottom: 22px; position: relative; display: flex; align-items: center; }
         .search-bar i { position: absolute; left: 22px; color: #a0aec0; font-size: 18px; }
         .search-bar input { width: 100%; padding: 18px 25px 18px 55px; border: 2px solid transparent; border-radius: 50px; font-size: 15px; font-weight: 500; transition: all 0.3s; background: #f4f7fb; color: var(--text-main); box-shadow: inset 0 2px 5px rgba(0,0,0,0.02); }
         .search-bar input:focus { outline: none; background: white; border-color: var(--accent-color); box-shadow: 0 10px 25px rgba(42,82,152,0.1); }
+
+        /* FILTROS DE CATEGORÍA EN EVALUACIONES */
+        .cat-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
+        .btn-cat { padding: 9px 18px; border-radius: 25px; border: 1px solid var(--border-color); background: #f8fafc; color: var(--text-muted); font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.25s; display: inline-flex; align-items: center; gap: 7px; }
+        .btn-cat.active { background: var(--primary-color); color: white; border-color: var(--primary-color); box-shadow: 0 4px 12px rgba(31,53,101,0.2); }
+        .btn-cat:hover:not(.active) { background: #e2e8f0; color: var(--primary-color); }
 
         .links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 25px; }
         .link-card { background: linear-gradient(135deg, var(--bg-1), var(--bg-2)); border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 20px; padding: 30px; display: flex; flex-direction: column; transition: all 0.4s; position: relative; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.03); }
@@ -111,6 +117,105 @@
         .btn-share { background: rgba(255, 255, 255, 0.85); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.3); flex: 1 1 100%; margin-top: 4px; }
         .btn-share:hover { background: #ffffff; color: #166534; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2); }
         .btn-share i { color: #25D366; font-size: 15px; }
+
+        /* ====== ACORDEÓN DE TÉCNICOS LABORALES ====== */
+        .tecnico-accordion {
+            background: white;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-top: 28px;
+            box-shadow: 0 8px 24px rgba(31,53,101,0.06);
+        }
+        .tecnico-header {
+            background: linear-gradient(135deg, #1f3565, #2a5298);
+            color: white;
+            padding: 20px 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            gap: 15px;
+        }
+        .tecnico-header-info { display: flex; align-items: center; gap: 15px; }
+        .tecnico-header-icon { width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+        .tecnico-header h3 { font-size: 18px; font-weight: 800; margin-bottom: 3px; }
+        .tecnico-header p { font-size: 13px; opacity: 0.9; }
+        .tecnico-chevron { font-size: 18px; transition: transform 0.3s; }
+        .tecnico-accordion.open .tecnico-chevron { transform: rotate(180deg); }
+        .tecnico-body { display: none; padding: 22px; background: #f8fafc; }
+        .tecnico-accordion.open .tecnico-body { display: block; }
+
+        .modulos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; }
+        .modulo-mini-card { background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; border-top: 4px solid #1f3565; box-shadow: 0 3px 10px rgba(0,0,0,0.02); }
+        .modulo-mini-card.es-final { border-top-color: #059669; background: #f0fdf4; }
+        .modulo-mini-card.es-practica { border-top-color: #d97706; background: #fffbeb; }
+        .modulo-badge { display: inline-block; width: fit-content; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 12px; background: #e8eef6; color: #1f3565; text-transform: uppercase; }
+        .modulo-mini-card.es-final .modulo-badge { background: #d1fae5; color: #065f46; }
+        .modulo-mini-card.es-practica .modulo-badge { background: #fef3c7; color: #92400e; }
+        .modulo-mini-card h4 { font-size: 14.5px; color: #1f2a44; line-height: 1.35; font-weight: 700; }
+        .modulo-mini-card p { font-size: 12.5px; color: #64748b; flex-grow: 1; }
+        .modulo-btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn-mod { flex: 1 1 calc(50% - 3px); padding: 8px 6px; font-size: 11.5px; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: 0.2s; }
+        .btn-mod-open { background: #1f3565; color: white; }
+        .btn-mod-key { background: #eef2f7; color: #1f3565; border: 1px solid #cbd5e1; }
+        .btn-mod-wa { flex: 1 1 100%; background: #ecfdf5; color: #15803d; border: 1px solid #a7f3d0; }
+        .btn-mod-practica { flex: 1 1 100%; background: #d97706; color: white; padding: 10px; font-size: 12.5px; }
+        .btn-mod-practica:hover { background: #b45309; }
+
+        /* ====== CONSULTA POR CÉDULA ====== */
+        .consulta-box {
+            background: linear-gradient(135deg, #f8fafc, #eef2f7);
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 26px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .consulta-box input {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: white;
+        }
+        .consulta-box input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(31,53,101,0.12); }
+        .btn-consultar-cedula {
+            padding: 14px 26px;
+            border-radius: 12px;
+            background: var(--primary-color);
+            color: white;
+            font-size: 14.5px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.25s;
+        }
+        .btn-consultar-cedula:hover { background: var(--primary-hover); }
+        .resumen-estudiante {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .resumen-card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.02); }
+        .resumen-card .val { font-size: 24px; font-weight: 800; color: var(--primary-color); }
+        .resumen-card .lbl { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 3px; }
+        .tabla-scroll { width: 100%; overflow-x: auto; }
+        .tabla-historial { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.03); font-size: 13.5px; }
+        .tabla-historial th { background: #1f3565; color: white; padding: 12px 14px; text-align: left; font-weight: 700; font-size: 12.5px; text-transform: uppercase; }
+        .tabla-historial td { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; color: #334155; vertical-align: middle; }
+        .tabla-historial tr:hover td { background: #f8fafc; }
 
         /* ====== CONTROLES CRM Y EVALUACIONES ====== */
         .toolbar-crm {
@@ -166,10 +271,10 @@
         .crm-card.estado-aprobado { border-left-color: #10b981; }
         .crm-card.estado-noaprobado { border-left-color: #ef4444; }
 
-        .crm-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px dashed #e2e8f0; padding-bottom: 12px;}
+        .crm-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px dashed #e2e8f0; padding-bottom: 12px; gap: 10px; flex-wrap: wrap; }
         .crm-radicado { font-size: 17.5px; font-weight: 800; color: var(--primary-color); }
         .crm-fecha { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; display: block;}
-        .crm-badge { padding: 6px 14px; border-radius: 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+        .crm-badge { padding: 6px 14px; border-radius: 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
         .badge-pendiente { background: #fef3c7; color: #d97706; }
         .badge-enproceso { background: #dbeafe; color: #2563eb; }
         .badge-finalizado { background: #d1fae5; color: #059669; }
@@ -185,19 +290,14 @@
         
         .btn-doc { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
         .btn-doc:hover { background: #e2e8f0; }
-        
         .btn-proceso { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
         .btn-proceso:hover { background: #dbeafe; }
-        
         .btn-finalizar { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
         .btn-finalizar:hover { background: #d1fae5; }
-        
         .btn-editar { background: #fef9c3; color: #ca8a04; border: 1px solid #fde047; }
         .btn-editar:hover { background: #fef08a; }
-
         .btn-imprimir { background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff; }
         .btn-imprimir:hover { background: #e9d5ff; }
-
         .btn-eliminar { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; margin-left: auto; }
         .btn-eliminar:hover { background: #fee2e2; }
 
@@ -215,12 +315,13 @@
         .btn-close:hover { color: #ef4444; }
         .modal-body { padding: 25px; overflow-y: auto; flex: 1; }
         
-        .modal-form-group { margin-bottom: 15px; }
-        .modal-form-group label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 5px; text-transform: capitalize; }
-        .modal-form-group input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; color: #334155; }
-        .modal-form-group input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(31, 53, 101, 0.1); }
+        .modal-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .modal-form-group { margin-bottom: 12px; }
+        .modal-form-group label { display: block; font-size: 12.5px; font-weight: 600; color: #475569; margin-bottom: 5px; }
+        .modal-form-group input, .modal-form-group select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; color: #334155; background: white; }
+        .modal-form-group input:focus, .modal-form-group select:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(31, 53, 101, 0.1); }
         
-        .modal-footer { padding: 15px 25px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 10px; background: #f8fafc; }
+        .modal-footer { padding: 15px 25px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 10px; background: #f8fafc; flex-wrap: wrap; }
         .btn-cancelar { padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1; background: white; color: #475569; transition: 0.2s; }
         .btn-cancelar:hover { background: #f1f5f9; }
         .btn-guardar { padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; background: var(--primary-color); color: white; transition: 0.2s; }
@@ -242,6 +343,7 @@
             .navbar nav a { width: 100%; text-align: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
             .btn-blanco { margin: 15px 0 0 0; width: 100%; max-width: 300px; padding: 12px; }
             .hero { height: 260px; padding: 40px 20px; }
+            .hero h1 { font-size: 30px; }
             .sidebar { width: 100%; position: relative; top: 0; padding: 10px; display: flex; overflow-x: auto; flex-direction: row; border-radius: 16px; white-space: nowrap; }
             .sidebar-header { display: none; }
             .tab-btn { flex: 0 0 auto; width: auto; padding: 14px 22px; border-left: none; border-radius: 12px; margin-right: 10px; background: #f8fafc; border: 1px solid transparent; }
@@ -249,6 +351,8 @@
             .content-area { padding: 25px 18px; }
             .btn-eliminar { margin-left: 0; }
             .toolbar-crm { flex-direction: column; align-items: stretch; }
+            .consulta-box { padding: 18px; }
+            .btn-consultar-cedula { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -285,6 +389,7 @@
             <button class="tab-btn" onclick="openTab(event, 'institucional')"><i class="fas fa-building"></i> Institucional</button>
             
             <div class="sidebar-header" style="margin-top: 25px;">CRM & Calificaciones</div>
+            <button class="tab-btn" onclick="openTab(event, 'consulta-cedula')"><i class="fas fa-magnifying-glass"></i> Consultar por Cédula</button>
             <button class="tab-btn" onclick="openTab(event, 'bandeja-examenes')"><i class="fas fa-file-circle-check"></i> Bandeja Exámenes</button>
             <button class="tab-btn" onclick="openTab(event, 'bandeja-siet')"><i class="fas fa-inbox"></i> Bandeja SIET</button>
             <button class="tab-btn" onclick="openTab(event, 'bandeja-oficial')"><i class="fas fa-id-card"></i> Bandeja Oficial</button>
@@ -297,12 +402,19 @@
                 <input type="text" id="searchInput" placeholder="Buscar evaluación, trámite o programa..." onkeyup="filterLinks()">
             </div>
 
-            <!-- TAB: 11 EVALUACIONES OFICIALES -->
+            <!-- TAB: EVALUACIONES OFICIALES -->
             <div id="evaluaciones" class="tab-content active">
-                <div class="links-grid">
+                <div class="cat-filters">
+                    <button class="btn-cat active" onclick="filtrarCategoria('todos', this)"><i class="fas fa-th-large"></i> Todos</button>
+                    <button class="btn-cat" onclick="filtrarCategoria('docentes', this)"><i class="fas fa-chalkboard-user"></i> Diplomados / Docentes</button>
+                    <button class="btn-cat" onclick="filtrarCategoria('salud', this)"><i class="fas fa-heartbeat"></i> Salud</button>
+                    <button class="btn-cat" onclick="filtrarCategoria('tecnicos', this)"><i class="fas fa-graduation-cap"></i> Técnicos Laborales</button>
+                </div>
+
+                <div class="links-grid" id="grid-evaluaciones">
                     
                     <!-- 1. Pedagogía y Didáctica -->
-                    <div class="link-card" style="--bg-1: #eef2ff; --bg-2: #e0e7ff; --accent-dark: #3730a3;" data-title="Pedagogia Didactica Innovacion Docente">
+                    <div class="link-card" data-category="docentes" style="--bg-1: #eef2ff; --bg-2: #e0e7ff; --accent-dark: #3730a3;" data-title="Pedagogia Didactica Innovacion Docente">
                         <div class="icon-wrapper"><i class="fas fa-chalkboard-teacher"></i></div>
                         <h3 class="link-title">Pedagogía y Didáctica</h3>
                         <p class="link-desc">Evaluación Docente: Pedagogía, Didáctica e Innovación Educativa.</p>
@@ -314,7 +426,7 @@
                     </div>
 
                     <!-- 2. Evaluación Formativa -->
-                    <div class="link-card" style="--bg-1: #fefce8; --bg-2: #fef9c3; --accent-dark: #854d0e;" data-title="Evaluacion Formativa Mejora Aprendizajes">
+                    <div class="link-card" data-category="docentes" style="--bg-1: #fefce8; --bg-2: #fef9c3; --accent-dark: #854d0e;" data-title="Evaluacion Formativa Mejora Aprendizajes">
                         <div class="icon-wrapper"><i class="fas fa-clipboard-check"></i></div>
                         <h3 class="link-title">Evaluación Formativa</h3>
                         <p class="link-desc">Evaluación Docente: Evaluación Formativa y Estrategias para el Mejoramiento.</p>
@@ -326,7 +438,7 @@
                     </div>
 
                     <!-- 3. Gestión y Liderazgo -->
-                    <div class="link-card" style="--bg-1: #f0fdf4; --bg-2: #dcfce7; --accent-dark: #166534;" data-title="Gestion Educativa Liderazgo Escolar Directiva">
+                    <div class="link-card" data-category="docentes" style="--bg-1: #f0fdf4; --bg-2: #dcfce7; --accent-dark: #166534;" data-title="Gestion Educativa Liderazgo Escolar Directiva">
                         <div class="icon-wrapper"><i class="fas fa-sitemap"></i></div>
                         <h3 class="link-title">Gestión y Liderazgo</h3>
                         <p class="link-desc">Evaluación Directiva: Gestión Educativa, Liderazgo Escolar y Convivencia.</p>
@@ -338,7 +450,7 @@
                     </div>
 
                     <!-- 4. Administración y Gobierno -->
-                    <div class="link-card" style="--bg-1: #f8fafc; --bg-2: #e2e8f0; --accent-dark: #334155;" data-title="Administracion Educativa Gobierno Escolar Gestion Institucional PEI">
+                    <div class="link-card" data-category="docentes" style="--bg-1: #f8fafc; --bg-2: #e2e8f0; --accent-dark: #334155;" data-title="Administracion Educativa Gobierno Escolar Gestion Institucional PEI">
                         <div class="icon-wrapper"><i class="fas fa-landmark"></i></div>
                         <h3 class="link-title">Administración y Gobierno</h3>
                         <p class="link-desc">Evaluación Institucional: Administración Educativa, Gobierno Escolar y PEI.</p>
@@ -350,7 +462,7 @@
                     </div>
 
                     <!-- 5. Planeación y Calidad -->
-                    <div class="link-card" style="--bg-1: #eff6ff; --bg-2: #dbeafe; --accent-dark: #1d4ed8;" data-title="Planeacion Institucional Gestion Calidad Educativa Indicadores">
+                    <div class="link-card" data-category="docentes" style="--bg-1: #eff6ff; --bg-2: #dbeafe; --accent-dark: #1d4ed8;" data-title="Planeacion Institucional Gestion Calidad Educativa Indicadores">
                         <div class="icon-wrapper"><i class="fas fa-chart-line"></i></div>
                         <h3 class="link-title">Planeación y Calidad</h3>
                         <p class="link-desc">Evaluación Directiva: Planeación Estratégica, Indicadores y Calidad Educativa.</p>
@@ -362,7 +474,7 @@
                     </div>
 
                     <!-- 6. Derechos Humanos y Paz -->
-                    <div class="link-card" style="--bg-1: #f0f9ff; --bg-2: #e0f2fe; --accent-dark: #0284c7;" data-title="Derechos Humanos Construccion Paz">
+                    <div class="link-card" data-category="docentes" style="--bg-1: #f0f9ff; --bg-2: #e0f2fe; --accent-dark: #0284c7;" data-title="Derechos Humanos Construccion Paz">
                         <div class="icon-wrapper"><i class="fas fa-dove"></i></div>
                         <h3 class="link-title">Derechos Humanos y Paz</h3>
                         <p class="link-desc">Evaluación Final: Derechos Humanos, Marco Constitucional y Construcción de Paz.</p>
@@ -374,7 +486,7 @@
                     </div>
 
                     <!-- 7. APS (Atención Primaria en Salud) -->
-                    <div class="link-card" style="--bg-1: #ecfdf5; --bg-2: #d1fae5; --accent-dark: #059669;" data-title="APS Atencion Primaria Salud Publica Comunitaria">
+                    <div class="link-card" data-category="salud" style="--bg-1: #ecfdf5; --bg-2: #d1fae5; --accent-dark: #059669;" data-title="APS Atencion Primaria Salud Publica Comunitaria">
                         <div class="icon-wrapper"><i class="fas fa-heartbeat"></i></div>
                         <h3 class="link-title">APS</h3>
                         <p class="link-desc">Evaluación Final: Atención Primaria en Salud, RIAS y Salud Pública.</p>
@@ -386,7 +498,7 @@
                     </div>
 
                     <!-- 8. Competencias ASIS -->
-                    <div class="link-card" style="--bg-1: #f5f3ff; --bg-2: #ede9fe; --accent-dark: #7c3aed;" data-title="ASIS Analisis Situacion Salud Epidemiologia Integrador">
+                    <div class="link-card" data-category="salud" style="--bg-1: #f5f3ff; --bg-2: #ede9fe; --accent-dark: #7c3aed;" data-title="ASIS Analisis Situacion Salud Epidemiologia Integrador">
                         <div class="icon-wrapper"><i class="fas fa-microscope"></i></div>
                         <h3 class="link-title">Competencias ASIS</h3>
                         <p class="link-desc">Examen Integrador: Evaluación de Competencias en Análisis de Situación de Salud.</p>
@@ -398,7 +510,7 @@
                     </div>
 
                     <!-- 9. FASS (Facturación y Auditoría) -->
-                    <div class="link-card" style="--bg-1: #fff7ed; --bg-2: #ffedd5; --accent-dark: #ea580c;" data-title="FASS Facturacion Auditoria Servicios Salud RIPS Glosas SOAT ISS">
+                    <div class="link-card" data-category="salud" style="--bg-1: #fff7ed; --bg-2: #ffedd5; --accent-dark: #ea580c;" data-title="FASS Facturacion Auditoria Servicios Salud RIPS Glosas SOAT ISS">
                         <div class="icon-wrapper"><i class="fas fa-file-invoice-dollar"></i></div>
                         <h3 class="link-title">Facturación y Auditoría (FASS)</h3>
                         <p class="link-desc">Evaluación Final: Facturación, RIPS, Manuales SOAT/ISS y Auditoría de Cuentas Médicas.</p>
@@ -410,7 +522,7 @@
                     </div>
 
                     <!-- 10. SMC (Salud Mental y Apoyo) -->
-                    <div class="link-card" style="--bg-1: #f0fdfa; --bg-2: #ccfbf1; --accent-dark: #0d9488;" data-title="SMC Salud Mental Comunitaria Apoyo Psicosocial PAP mhGAP">
+                    <div class="link-card" data-category="salud" style="--bg-1: #f0fdfa; --bg-2: #ccfbf1; --accent-dark: #0d9488;" data-title="SMC Salud Mental Comunitaria Apoyo Psicosocial PAP mhGAP">
                         <div class="icon-wrapper"><i class="fas fa-brain"></i></div>
                         <h3 class="link-title">Salud Mental y Apoyo (SMC)</h3>
                         <p class="link-desc">Evaluación Final: Salud Mental Comunitaria, Apoyo Psicosocial y Primeros Auxilios Psicológicos.</p>
@@ -422,7 +534,7 @@
                     </div>
 
                     <!-- 11. SPGB (Salud Pública y Gestión) -->
-                    <div class="link-card" style="--bg-1: #fff1f2; --bg-2: #ffe4e6; --accent-dark: #e11d48;" data-title="SPGB Salud Publica Gestion Bienestar Epidemiologia FESP Determinantes">
+                    <div class="link-card" data-category="salud" style="--bg-1: #fff1f2; --bg-2: #ffe4e6; --accent-dark: #e11d48;" data-title="SPGB Salud Publica Gestion Bienestar Epidemiologia FESP Determinantes">
                         <div class="icon-wrapper"><i class="fas fa-hands-holding-circle"></i></div>
                         <h3 class="link-title">Salud Pública y Gestión (SPGB)</h3>
                         <p class="link-desc">Evaluación Final: Salud Pública, Determinantes Sociales, Epidemiología y Gestión del Bienestar.</p>
@@ -434,7 +546,7 @@
                     </div>
 
                     <!-- 12. Pedagogía Digital e IA -->
-                    <div class="link-card" style="--bg-1: #ecfeff; --bg-2: #cffafe; --accent-dark: #0e7490;" data-title="Pedagogia Digital Inteligencia Artificial IA Aplicadas Aula">
+                    <div class="link-card" data-category="docentes" style="--bg-1: #ecfeff; --bg-2: #cffafe; --accent-dark: #0e7490;" data-title="Pedagogia Digital Inteligencia Artificial IA Aplicadas Aula">
                         <div class="icon-wrapper"><i class="fas fa-robot"></i></div>
                         <h3 class="link-title">Pedagogía Digital e IA</h3>
                         <p class="link-desc">Evaluación Docente: Pedagogía Digital e Inteligencia Artificial Aplicadas al Aula.</p>
@@ -446,7 +558,7 @@
                     </div>
 
                     <!-- 13. Educación Inclusiva y DUA -->
-                    <div class="link-card" style="--bg-1: #fdf4ff; --bg-2: #fae8ff; --accent-dark: #a21caf;" data-title="Educacion Inclusiva DUA Ajustes Razonables PIAR Aula">
+                    <div class="link-card" data-category="docentes" style="--bg-1: #fdf4ff; --bg-2: #fae8ff; --accent-dark: #a21caf;" data-title="Educacion Inclusiva DUA Ajustes Razonables PIAR Aula">
                         <div class="icon-wrapper"><i class="fas fa-universal-access"></i></div>
                         <h3 class="link-title">Educación Inclusiva y DUA</h3>
                         <p class="link-desc">Evaluación Docente: Educación Inclusiva, DUA y Ajustes Razonables en el Aula.</p>
@@ -458,7 +570,7 @@
                     </div>
 
                     <!-- 14. Uso Pedagógico de las TIC en AVA -->
-                    <div class="link-card" style="--bg-1: #f0f9ff; --bg-2: #e0f2fe; --accent-dark: #0369a1;" data-title="Uso Pedagogico TIC Ambientes Virtuales Aprendizaje AVA LMS Moodle">
+                    <div class="link-card" data-category="docentes" style="--bg-1: #f0f9ff; --bg-2: #e0f2fe; --accent-dark: #0369a1;" data-title="Uso Pedagogico TIC Ambientes Virtuales Aprendizaje AVA LMS Moodle">
                         <div class="icon-wrapper"><i class="fas fa-network-wired"></i></div>
                         <h3 class="link-title">TIC en Ambientes Virtuales (AVA)</h3>
                         <p class="link-desc">Evaluación Docente: Uso Pedagógico de las TIC en Ambientes Virtuales de Aprendizaje.</p>
@@ -468,18 +580,144 @@
                             <button class="btn-action btn-share" onclick="compartir('el examen de Uso Pedagógico de las TIC en Ambientes Virtuales de Aprendizaje', 'examen-uso-pedagogico-tic-ava.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
                         </div>
                     </div>
-<!-- 15. Técnico Laboral en Formulación y Proyecto de Inversión Pública -->
-                    <div class="link-card" style="--bg-1: #f0fdf4; --bg-2: #dcfce7; --accent-dark: #15803d;" data-title="Tecnico Laboral Formulacion Proyecto Inversion Publica MGA SUIFP PIIP DNP">
-                        <div class="icon-wrapper"><i class="fas fa-landmark"></i></div>
-                        <h3 class="link-title">Formulación e Inversión Pública</h3>
-                        <p class="link-desc">Técnico Laboral en Formulación y Proyecto de Inversión Pública (600 horas).</p>
-                        <div class="btn-group">
-                            <a href="examen-formulacion-inversion-publica.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="respuestas-formulacion-inversion-publica.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen final del Técnico Laboral en Formulación y Proyecto de Inversión Pública', 'examen-formulacion-inversion-publica.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
+
+                </div>
+
+                <!-- ACORDEÓN TÉCNICO LABORAL: FORMULACIÓN Y PROYECTO DE INVERSIÓN PÚBLICA -->
+                <div class="tecnico-accordion open" data-category="tecnicos" data-title="Tecnico Laboral Formulacion Proyecto Inversion Publica MGA SUIFP PIIP DNP Modulos Practicas" id="acc-fip">
+                    <div class="tecnico-header" onclick="toggleAcordeon('acc-fip')">
+                        <div class="tecnico-header-info">
+                            <div class="tecnico-header-icon"><i class="fas fa-landmark"></i></div>
+                            <div>
+                                <h3>Técnico Laboral en Formulación y Proyecto de Inversión Pública</h3>
+                                <p>600 horas (300 teóricas + 300 prácticas) • 8 Exámenes Modulares + Examen Final + Constancia de Prácticas</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down tecnico-chevron"></i>
+                    </div>
+                    <div class="tecnico-body">
+                        <div class="modulos-grid">
+                            <!-- MÓDULO 1 -->
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Módulo 1 • 40h</span>
+                                <h4>Estado, planeación e inversión pública</h4>
+                                <p>12 preguntas • Ciclo de inversión, planes, competencias y bancos.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="examen-fip-mod1.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="respuestas-fip-mod1.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen del Módulo 1: Estado, planeación e inversión pública (T.L. Formulación y Proyecto de Inversión Pública)', 'examen-fip-mod1.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+
+                            <!-- MÓDULO 2 -->
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Módulo 2 • 40h</span>
+                                <h4>Identificación de problemas, actores y marco lógico</h4>
+                                <p>12 preguntas • Diagnóstico, línea base, árboles y alternativas.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="examen-fip-mod2.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="respuestas-fip-mod2.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen del Módulo 2: Identificación de problemas, actores y marco lógico', 'examen-fip-mod2.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+
+                            <!-- MÓDULO 3 -->
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Módulo 3 • 40h</span>
+                                <h4>Preparación y estructuración del proyecto</h4>
+                                <p>12 preguntas • Productos, costos, memoria de cálculo, cronograma y riesgos.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="examen-fip-mod3.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="respuestas-fip-mod3.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen del Módulo 3: Preparación y estructuración del proyecto', 'examen-fip-mod3.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+
+                            <!-- MÓDULO 4 -->
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Módulo 4 • 40h</span>
+                                <h4>Evaluación, viabilidad y programación</h4>
+                                <p>12 preguntas • Evaluación ex ante, VPN, sensibilidad y viabilidad.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="examen-fip-mod4.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="respuestas-fip-mod4.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen del Módulo 4: Evaluación, viabilidad y programación', 'examen-fip-mod4.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+
+                            <!-- MÓDULO 5 -->
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Módulo 5 • 40h</span>
+                                <h4>Aplicación práctica en MGA Web</h4>
+                                <p>12 preguntas • Campos MGA, consistencia, versiones y seguridad.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="examen-fip-mod5.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="respuestas-fip-mod5.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen del Módulo 5: Aplicación práctica en MGA Web', 'examen-fip-mod5.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+
+                            <!-- MÓDULO 6 -->
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Módulo 6 • 40h</span>
+                                <h4>Gestión y registro en sistemas DNP</h4>
+                                <p>12 preguntas • SUIFP, PIIP, bancos territoriales y expedientes.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="examen-fip-mod6.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="respuestas-fip-mod6.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen del Módulo 6: Gestión y registro en sistemas DNP', 'examen-fip-mod6.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+
+                            <!-- MÓDULO 7 -->
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Módulo 7 • 40h</span>
+                                <h4>Seguimiento, indicadores, riesgos y cierre</h4>
+                                <p>12 preguntas • Avance físico-financiero, desviaciones e informes.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="examen-fip-mod7.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="respuestas-fip-mod7.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen del Módulo 7: Seguimiento, indicadores, riesgos y cierre', 'examen-fip-mod7.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+
+                            <!-- MÓDULO 8 -->
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Módulo 8 • 20h</span>
+                                <h4>Proyecto integrador de inversión pública</h4>
+                                <p>12 preguntas • Consolidación, auditoría y sustentación final.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="examen-fip-mod8.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="respuestas-fip-mod8.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen del Módulo 8: Proyecto integrador de inversión pública', 'examen-fip-mod8.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+
+                            <!-- EXAMEN FINAL INTEGRADOR -->
+                            <div class="modulo-mini-card es-final">
+                                <span class="modulo-badge">Examen Final • 40 preg.</span>
+                                <h4>Evaluación Final Integradora</h4>
+                                <p>Evaluación integral del Técnico Laboral en Formulación y Proyecto de Inversión Pública.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="examen-formulacion-inversion-publica.html" target="_blank" class="btn-mod btn-mod-open" style="background:#059669;"><i class="fas fa-award"></i> Abrir Final</a>
+                                    <a href="respuestas-formulacion-inversion-publica.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el Examen Final del Técnico Laboral en Formulación y Proyecto de Inversión Pública', 'examen-formulacion-inversion-publica.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+
+                            <!-- MÓDULO 9: PRÁCTICAS LABORALES -->
+                            <div class="modulo-mini-card es-practica">
+                                <span class="modulo-badge">Módulo 9 • 300h</span>
+                                <h4>Constancia de Prácticas Laborales</h4>
+                                <p>Genera en PDF la constancia formal de práctica o experiencia laboral validada con membrete y firmas.</p>
+                                <div class="modulo-btn-row">
+                                    <button type="button" class="btn-mod btn-mod-practica" onclick="abrirModalPracticas('Técnico Laboral en Formulación y Proyecto de Inversión Pública', '300')">
+                                        <i class="fas fa-file-contract"></i> Emitir Constancia de Prácticas
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-
                 </div>
             </div>
 
@@ -519,6 +757,28 @@
                             <a href="inicio.html" target="_blank" class="btn-action btn-open">Visitar Web</a>
                             <button class="btn-action btn-share" onclick="compartir('la Página Oficial del Instituto Técnico Élite', 'inicio.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: CONSULTA INTERNA DE EXÁMENES POR CÉDULA -->
+            <div id="consulta-cedula" class="tab-content">
+                <h2 style="color: var(--primary-color); margin-bottom: 10px;">Consulta de Historial de Exámenes por Cédula</h2>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">
+                    Ingresa el número de documento del estudiante para consultar todas sus evaluaciones, ver respuestas o imprimir sus actas oficiales.
+                </p>
+
+                <div class="consulta-box">
+                    <input type="text" id="inputCedulaConsulta" placeholder="Ej: 1022960206" onkeydown="if(event.key==='Enter') consultarExamenesPorCedula()">
+                    <button type="button" class="btn-consultar-cedula" onclick="consultarExamenesPorCedula()">
+                        <i class="fas fa-search"></i> Consultar Historial
+                    </button>
+                </div>
+
+                <div id="resultadoConsultaCedula">
+                    <div class="empty-state">
+                        <i class="fas fa-id-card-clip"></i>
+                        Escribe un número de cédula y presiona <strong>Consultar Historial</strong>.
                     </div>
                 </div>
             </div>
@@ -642,6 +902,75 @@
         </div>
     </div>
 
+    <!-- MODAL CONSTANCIA DE PRÁCTICAS LABORALES (MÓDULO 9) -->
+    <div class="modal-overlay" id="modalPracticas">
+        <div class="modal-content" style="max-width: 680px;">
+            <div class="modal-header" style="background: linear-gradient(to right, #b45309, #d97706); color: white;">
+                <h3 style="color: white; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-file-contract"></i> Constancia de Prácticas Laborales
+                </h3>
+                <button class="btn-close" onclick="cerrarModalPracticas()" style="color: rgba(255,255,255,0.85);"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 13px; color: #475569; margin-bottom: 14px; line-height: 1.45;">
+                    Diligencia los datos para expedir la <strong>Constancia de Práctica o Experiencia Laboral Validada</strong> (requisito formativo conforme al Decreto 1075 de 2015 y Ley 1064 de 2006).
+                </p>
+                <div class="modal-form-grid">
+                    <div class="modal-form-group" style="grid-column: 1 / -1;">
+                        <label>Programa / Técnico Laboral:</label>
+                        <input type="text" id="pr_programa" value="Técnico Laboral en Formulación y Proyecto de Inversión Pública">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>Nombre completo del estudiante:</label>
+                        <input type="text" id="pr_nombre" placeholder="Nombres y Apellidos">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>Tipo y N° de Documento:</label>
+                        <input type="text" id="pr_documento" placeholder="Ej: CC 1000123456">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>Entidad / Empresa de práctica:</label>
+                        <input type="text" id="pr_entidad" placeholder="Ej: Alcaldía Municipal de Lorica">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>Ciudad / Municipio:</label>
+                        <input type="text" id="pr_ciudad" placeholder="Ej: Santa Cruz de Lorica">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>Fecha de inicio:</label>
+                        <input type="date" id="pr_inicio">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>Fecha de finalización:</label>
+                        <input type="date" id="pr_fin">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>Intensidad horaria (horas):</label>
+                        <input type="number" id="pr_horas" value="300">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>Fecha de expedición:</label>
+                        <input type="text" id="pr_expedicion" placeholder="Ej: 18 de diciembre de 2026">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>Supervisor / Jefe inmediato en empresa:</label>
+                        <input type="text" id="pr_supervisor" placeholder="Nombre del supervisor">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>Cargo del supervisor:</label>
+                        <input type="text" id="pr_cargo_sup" placeholder="Ej: Secretario de Planeación">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancelar" onclick="cerrarModalPracticas()">Cancelar</button>
+                <button class="btn-guardar" onclick="imprimirConstanciaPracticas()" style="background:#b45309; display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-print"></i> Generar PDF de Prácticas
+                </button>
+            </div>
+        </div>
+    </div>
+
     <div id="toast"><i class="fas fa-check-circle"></i> <span>Acción realizada exitosamente</span></div>
 
     <!-- SCRIPT DE INTERFAZ -->
@@ -655,7 +984,7 @@
             evt.currentTarget.classList.add('active');
             
             const buscador = document.getElementById('barraBusqueda');
-            if(tabId.includes('bandeja')) { buscador.style.display = 'none'; } 
+            if(tabId.includes('bandeja') || tabId === 'consulta-cedula') { buscador.style.display = 'none'; } 
             else { buscador.style.display = 'flex'; }
 
             if(window.innerWidth <= 1100) {
@@ -669,6 +998,27 @@
                 const title = (card.getAttribute('data-title') || '').toLowerCase();
                 card.style.display = title.includes(input) ? 'flex' : 'none';
             });
+            document.querySelectorAll('.tecnico-accordion').forEach(acc => {
+                const title = (acc.getAttribute('data-title') || '').toLowerCase();
+                acc.style.display = title.includes(input) ? 'block' : 'none';
+            });
+        }
+
+        function filtrarCategoria(cat, btn) {
+            document.querySelectorAll('.btn-cat').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#grid-evaluaciones .link-card').forEach(card => {
+                const c = card.getAttribute('data-category');
+                card.style.display = (cat === 'todos' || c === cat) ? 'flex' : 'none';
+            });
+            document.querySelectorAll('.tecnico-accordion').forEach(acc => {
+                const c = acc.getAttribute('data-category');
+                acc.style.display = (cat === 'todos' || c === cat) ? 'block' : 'none';
+            });
+        }
+
+        function toggleAcordeon(id) {
+            document.getElementById(id).classList.toggle('open');
         }
 
         async function compartir(titulo, urlRelativa) {
@@ -685,22 +1035,15 @@
             
             if (navigator.share) {
                 try {
-                    await navigator.share({
-                        title: 'Instituto Técnico Élite',
-                        text: mensaje
-                    });
+                    await navigator.share({ title: 'Instituto Técnico Élite', text: mensaje });
                 } catch (err) {
                     if (err.name !== 'AbortError') {
-                        const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
-                        window.open(waUrl, '_blank');
+                        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`, '_blank');
                     }
                 }
             } else {
-                navigator.clipboard.writeText(mensaje).then(() => {
-                    mostrarToast("Mensaje copiado al portapapeles");
-                });
-                const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
-                window.open(waUrl, '_blank');
+                navigator.clipboard.writeText(mensaje).then(() => mostrarToast("Mensaje copiado al portapapeles"));
+                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`, '_blank');
             }
         }
 
@@ -726,23 +1069,178 @@
             window.idActaParaImprimir = null;
         }
 
-        function sincronizarCalendarioActa(valorIso) {
-            if (!valorIso) return;
+        function formatearFechaLarga(valorIso) {
+            if (!valorIso) return '';
             const partes = valorIso.split('-');
             if (partes.length === 3) {
                 const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-                const anio = partes[0];
-                const mes = meses[parseInt(partes[1], 10) - 1];
-                const dia = parseInt(partes[2], 10);
-                document.getElementById('inputFechaActaManual').value = `${dia} de ${mes} de ${anio}`;
+                return `${parseInt(partes[2], 10)} de ${meses[parseInt(partes[1], 10) - 1]} de ${partes[0]}`;
             }
+            return valorIso;
+        }
+
+        function sincronizarCalendarioActa(valorIso) {
+            if (!valorIso) return;
+            document.getElementById('inputFechaActaManual').value = formatearFechaLarga(valorIso);
+        }
+
+        function abrirModalPracticas(programa, horas) {
+            document.getElementById('pr_programa').value = programa;
+            document.getElementById('pr_horas').value = horas;
+            const hoy = new Date();
+            const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+            document.getElementById('pr_expedicion').value = `${hoy.getDate()} de ${meses[hoy.getMonth()]} de ${hoy.getFullYear()}`;
+            document.getElementById('modalPracticas').classList.add('active');
+        }
+
+        function cerrarModalPracticas() {
+            document.getElementById('modalPracticas').classList.remove('active');
+        }
+
+        function imprimirConstanciaPracticas() {
+            const programa = document.getElementById('pr_programa').value.trim();
+            const nombre = document.getElementById('pr_nombre').value.trim();
+            const documento = document.getElementById('pr_documento').value.trim();
+            const entidad = document.getElementById('pr_entidad').value.trim();
+            const ciudad = document.getElementById('pr_ciudad').value.trim() || 'Santa Cruz de Lorica';
+            const fInicio = formatearFechaLarga(document.getElementById('pr_inicio').value) || '__________';
+            const fFin = formatearFechaLarga(document.getElementById('pr_fin').value) || '__________';
+            const horas = document.getElementById('pr_horas').value.trim() || '300';
+            const fExp = document.getElementById('pr_expedicion').value.trim() || new Date().toLocaleDateString('es-CO');
+            const supervisor = document.getElementById('pr_supervisor').value.trim() || 'No especificado';
+            const cargoSup = document.getElementById('pr_cargo_sup').value.trim() || 'Supervisor de Práctica';
+
+            if (!nombre || !documento || !entidad) {
+                alert("Por favor completa al menos: Nombre del estudiante, Documento y Entidad de práctica.");
+                return;
+            }
+
+            const codigo = 'PR-' + Date.now().toString(36).toUpperCase().slice(-6);
+            const baseUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+            const logoUrl = baseUrl + 'logo-elite.png';
+            const firmaMilkarUrl = baseUrl + 'firma-milkar.jpg';
+
+            cerrarModalPracticas();
+
+            const html = `
+                <html>
+                <head>
+                    <title>Constancia de Prácticas Laborales - ${nombre}</title>
+                    <style>
+                        @page { size: letter; margin: 10mm 14mm; }
+                        * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+                        html, body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; margin: 0; padding: 0; background: #fff; height: 100%; }
+                        .hoja { border: 2px solid #1f3565; border-radius: 10px; padding: 18px 26px; height: 256mm; max-height: 256mm; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; page-break-after: avoid; break-inside: avoid; }
+                        .franja { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, #1f3565 0%, #2a5298 65%, #d4af37 100%); }
+                        .membrete { display: flex; align-items: center; justify-content: space-between; border-bottom: 2.5px solid #1f3565; padding-bottom: 12px; margin-top: 4px; gap: 14px; }
+                        .membrete-logo { width: 80px; height: 80px; object-fit: contain; flex-shrink: 0; }
+                        .membrete-info { flex: 1; text-align: center; }
+                        .membrete-info h1 { margin: 0; color: #1f3565; font-size: 21px; font-weight: 900; text-transform: uppercase; }
+                        .membrete-info .lema { color: #2a5298; font-size: 10.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; margin: 2px 0 4px 0; }
+                        .membrete-info .legal { font-size: 9.8px; color: #475569; line-height: 1.38; }
+                        .radicado { text-align: right; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 8px 12px; font-size: 10px; color: #92400e; flex-shrink: 0; }
+                        .radicado strong { display: block; font-size: 12px; color: #1f3565; margin-top: 2px; }
+                        .titulo { text-align: center; margin: 14px 0 10px 0; }
+                        .titulo h2 { margin: 0; font-size: 15px; color: #1f3565; text-transform: uppercase; letter-spacing: 1px; background: #eef2f7; display: inline-block; padding: 7px 22px; border-radius: 20px; border: 1px solid #cbd5e1; }
+                        .texto { font-size: 12.8px; line-height: 1.6; text-align: justify; color: #334155; margin-bottom: 14px; }
+                        table { width: 100%; border-collapse: collapse; font-size: 12.3px; margin-bottom: 14px; }
+                        th, td { padding: 8px 12px; border: 1px solid #cbd5e1; }
+                        th { background: #f8fafc; color: #1f3565; text-align: left; width: 35%; font-weight: 700; text-transform: uppercase; font-size: 11px; }
+                        td { color: #0f172a; font-weight: 600; }
+                        .nota-legal { background: #f8fafc; border-left: 4px solid #1f3565; padding: 10px 14px; font-size: 10.5px; color: #475569; line-height: 1.45; margin-bottom: 10px; }
+                        .firma-bloque { margin-top: 12px; display: flex; justify-content: space-around; align-items: flex-end; text-align: center; }
+                        .firma-caja { width: 250px; display: flex; flex-direction: column; align-items: center; }
+                        .firma-espacio { height: 52px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 2px; }
+                        .firma-img { max-height: 50px; max-width: 210px; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.45) brightness(1.08); }
+                        .linea-firma { width: 100%; border-top: 1.5px solid #1f3565; margin-bottom: 5px; }
+                        .firma-caja strong { display: block; font-size: 11.5px; color: #1f3565; text-transform: uppercase; }
+                        .firma-caja span { font-size: 10px; color: #64748b; font-weight: 600; }
+                        .footer { margin-top: 14px; border-top: 2px solid #1f3565; padding-top: 8px; text-align: center; font-size: 9.8px; color: #475569; line-height: 1.4; }
+                    </style>
+                </head>
+                <body>
+                    <div class="hoja">
+                        <div class="franja"></div>
+                        <div>
+                            <div class="membrete">
+                                <img src="${logoUrl}" alt="Logo Élite" class="membrete-logo" onerror="this.style.display='none'">
+                                <div class="membrete-info">
+                                    <h1>Instituto Técnico Élite</h1>
+                                    <div class="lema">Educación que Transforma</div>
+                                    <div class="legal">
+                                        Institución de Educación para el Trabajo y el Desarrollo Humano<br>
+                                        <strong>NIT:</strong> 1063178581-2 • Licencia de Funcionamiento Res. N° 3566 del 22 de dic. de 2025<br>
+                                        Secretaría de Educación Municipal de Santa Cruz de Lorica
+                                    </div>
+                                </div>
+                                <div class="radicado">
+                                    CONSTANCIA
+                                    <strong>${codigo}</strong>
+                                </div>
+                            </div>
+
+                            <div class="titulo">
+                                <h2>Constancia de Práctica Laboral / Experiencia Validada</h2>
+                            </div>
+
+                            <p class="texto">
+                                La Dirección Académica del <strong>Instituto Técnico Élite</strong> hace constar que el(la) estudiante <strong>${nombre.toUpperCase()}</strong>, identificado(a) con documento <strong>${documento}</strong>, desarrolló y aprobó satisfactoriamente su componente de <strong>Práctica Laboral o Experiencia Laboral Validada</strong> correspondiente al programa <strong>${programa}</strong>, cumpliendo con los requisitos formativos establecidos en el plan de estudios institucional.
+                            </p>
+
+                            <table>
+                                <tr><th>Estudiante / Practicante:</th><td>${nombre.toUpperCase()}</td></tr>
+                                <tr><th>Documento de Identidad:</th><td>${documento}</td></tr>
+                                <tr><th>Programa de Formación:</th><td>${programa}</td></tr>
+                                <tr><th>Entidad / Empresa de Práctica:</th><td>${entidad}</td></tr>
+                                <tr><th>Ciudad / Municipio:</th><td>${ciudad}</td></tr>
+                                <tr><th>Periodo de Ejecución:</th><td>Del ${fInicio} al ${fFin}</td></tr>
+                                <tr><th>Intensidad Horaria Validada:</th><td>${horas} horas prácticas</td></tr>
+                                <tr><th>Supervisor / Jefe Inmediato:</th><td>${supervisor} — ${cargoSup}</td></tr>
+                            </table>
+
+                            <div class="nota-legal">
+                                <strong>Alcance jurídico y formativo:</strong> La presente constancia se expide exclusivamente como soporte del componente práctico de formación para el trabajo y el desarrollo humano (Ley 1064 de 2006 y Decreto Único Reglamentario 1075 de 2015). <strong>No constituye contrato laboral</strong>, ni genera vínculo prestacional con la institución educativa, y <strong>no reemplaza el Certificado de Aptitud Ocupacional</strong> oficial.
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="firma-bloque">
+                                <div class="firma-caja">
+                                    <div class="firma-espacio"></div>
+                                    <div class="linea-firma"></div>
+                                    <strong>Coordinación Académica</strong>
+                                    <span>Instituto Técnico Élite</span>
+                                </div>
+                                <div class="firma-caja">
+                                    <div class="firma-espacio">
+                                        <img src="${firmaMilkarUrl}" alt="Firma Secretario de Notas" class="firma-img" onerror="this.style.display='none'">
+                                    </div>
+                                    <div class="linea-firma"></div>
+                                    <strong>MILKAR DÍAZ</strong>
+                                    <span>Secretario de Notas</span>
+                                </div>
+                            </div>
+                            <div class="footer">
+                                <strong>Instituto Técnico Élite</strong> • NIT: 1063178581-2 • Web: www.institutoelite.edu.co<br>
+                                Dirección: Carrera 27 - Calle 21 - N° 113 Apto 102, Barrio San Miguel, Lorica - Córdoba • Tel: 304 577 8728 / 305 342 4943<br>
+                                Expedida el ${fExp}
+                            </div>
+                        </div>
+                    </div>
+                    <script>window.onload = function() { setTimeout(function() { window.print(); window.close(); }, 450); };<\/script>
+                </body>
+                </html>
+            `;
+            const win = window.open('', '_blank', 'width=850,height=950');
+            win.document.write(html);
+            win.document.close();
         }
     </script>
     
     <!-- SINCRONIZACIÓN FIREBASE Y CALIFICACIÓN AUTOMÁTICA -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, onSnapshot, query, orderBy, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, collection, onSnapshot, query, orderBy, where, getDocs, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyB_p4Ha6LhDneiqxu-HLFt9G8BRnszH1ho",
@@ -770,17 +1268,12 @@
         onSnapshot(qMatriculas, (snapshot) => {
             window.datosSIET = [];
             window.datosOficial = [];
-            
-            snapshot.forEach((doc) => {
-                const data = doc.data();
-                data.id = doc.id; 
-                if (data.origen === 'Matrícula SIET') {
-                    window.datosSIET.push(data);
-                } else if (data.origen === 'Registro Estudiantes') {
-                    window.datosOficial.push(data);
-                }
+            snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                data.id = docSnap.id; 
+                if (data.origen === 'Matrícula SIET') window.datosSIET.push(data);
+                else if (data.origen === 'Registro Estudiantes') window.datosOficial.push(data);
             });
-
             renderizarCRM('siet', window.datosSIET, window.filtroActualSIET);
             renderizarCRM('oficial', window.datosOficial, window.filtroActualOficial);
         });
@@ -789,33 +1282,126 @@
         const qExamenes = query(collection(db, "evaluaciones"), orderBy("fechaRegistro", "desc"));
         onSnapshot(qExamenes, (snapshot) => {
             window.datosExamenes = [];
-            snapshot.forEach((doc) => {
-                const data = doc.data();
-                data.id = doc.id;
+            snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                data.id = docSnap.id;
                 window.datosExamenes.push(data);
             });
             renderizarExamenes(window.filtroActualExamenes);
         });
 
+        // 3. CONSULTA DE HISTORIAL DE EXÁMENES POR CÉDULA
+        window.consultarExamenesPorCedula = async () => {
+            const cedula = document.getElementById('inputCedulaConsulta').value.trim();
+            const contenedor = document.getElementById('resultadoConsultaCedula');
+
+            if (!cedula) {
+                contenedor.innerHTML = `<div class="empty-state" style="color:#dc2626;"><i class="fas fa-exclamation-circle" style="color:#dc2626;"></i> Ingresa un número de cédula válido.</div>`;
+                return;
+            }
+
+            contenedor.innerHTML = `<div class="empty-state"><i class="fas fa-spinner fa-spin"></i> Consultando historial en Firebase para la cédula ${cedula}...</div>`;
+
+            // Filtra primero desde la memoria sincronizada (instantáneo) y complementa si es necesario
+            let resultados = window.datosExamenes.filter(e => String(e.documento || '').trim() === cedula);
+
+            if (resultados.length === 0) {
+                try {
+                    const q = query(collection(db, "evaluaciones"), where("documento", "==", cedula));
+                    const snap = await getDocs(q);
+                    snap.forEach((docSnap) => {
+                        const d = docSnap.data();
+                        d.id = docSnap.id;
+                        resultados.push(d);
+                        if (!window.datosExamenes.some(x => x.id === d.id)) {
+                            window.datosExamenes.push(d);
+                        }
+                    });
+                } catch (err) {
+                    console.error("Error consultando por cédula:", err);
+                }
+            }
+
+            if (resultados.length === 0) {
+                contenedor.innerHTML = `<div class="empty-state"><i class="fas fa-folder-open"></i> No se encontraron evaluaciones registradas para la cédula <strong>${cedula}</strong>.</div>`;
+                return;
+            }
+
+            // Ordena del más reciente al más antiguo
+            resultados.sort((a, b) => {
+                const ta = a.fechaRegistro ? a.fechaRegistro.toDate().getTime() : 0;
+                const tb = b.fechaRegistro ? b.fechaRegistro.toDate().getTime() : 0;
+                return tb - ta;
+            });
+
+            const total = resultados.length;
+            const aprobados = resultados.filter(r => (parseFloat(r.puntaje) || 0) >= window.umbralAprobacion).length;
+            const suma = resultados.reduce((acc, r) => acc + (parseFloat(r.puntaje) || 0), 0);
+            const promedio = Math.round(suma / total);
+            const nombreEst = resultados[0].nombre || 'Estudiante';
+
+            let html = `
+                <div style="background:white; border:1px solid #e2e8f0; border-left:5px solid #1f3565; border-radius:12px; padding:16px 20px; margin-bottom:18px;">
+                    <div style="font-size:18px; font-weight:800; color:#1f3565;">${nombreEst}</div>
+                    <div style="font-size:13px; color:#64748b; margin-top:2px;">Documento: <strong>${cedula}</strong> • Área: ${resultados[0].profesion || 'No especificada'}</div>
+                </div>
+                <div class="resumen-estudiante">
+                    <div class="resumen-card"><div class="val">${total}</div><div class="lbl">Exámenes Presentados</div></div>
+                    <div class="resumen-card"><div class="val" style="color:#059669;">${aprobados}</div><div class="lbl">Aprobados (≥ ${window.umbralAprobacion}%)</div></div>
+                    <div class="resumen-card"><div class="val">${promedio}%</div><div class="lbl">Promedio General</div></div>
+                </div>
+                <div class="tabla-scroll">
+                    <table class="tabla-historial">
+                        <thead>
+                            <tr>
+                                <th>Evaluación / Módulo</th>
+                                <th>Fecha</th>
+                                <th>Puntaje</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            resultados.forEach(d => {
+                const p = parseFloat(d.puntaje) || 0;
+                const ok = p >= window.umbralAprobacion;
+                const badgeCls = ok ? 'badge-aprobado' : 'badge-noaprobado';
+                const estTxt = ok ? 'Aprobado' : 'No Aprobado';
+                const fTxt = d.fechaRegistro ? d.fechaRegistro.toDate().toLocaleString('es-CO') : 'Sin fecha';
+
+                html += `
+                    <tr>
+                        <td><strong>${d.examen}</strong><br><small style="color:#64748b;">${d.aciertos} de ${d.totalPreguntas} aciertos</small></td>
+                        <td style="white-space:nowrap;">${fTxt}</td>
+                        <td style="font-weight:800; color:${ok ? '#059669' : '#dc2626'};">${d.puntaje}%</td>
+                        <td><span class="crm-badge ${badgeCls}">${estTxt}</span></td>
+                        <td>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button class="btn-crm btn-proceso" onclick="verReporteExamen('${d.id}')"><i class="fas fa-list-check"></i> Ver</button>
+                                <button class="btn-crm btn-imprimir" onclick="imprimirActaExamen('${d.id}')"><i class="fas fa-print"></i> Acta</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += `</tbody></table></div>`;
+            contenedor.innerHTML = html;
+        };
+
         // FILTROS CRM MATRÍCULAS
         window.filtrarCRM = (bandeja, estado, btn) => {
-            const botones = btn.parentElement.querySelectorAll('.btn-filter');
-            botones.forEach(b => b.classList.remove('active'));
+            btn.parentElement.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-
-            if(bandeja === 'siet') {
-                window.filtroActualSIET = estado;
-                renderizarCRM('siet', window.datosSIET, estado);
-            } else {
-                window.filtroActualOficial = estado;
-                renderizarCRM('oficial', window.datosOficial, estado);
-            }
+            if(bandeja === 'siet') { window.filtroActualSIET = estado; renderizarCRM('siet', window.datosSIET, estado); }
+            else { window.filtroActualOficial = estado; renderizarCRM('oficial', window.datosOficial, estado); }
         };
 
         // FILTROS BANDEJA EXÁMENES
         window.filtrarExamenes = (estado, btn) => {
-            const botones = btn.parentElement.querySelectorAll('.btn-filter');
-            botones.forEach(b => b.classList.remove('active'));
+            btn.parentElement.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             window.filtroActualExamenes = estado;
             renderizarExamenes(estado);
@@ -838,18 +1424,14 @@
             const contenedor = document.getElementById(`contenedor-${bandeja}`);
             contenedor.innerHTML = '';
             const datosFiltrados = datos.filter(d => filtro === 'Todos' || d.estado === filtro);
-
             if(datosFiltrados.length === 0) {
                 contenedor.innerHTML = `<div class="empty-state"><i class="fas fa-folder-open"></i> No hay registros para mostrar.</div>`;
                 return;
             }
-
             datosFiltrados.forEach(d => {
-                let claseEstado = 'estado-pendiente';
-                let claseBadge = 'badge-pendiente';
+                let claseEstado = 'estado-pendiente', claseBadge = 'badge-pendiente';
                 if(d.estado === 'En Proceso') { claseEstado = 'estado-enproceso'; claseBadge = 'badge-enproceso'; }
                 if(d.estado === 'Finalizado') { claseEstado = 'estado-finalizado'; claseBadge = 'badge-finalizado'; }
-
                 let fechaTexto = d.fechaRegistro ? d.fechaRegistro.toDate().toLocaleString('es-CO') : 'Sin fecha';
                 const nombreCompleto = `${d.Nombre || d.Nombres || ''} ${d.Apellidos || ''}`;
 
@@ -881,30 +1463,25 @@
             });
         }
 
-        // RENDERIZADOR BANDEJA EXÁMENES CON RECALIFICACIÓN SEGÚN UMBRAL
+        // RENDERIZADOR BANDEJA EXÁMENES
         function renderizarExamenes(filtro) {
             const contenedor = document.getElementById('contenedor-examenes');
             contenedor.innerHTML = '';
-
             const listaProcesada = window.datosExamenes.map(d => {
                 const puntajeNumerico = parseFloat(d.puntaje) || 0;
                 const estadoCalculado = puntajeNumerico >= window.umbralAprobacion ? 'Aprobado' : 'No Aprobado';
                 return { ...d, puntajeNumerico, estadoCalculado };
             });
-
             const filtrados = listaProcesada.filter(d => filtro === 'Todos' || d.estadoCalculado === filtro);
-
             if(filtrados.length === 0) {
                 contenedor.innerHTML = `<div class="empty-state"><i class="fas fa-clipboard-check"></i> No hay evaluaciones con este criterio de búsqueda.</div>`;
                 return;
             }
-
             filtrados.forEach(d => {
                 let esAprobado = d.estadoCalculado === 'Aprobado';
                 let claseEstado = esAprobado ? 'estado-aprobado' : 'estado-noaprobado';
                 let claseBadge = esAprobado ? 'badge-aprobado' : 'badge-noaprobado';
                 let fechaTexto = d.fechaRegistro ? d.fechaRegistro.toDate().toLocaleString('es-CO') : 'Sin fecha';
-
                 contenedor.innerHTML += `
                     <div class="crm-card ${claseEstado}">
                         <div class="crm-header">
@@ -929,19 +1506,17 @@
             });
         }
 
-        // VER INFORME COMPLETO DE RESPUESTAS (BUENAS Y MALAS)
+        // VER INFORME COMPLETO DE RESPUESTAS
         window.verReporteExamen = (idDoc) => {
             const evaluacion = window.datosExamenes.find(e => e.id === idDoc);
             if(!evaluacion || !evaluacion.reporte) {
                 alert("Esta evaluación no contiene el desglose detallado de preguntas y respuestas.");
                 return;
             }
-
             const container = document.getElementById('modalReporteContainer');
             const puntaje = parseFloat(evaluacion.puntaje) || 0;
             const esAprobado = puntaje >= window.umbralAprobacion;
             const colorBadge = esAprobado ? '#059669' : '#dc2626';
-            
             container.innerHTML = `
                 <div style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.02);">
                     <h4 style="color: var(--primary-color); font-size: 17px; margin-bottom: 4px;">${evaluacion.nombre}</h4>
@@ -951,13 +1526,11 @@
                     </div>
                 </div>
             `;
-
             evaluacion.reporte.forEach((r, idx) => {
                 let esCorrecta = r.esCorrecta;
                 let bgBox = esCorrecta ? '#ecfdf5' : '#fff1f2';
                 let borderBox = esCorrecta ? '#a7f3d0' : '#fecaca';
                 let icono = esCorrecta ? '<i class="fas fa-check-circle" style="color: #10b981;"></i>' : '<i class="fas fa-times-circle" style="color: #ef4444;"></i>';
-
                 container.innerHTML += `
                     <div style="background: ${bgBox}; border: 1px solid ${borderBox}; border-radius: 10px; padding: 15px; margin-bottom: 12px;">
                         <p style="font-weight: 700; font-size: 14px; color: #1e293b; margin-bottom: 6px;">${idx + 1}. ${r.pregunta}</p>
@@ -966,7 +1539,6 @@
                     </div>
                 `;
             });
-
             document.getElementById('modalReporteExamen').classList.add('active');
         };
 
@@ -974,11 +1546,7 @@
         window.imprimirActaExamen = (idDoc) => {
             const evaluacion = window.datosExamenes.find(e => e.id === idDoc);
             if (!evaluacion) return;
-
-            const fechaOriginal = evaluacion.fechaRegistro
-                ? evaluacion.fechaRegistro.toDate().toLocaleString('es-CO')
-                : new Date().toLocaleString('es-CO');
-
+            const fechaOriginal = evaluacion.fechaRegistro ? evaluacion.fechaRegistro.toDate().toLocaleString('es-CO') : new Date().toLocaleString('es-CO');
             window.idActaParaImprimir = idDoc;
             document.getElementById('nombreEstudianteActa').innerText = evaluacion.nombre;
             document.getElementById('inputFechaActaManual').value = fechaOriginal;
@@ -990,17 +1558,11 @@
         window.confirmarImpresionActa = () => {
             const idDoc = window.idActaParaImprimir;
             if (!idDoc) return;
-
             const evaluacion = window.datosExamenes.find(e => e.id === idDoc);
             if (!evaluacion) return;
-
-            const fechaOriginal = evaluacion.fechaRegistro
-                ? evaluacion.fechaRegistro.toDate().toLocaleString('es-CO')
-                : new Date().toLocaleString('es-CO');
-
+            const fechaOriginal = evaluacion.fechaRegistro ? evaluacion.fechaRegistro.toDate().toLocaleString('es-CO') : new Date().toLocaleString('es-CO');
             const inputVal = document.getElementById('inputFechaActaManual').value.trim();
             const fechaTexto = inputVal !== "" ? inputVal : fechaOriginal;
-
             cerrarModalFechaActa();
 
             const puntaje = parseFloat(evaluacion.puntaje) || 0;
@@ -1010,7 +1572,6 @@
             const fondoEstado = esAprobado ? '#ecfdf5' : '#fef2f2';
             const bordeEstado = esAprobado ? '#a7f3d0' : '#fecaca';
             const codigoActa = idDoc.substring(0, 8).toUpperCase();
-
             const baseUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
             const logoUrl = baseUrl + 'logo-elite.png';
             const firmaMilkarUrl = baseUrl + 'firma-milkar.jpg';
@@ -1023,11 +1584,8 @@
                         @page { size: letter; margin: 10mm 14mm; }
                         * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
                         html, body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; margin: 0; padding: 0; background: #fff; height: 100%; }
-                        
                         .hoja { border: 2px solid #1f3565; border-radius: 10px; padding: 18px 26px; height: 256mm; max-height: 256mm; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; page-break-after: avoid; break-inside: avoid; }
                         .franja-superior { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, #1f3565 0%, #2a5298 70%, #d4af37 100%); }
-                        
-                        /* MEMBRETE INSTITUCIONAL */
                         .membrete { display: flex; align-items: center; justify-content: space-between; border-bottom: 2.5px solid #1f3565; padding-bottom: 12px; margin-top: 4px; gap: 14px; }
                         .membrete-logo { width: 82px; height: 82px; object-fit: contain; flex-shrink: 0; }
                         .membrete-info { flex: 1; text-align: center; }
@@ -1036,25 +1594,17 @@
                         .membrete-info .legal { font-size: 10px; color: #475569; line-height: 1.38; }
                         .membrete-radicado { text-align: right; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; font-size: 10.5px; color: #334155; flex-shrink: 0; }
                         .membrete-radicado strong { display: block; color: #1f3565; font-size: 12px; margin-top: 2px; }
-
                         .titulo-doc { text-align: center; margin: 14px 0 10px 0; }
                         .titulo-doc h2 { margin: 0; font-size: 15px; color: #1f3565; text-transform: uppercase; letter-spacing: 1px; background: #eef2f7; display: inline-block; padding: 6px 22px; border-radius: 20px; border: 1px solid #cbd5e1; }
-                        
                         .intro-texto { font-size: 12.5px; color: #334155; text-align: justify; line-height: 1.5; margin-bottom: 14px; }
-
-                        /* RECUADRO DE CALIFICACIÓN */
                         .score-box { background: ${fondoEstado}; border: 2px solid ${bordeEstado}; border-radius: 12px; padding: 14px 18px; text-align: center; margin-bottom: 16px; }
                         .score { font-size: 36px; font-weight: 900; color: ${colorEstado}; line-height: 1; }
                         .dictamen { font-weight: 800; font-size: 13.5px; color: ${colorEstado}; margin-top: 5px; text-transform: uppercase; letter-spacing: 1.2px; }
                         .criterio { font-size: 11px; color: #64748b; margin-top: 3px; }
-
-                        /* TABLA DE DATOS */
                         table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 12px; }
                         th, td { padding: 9px 13px; border: 1px solid #cbd5e1; }
                         th { background: #f8fafc; color: #1f3565; text-align: left; width: 34%; font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.4px; }
                         td { color: #0f172a; font-weight: 600; }
-
-                        /* FIRMAS Y LIMPIEZA DE FONDO */
                         .firma-bloque { margin-top: 10px; display: flex; justify-content: space-around; align-items: flex-end; text-align: center; }
                         .firma-caja { width: 250px; display: flex; flex-direction: column; align-items: center; }
                         .firma-espacio { height: 54px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 2px; }
@@ -1062,7 +1612,6 @@
                         .linea-firma { width: 100%; border-top: 1.5px solid #1f3565; margin-bottom: 5px; }
                         .firma-caja strong { display: block; font-size: 11.5px; color: #1f3565; text-transform: uppercase; }
                         .firma-caja span { font-size: 10.5px; color: #64748b; font-weight: 600; }
-
                         .footer-membrete { margin-top: 14px; border-top: 2px solid #1f3565; padding-top: 8px; text-align: center; font-size: 10px; color: #475569; line-height: 1.4; }
                         .footer-membrete strong { color: #1f3565; }
                     </style>
@@ -1082,26 +1631,17 @@
                                         Secretaría de Educación Municipal de Santa Cruz de Lorica
                                     </div>
                                 </div>
-                                <div class="membrete-radicado">
-                                    ACTA N°
-                                    <strong>${codigoActa}</strong>
-                                </div>
+                                <div class="membrete-radicado">ACTA N°<strong>${codigoActa}</strong></div>
                             </div>
-
-                            <div class="titulo-doc">
-                                <h2>Acta Oficial de Calificación y Rendimiento Académico</h2>
-                            </div>
-
+                            <div class="titulo-doc"><h2>Acta Oficial de Calificación y Rendimiento Académico</h2></div>
                             <p class="intro-texto">
                                 En cumplimiento de lo dispuesto en la Ley 115 de 1994, el Decreto Único Reglamentario 1075 de 2015 y el Sistema Institucional de Evaluación (SIEE), la Dirección Académica del <strong>Instituto Técnico Élite</strong> hace constar que el(la) estudiante/profesional relacionado(a) a continuación presentó y culminó su evaluación de competencias académicas en la plataforma institucional, obteniendo los siguientes resultados oficiales:
                             </p>
-
                             <div class="score-box">
                                 <div class="score">${evaluacion.puntaje}%</div>
                                 <div class="dictamen">Dictamen Oficial: ${estadoTexto}</div>
                                 <div class="criterio">Criterio mínimo institucional de aprobación: ${window.umbralAprobacion}%</div>
                             </div>
-
                             <table>
                                 <tr><th>Estudiante / Evaluado(a):</th><td>${evaluacion.nombre}</td></tr>
                                 <tr><th>Documento de Identidad:</th><td>${evaluacion.documento}</td></tr>
@@ -1111,7 +1651,6 @@
                                 <tr><th>Fecha de Presentación:</th><td>${fechaTexto}</td></tr>
                             </table>
                         </div>
-
                         <div>
                             <div class="firma-bloque">
                                 <div class="firma-caja">
@@ -1121,15 +1660,12 @@
                                     <span>Instituto Técnico Élite</span>
                                 </div>
                                 <div class="firma-caja">
-                                    <div class="firma-espacio">
-                                        <img src="${firmaMilkarUrl}" alt="Firma Secretario de Notas" class="firma-img" onerror="this.style.display='none'">
-                                    </div>
+                                    <div class="firma-espacio"><img src="${firmaMilkarUrl}" alt="Firma Secretario de Notas" class="firma-img" onerror="this.style.display='none'"></div>
                                     <div class="linea-firma"></div>
                                     <strong>MILKAR DÍAZ</strong>
                                     <span>Secretario de Notas</span>
                                 </div>
                             </div>
-
                             <div class="footer-membrete">
                                 <strong>Instituto Técnico Élite</strong> • NIT: 1063178581-2 • Web: www.institutoelite.edu.co<br>
                                 Dirección: Carrera 27 - Calle 21 - N° 113 Apto 102, Barrio San Miguel, Lorica - Córdoba • Tel: 304 577 8728 / 305 342 4943<br>
@@ -1137,15 +1673,10 @@
                             </div>
                         </div>
                     </div>
-                    <script>
-                        window.onload = function() {
-                            setTimeout(function() { window.print(); window.close(); }, 450);
-                        };
-                    <\/script>
+                    <script>window.onload = function() { setTimeout(function() { window.print(); window.close(); }, 450); };<\/script>
                 </body>
                 </html>
             `;
-
             const ventana = window.open('', '_blank', 'width=850,height=950');
             ventana.document.write(html);
             ventana.document.close();
@@ -1153,47 +1684,34 @@
 
         // ACCIONES MATRÍCULAS
         window.cambiarEstado = async (idDocumento, nuevoEstado) => {
-            try {
-                await updateDoc(doc(db, "matriculas", idDocumento), { estado: nuevoEstado });
-                mostrarToast(`Estado cambiado a: ${nuevoEstado}`);
-            } catch (error) { alert("Error al actualizar estado."); }
+            try { await updateDoc(doc(db, "matriculas", idDocumento), { estado: nuevoEstado }); mostrarToast(`Estado cambiado a: ${nuevoEstado}`); }
+            catch (error) { alert("Error al actualizar estado."); }
         };
 
         window.eliminarRegistro = async (idDocumento) => {
             if(confirm("⚠️ ¿Estás seguro de eliminar este registro de matrícula? Esta acción no se puede deshacer.")) {
-                try {
-                    await deleteDoc(doc(db, "matriculas", idDocumento));
-                    mostrarToast("Registro eliminado con éxito.");
-                } catch (error) { alert("Error al eliminar."); }
+                try { await deleteDoc(doc(db, "matriculas", idDocumento)); mostrarToast("Registro eliminado con éxito."); }
+                catch (error) { alert("Error al eliminar."); }
             }
         };
 
         window.eliminarExamen = async (idDocumento) => {
             if(confirm("⚠️ ¿Deseas eliminar permanentemente esta evaluación y su acta?")) {
-                try {
-                    await deleteDoc(doc(db, "evaluaciones", idDocumento));
-                    mostrarToast("Evaluación eliminada del sistema.");
-                } catch (error) { alert("Error al eliminar."); }
+                try { await deleteDoc(doc(db, "evaluaciones", idDocumento)); mostrarToast("Evaluación eliminada del sistema."); }
+                catch (error) { alert("Error al eliminar."); }
             }
         };
 
         window.abrirModalEditar = (idDocumento) => {
             const registro = window.datosSIET.find(d => d.id === idDocumento) || window.datosOficial.find(d => d.id === idDocumento);
             if(!registro) return;
-
             window.idDocEnEdicion = idDocumento;
             const container = document.getElementById('modalFormContainer');
             container.innerHTML = '';
-
             const camposIgnorados = ['id', 'urlDocumento', 'fechaRegistro', 'estado', 'origen', 'consecutivo'];
             for (let clave in registro) {
                 if(!camposIgnorados.includes(clave)) {
-                    container.innerHTML += `
-                        <div class="modal-form-group">
-                            <label>${clave.replace(/_/g, ' ')}</label>
-                            <input type="text" data-clave="${clave}" value="${registro[clave]}">
-                        </div>
-                    `;
+                    container.innerHTML += `<div class="modal-form-group"><label>${clave.replace(/_/g, ' ')}</label><input type="text" data-clave="${clave}" value="${registro[clave]}"></div>`;
                 }
             }
             document.getElementById('modalEditar').classList.add('active');
@@ -1203,64 +1721,23 @@
             if(!window.idDocEnEdicion) return;
             const inputs = document.querySelectorAll('#modalFormContainer input');
             const datosActualizados = {};
-            inputs.forEach(input => {
-                const clave = input.getAttribute('data-clave');
-                datosActualizados[clave] = input.value;
-            });
-
-            try {
-                await updateDoc(doc(db, "matriculas", window.idDocEnEdicion), datosActualizados);
-                mostrarToast("Cambios guardados correctamente.");
-                cerrarModal();
-            } catch (error) { alert("Error al guardar."); }
+            inputs.forEach(input => { datosActualizados[input.getAttribute('data-clave')] = input.value; });
+            try { await updateDoc(doc(db, "matriculas", window.idDocEnEdicion), datosActualizados); mostrarToast("Cambios guardados correctamente."); cerrarModal(); }
+            catch (error) { alert("Error al guardar."); }
         };
 
         window.imprimirRegistro = (idDocumento) => {
             const registro = window.datosSIET.find(d => d.id === idDocumento) || window.datosOficial.find(d => d.id === idDocumento);
             if(!registro) return;
-
             const camposIgnorados = ['id', 'urlDocumento', 'fechaRegistro'];
             let fechaTexto = registro.fechaRegistro ? registro.fechaRegistro.toDate().toLocaleString('es-CO') : 'Sin fecha';
-            
             let filasTabla = '';
             for (let clave in registro) {
                 if(!camposIgnorados.includes(clave)) {
-                    filasTabla += `
-                        <tr>
-                            <td style="padding: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: bold; width: 40%; text-transform: capitalize;">${clave.replace(/_/g, ' ')}</td>
-                            <td style="padding: 10px; border: 1px solid #cbd5e1; color: #1e293b;">${registro[clave] || 'N/A'}</td>
-                        </tr>
-                    `;
+                    filasTabla += `<tr><td style="padding:10px; border:1px solid #cbd5e1; background:#f8fafc; font-weight:bold; width:40%; text-transform:capitalize;">${clave.replace(/_/g, ' ')}</td><td style="padding:10px; border:1px solid #cbd5e1; color:#1e293b;">${registro[clave] || 'N/A'}</td></tr>`;
                 }
             }
-
-            const html = `
-                <html>
-                <head>
-                    <title>Matrícula #${registro.consecutivo} - Instituto Técnico Élite</title>
-                    <style>
-                        body { font-family: 'Arial', sans-serif; padding: 40px; color: #0f172a; }
-                        .header { text-align: center; border-bottom: 3px solid #1f3565; padding-bottom: 15px; margin-bottom: 25px; }
-                        .header h1 { margin: 0; color: #1f3565; font-size: 26px; text-transform: uppercase; }
-                        .info-bar { display: flex; justify-content: space-between; background: #f1f5f9; padding: 12px 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; }
-                        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; font-size: 13.5px; }
-                    </style>
-                </head>
-                <body>
-                    <div class="header">
-                        <h1>Instituto Técnico Élite</h1>
-                        <p>Ficha Oficial de Matrícula y Registro Estudiantil</p>
-                    </div>
-                    <div class="info-bar">
-                        <div><strong>Radicado:</strong> #${registro.consecutivo}</div>
-                        <div><strong>Fecha:</strong> ${fechaTexto}</div>
-                        <div><strong>Estado:</strong> ${registro.estado.toUpperCase()}</div>
-                    </div>
-                    <table><tbody>${filasTabla}</tbody></table>
-                    <script>window.onload = function() { window.print(); window.close(); }<\/script>
-                </body>
-                </html>
-            `;
+            const html = `<html><head><title>Matrícula #${registro.consecutivo} - Instituto Técnico Élite</title><style>body{font-family:'Arial',sans-serif;padding:40px;color:#0f172a;}.header{text-align:center;border-bottom:3px solid #1f3565;padding-bottom:15px;margin-bottom:25px;}.header h1{margin:0;color:#1f3565;font-size:26px;text-transform:uppercase;}.info-bar{display:flex;justify-content:space-between;background:#f1f5f9;padding:12px 15px;border-radius:8px;margin-bottom:20px;font-size:14px;}table{width:100%;border-collapse:collapse;margin-bottom:25px;font-size:13.5px;}</style></head><body><div class="header"><h1>Instituto Técnico Élite</h1><p>Ficha Oficial de Matrícula y Registro Estudiantil</p></div><div class="info-bar"><div><strong>Radicado:</strong> #${registro.consecutivo}</div><div><strong>Fecha:</strong> ${fechaTexto}</div><div><strong>Estado:</strong> ${registro.estado.toUpperCase()}</div></div><table><tbody>${filasTabla}</tbody></table><script>window.onload=function(){window.print();window.close();}<\/script></body></html>`;
             const win = window.open('', '_blank', 'width=800,height=900');
             win.document.write(html);
             win.document.close();
