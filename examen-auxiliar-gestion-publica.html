@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Final | Auxiliar Administrativo para la Gestión Pública</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: linear-gradient(135deg, #f0f4f9 0%, #e2eaf4 100%); color: #1f2a44; min-height: 100vh; padding: 20px 14px 40px; }
+        .container { max-width: 860px; margin: 0 auto; background: #fff; border-radius: 18px; box-shadow: 0 12px 35px rgba(31,53,101,0.1); overflow: hidden; border: 1px solid #e2e8f0; }
+        .header { background: linear-gradient(135deg, #065f46, #059669); color: #fff; padding: 30px 24px; text-align: center; }
+        .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 0.7px; margin-bottom: 10px; text-transform: uppercase; }
+        .header h1 { font-size: 23px; font-weight: 800; line-height: 1.3; margin-bottom: 6px; }
+        .header p { font-size: 13.5px; opacity: 0.94; }
+        .content { padding: 26px 24px; }
+        .section-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 22px; }
+        .section-box h2 { font-size: 15px; color: #065f46; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+        .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+        .form-group input { width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 14px; color: #0f172a; transition: 0.2s; }
+        .form-group input:focus { outline: none; border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,0.12); }
+        #avisoIntentos { margin-top: 12px; }
+        .aviso-box { padding: 11px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; line-height: 1.4; }
+        .aviso-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+        .aviso-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+        .aviso-block { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+        .mod-divider { background: #eef2f7; color: #1f3565; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 16px; border-radius: 10px; margin: 24px 0 14px; border-left: 5px solid #059669; }
+        .pregunta-card { background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid #1f3565; border-radius: 12px; padding: 17px; margin-bottom: 14px; }
+        .pregunta-texto { font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 11px; line-height: 1.45; }
+        .opcion { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 7px; cursor: pointer; transition: 0.2s; font-size: 13.3px; color: #334155; line-height: 1.4; }
+        .opcion:hover { background: #f1f5f9; border-color: #94a3b8; }
+        .opcion input { margin-top: 3px; accent-color: #059669; flex-shrink: 0; }
+        .btn-submit { width: 100%; padding: 16px; border: none; border-radius: 12px; background: linear-gradient(to right, #065f46, #059669); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; transition: 0.25s; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; }
+        .btn-submit:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
+        .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
+        #resultadoBox { display: none; text-align: center; padding: 32px 20px; border-radius: 14px; margin-top: 10px; }
+        #resultadoBox.aprobado { background: #ecfdf5; border: 2px solid #a7f3d0; color: #065f46; }
+        #resultadoBox.reprobado { background: #fef2f2; border: 2px solid #fecaca; color: #991b1b; }
+        .score-big { font-size: 48px; font-weight: 900; margin: 10px 0; }
+        .footer { text-align: center; font-size: 12px; color: #64748b; padding: 16px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+        @media (max-width: 600px) {
+            body { padding: 10px 8px 30px; }
+            .header { padding: 20px 14px; }
+            .header h1 { font-size: 18px; }
+            .content { padding: 18px 14px; }
+            .pregunta-card { padding: 14px; }
+            .opcion { padding: 8px 10px; font-size: 12.8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="badge"><i class="fas fa-award"></i> Evaluación Final Integradora • 40 Preguntas</div>
+            <h1>Técnico Laboral en Auxiliar Administrativo para la Gestión Pública</h1>
+            <p>Instituto Técnico Élite • CUOC 41101 • 600 Horas (300 Teóricas + 300 Prácticas) • Aprobación mínima: 70%</p>
+        </div>
+
+        <div class="content">
+            <form id="formExamen">
+                <div class="section-box">
+                    <h2><i class="fas fa-id-card"></i> Datos del Estudiante (Máximo 2 intentos)</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="documento">Número de Documento (C.C. / T.I.):</label>
+                            <input type="text" id="documento" required placeholder="Ej: 1022960206" onblur="verificarIntentos(this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo:</label>
+                            <input type="text" id="nombre" required placeholder="Nombres y Apellidos">
+                        </div>
+                        <div class="form-group">
+                            <label for="profesion">Programa / Área:</label>
+                            <input type="text" id="profesion" value="Auxiliar Administrativo para la Gestión Pública" required>
+                        </div>
+                    </div>
+                    <div id="avisoIntentos"></div>
+                </div>
+
+                <div id="contenedorPreguntas"></div>
+
+                <button type="submit" class="btn-submit" id="btnEnviar">
+                    <i class="fas fa-paper-plane"></i> Finalizar y Enviar Evaluación Final
+                </button>
+            </form>
+
+            <div id="resultadoBox"></div>
+        </div>
+
+        <div class="footer">
+            <strong>Instituto Técnico Élite</strong> • Educación que Transforma • www.institutoelite.edu.co
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB_p4Ha6LhDneiqxu-HLFt9G8BRnszH1ho",
+            authDomain: "elite-matriculas.firebaseapp.com",
+            projectId: "elite-matriculas",
+            storageBucket: "elite-matriculas.firebasestorage.app",
+            messagingSenderId: "836674120343",
+            appId: "1:836674120343:web:c4ae124456a764045b97d2"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const NOMBRE_EXAMEN = "Examen Final: Técnico Laboral en Auxiliar Administrativo para la Gestión Pública";
+        const MAX_INTENTOS = 2;
+        const UMBRAL = 70;
+
+        const preguntas = [
+            // MÓDULO 1 (1-5)
+            { mod: "Módulo 1: Organización del Estado, función pública e integridad", q: "En la estructura del Estado colombiano, una alcaldía municipal pertenece a:", opciones: ["La Rama Legislativa.", "La Rama Ejecutiva en el nivel territorial.", "La Rama Judicial.", "La Contraloría General."], correcta: 1 },
+            { q: "¿Qué documento define el propósito, funciones esenciales y requisitos de cada empleo público?", opciones: ["El recibo de caja.", "El Manual Específico de Funciones y de Competencias Laborales.", "El calendario festivo.", "El volante de atención."], correcta: 1 },
+            { q: "La diferencia principal entre el auxiliar administrativo y el jefe de la dependencia es que:", opciones: ["El auxiliar toma decisiones de fondo y firma decretos.", "El auxiliar apoya la recepción, trámite y archivo; el jefe decide, dirige y suscribe actos oficiales.", "Ambos son ordenadores del gasto por igual.", "El auxiliar no tiene obligaciones documentales."], correcta: 1 },
+            { q: "Si a un auxiliar le asignan un trámite donde tiene un interés familiar o personal, debe:", opciones: ["Aprobarlo rápido en silencio.", "Reportar el posible conflicto de interés al jefe inmediato para su trámite correspondiente.", "Esconder la carpeta.", "Resolverlo por fuera de la oficina."], correcta: 1 },
+            { q: "En prevención de riesgos laborales (SST) dentro de la oficina pública, es correcto:", opciones: ["Apilar cajas frente a las salidas de emergencia.", "Reportar condiciones inseguras, mantener postura ergonómica y seguir las rutas de evacuación.", "Ignorar los simulacros de emergencia.", "Dejar cables sueltos en zonas de paso."], correcta: 1 },
+
+            // MÓDULO 2 (6-10)
+            { mod: "Módulo 2: Servicio a la ciudadanía y gestión de peticiones", q: "Según la Ley 1755 de 2015, el término general para resolver una petición de interés general o particular es:", opciones: ["5 días hábiles.", "10 días hábiles.", "15 días hábiles.", "30 días hábiles."], correcta: 2 },
+            { q: "El término legal para resolver una petición de documentos y de información es:", opciones: ["5 días calendario.", "10 días hábiles.", "15 días calendario.", "30 días hábiles."], correcta: 1 },
+            { q: "El término legal para resolver una consulta elevada ante las autoridades es:", opciones: ["10 días hábiles.", "15 días hábiles.", "30 días hábiles.", "60 días calendario."], correcta: 2 },
+            { q: "Un ciudadano presenta una manifestación por la conducta grosera de un funcionario. Esto se clasifica como:", opciones: ["Sugerencia.", "Queja.", "Consulta.", "Petición de documentos."], correcta: 1 },
+            { q: "Si la entidad recibe una petición que NO es de su competencia, debe:", opciones: ["Desecharla.", "Informar al interesado (de inmediato o dentro de los 5 días siguientes) y remitirla a la entidad competente.", "Esperar 30 días para contestar.", "Resolverla sin tener facultad legal."], correcta: 1 },
+
+            // MÓDULO 3 (11-15)
+            { mod: "Módulo 3: Gestión documental y expediente electrónico", q: "¿Qué proceso asigna un número consecutivo único, fecha y hora de recepción para dar trazabilidad oficial?", opciones: ["La radicación.", "La eliminación.", "El reciclaje.", "La decoración."], correcta: 0 },
+            { q: "La Tabla de Retención Documental (TRD) permite definir:", opciones: ["El salario de los auxiliares.", "Los tiempos de permanencia de series y subseries en cada fase de archivo y su disposición final.", "El horario de atención de la ventanilla.", "El diseño del logotipo."], correcta: 1 },
+            { q: "¿Cuál es la función del índice electrónico en un expediente digital o híbrido?", opciones: ["Ocultar documentos faltantes.", "Relacionar en orden los documentos del expediente garantizando integridad y consulta.", "Cambiar las fechas de creación.", "Imprimir portadas a color."], correcta: 1 },
+            { q: "Los datos estructurados que describen el contexto, autor, fecha y gestión de un documento electrónico se llaman:", opciones: ["Anexos físicos.", "Metadatos.", "Folletos.", "Copias de cortesía."], correcta: 1 },
+            { q: "El Archivo Central recibe desde las oficinas productoras los expedientes mediante:", opciones: ["Un chat personal.", "Una transferencia primaria soportada con el Formato Único de Inventario Documental (FUID).", "La basura común.", "Un sobre sin etiqueta."], correcta: 1 },
+
+            // MÓDULO 4 (16-20)
+            { mod: "Módulo 4: Redacción administrativa y comunicaciones oficiales", q: "El principio de 'lenguaje claro' en la gestión pública busca:", opciones: ["Usar tecnicismos complejos y palabras en latín.", "Redactar de forma directa, comprensible, precisa y respetuosa para la ciudadanía.", "Omitir fechas y radicados.", "Escribir sin signos de puntuación."], correcta: 1 },
+            { q: "El tipo documental indicado para enviar una comunicación interna entre dependencias de la misma entidad es:", opciones: ["Oficio externo.", "Memorando.", "Factura electrónica.", "Contrato de obra."], correcta: 1 },
+            { q: "Para dejar constancia formal de los temas, asistentes, compromisos y decisiones de una reunión se elabora:", opciones: ["Un acta.", "Un volante.", "Un memorando circular.", "Una tarjeta de presentación."], correcta: 0 },
+            { q: "Si un oficio dice 'Se adjuntan tres folios' y no están anexos, el auxiliar debe:", opciones: ["Enviarlo así para ahorrar tiempo.", "Incorporar los anexos exactos o corregir el texto antes de pasarlo a firma y despacho.", "Inventar los folios faltantes.", "Borrar el asunto."], correcta: 1 },
+            { q: "La ruta correcta antes de despachar una comunicación oficial es:", opciones: ["Envío directo sin revisión.", "Revisión de forma/ortografía, visto bueno y firma del competente, radicación de salida y despacho con constancia.", "Archivo inmediato sin enviarla.", "Firma por parte de cualquier visitante."], correcta: 1 },
+
+            // MÓDULO 5 (21-25)
+            { mod: "Módulo 5: Ofimática, datos y seguridad de la información", q: "En una hoja de cálculo, la 'Validación de datos' se usa para:", opciones: ["Borrar filas al azar.", "Restringir entradas o crear listas desplegables que evitan errores de digitación.", "Cambiar el fondo de pantalla.", "Desactivar el antivirus."], correcta: 1 },
+            { q: "En =SI(HOY()>D2;\"VENCIDO\";\"EN TÉRMINO\"), si hoy es 20/12 y D2 es 10/12, el resultado es:", opciones: ["EN TÉRMINO.", "VENCIDO.", "FALSO.", "Error."], correcta: 1 },
+            { q: "¿Qué herramienta de hoja de cálculo resalta automáticamente radicados repetidos?", opciones: ["Formato condicional → Valores duplicados.", "Insertar gráfico circular.", "Aumentar el zoom.", "Cambiar la orientación de página."], correcta: 0 },
+            { q: "Si un usuario externo solo debe revisar un reporte sin alterarlo, se le asigna permiso de:", opciones: ["Administrador total.", "Editor.", "Solo lectura / Visualizador.", "Propietario."], correcta: 2 },
+            { q: "Ante un correo sospechoso que pide usuario y contraseña mediante un enlace urgente (phishing), se debe:", opciones: ["Ingresar los datos rápido.", "No hacer clic, no entregar credenciales y reportarlo al área de soporte/sistemas.", "Reenviarlo a toda la entidad.", "Responder con foto de la cédula."], correcta: 1 },
+
+            // MÓDULO 6 (26-30)
+            { mod: "Módulo 6: Procedimiento administrativo y control de trámites", q: "En el conteo de términos en días hábiles en Colombia, se excluyen:", opciones: ["Lunes y viernes.", "Sábados, domingos y días festivos oficiales.", "Miércoles.", "Los días pares del mes."], correcta: 1 },
+            { q: "La diferencia entre 'envío' y 'notificación' es que:", opciones: ["Son sinónimos exactos.", "El envío es la remisión del documento; la notificación es el acto formal con constancias legales que pone en conocimiento la decisión al interesado.", "La notificación no requiere soporte.", "El envío solo es verbal."], correcta: 1 },
+            { q: "Un trámite se considera con 'cierre documentado' cuando:", opciones: ["Se escribe el borrador.", "Está resuelto, comunicado/notificado con constancias y debidamente archivado e indexado.", "El ciudadano pregunta en ventanilla.", "Se vence el plazo."], correcta: 1 },
+            { q: "Si faltan 2 días hábiles para vencer un trámite y no aparece la constancia de entrega, el auxiliar debe:", opciones: ["Marcarlo como cerrado.", "Elevar una alerta temprana al jefe o responsable y verificar/gestionar el soporte faltante.", "Borrar la fecha de vencimiento.", "Esperar al mes siguiente."], correcta: 1 },
+            { q: "Si un correo institucional rebota por dirección errada, corresponde:", opciones: ["Dar por notificado el envío.", "Guardar la constancia del rebote en el expediente, verificar datos y reportar al responsable.", "Borrar el correo.", "Cambiar el radicado de entrada."], correcta: 1 },
+
+            // MÓDULO 7 (31-35)
+            { mod: "Módulo 7: Apoyo documental a la contratación y al presupuesto público", q: "Las tres etapas del proceso contractual en orden son:", opciones: ["Postcontractual → Contractual → Precontractual.", "Precontractual → Contractual → Postcontractual.", "Pago → Firma → Estudios previos.", "Liquidación → Convocatoria → Inicio."], correcta: 1 },
+            { q: "¿Cuál documento garantiza previamente que existe apropiación presupuestal libre antes de contratar?", opciones: ["El Certificado de Disponibilidad Presupuestal (CDP).", "El acta de liquidación.", "La factura final.", "El RUT."], correcta: 0 },
+            { q: "¿Qué documento afecta en firme el presupuesto una vez perfeccionado el contrato con un tercero específico?", opciones: ["El Registro Presupuestal (RP).", "El memorando de bienvenida.", "La hoja de vida.", "El aviso de prensa."], correcta: 0 },
+            { q: "La plataforma pública transaccional para gestionar y consultar contratación estatal en Colombia es:", opciones: ["SECOP II.", "Un blog personal.", "Un chat privado.", "Un correo gratuito."], correcta: 0 },
+            { q: "Si en una carpeta de pago falta la certificación de cumplimiento del supervisor, el auxiliar debe:", opciones: ["Firmarla él mismo.", "Retener preventivamente el trámite, señalar el soporte ausente y reportarlo para revisión.", "Enviar a pago sin soportes.", "Archivar como pagado."], correcta: 1 },
+
+            // MÓDULO 8 (36-40)
+            { mod: "Módulo 8: Planeación, indicadores y apoyo al control interno", q: "El marco de referencia colombiano para dirigir, planear, ejecutar, evaluar y controlar la gestión pública se denomina:", opciones: ["MIPG (Modelo Integrado de Planeación y Gestión).", "TRD.", "FUID.", "PQRSFD."], correcta: 0 },
+            { q: "En (Trámites atendidos a tiempo / Total de trámites por atender) × 100, si se atendieron 45 de 50, el cumplimiento es:", opciones: ["75%.", "80%.", "90%.", "100%."], correcta: 2 },
+            { q: "La 'fecha de corte' en un reporte de gestión indica:", opciones: ["Hasta qué día se incluyeron los registros en el cálculo del informe.", "El día de cumpleaños del jefe.", "La fecha de vencimiento del dominio web.", "El día en que se compró el papel."], correcta: 0 },
+            { q: "Si un reporte mensual dice 30 cierres pero la base fuente solo tiene 27 con soporte, el auxiliar debe:", opciones: ["Alterar la fuente para que dé 30.", "Identificar la diferencia, revisar corte o soportes pendientes y reportarla al responsable.", "Enviar el informe sin revisar.", "Eliminar los 3 registros."], correcta: 1 },
+            { q: "Una acción preventiva como una lista de chequeo, revisión cruzada o alerta de vencimiento se denomina:", opciones: ["Un control interno.", "Una sanción penal.", "Un desorden documental.", "Una queja ciudadana."], correcta: 0 }
+        ];
+
+        const contenedor = document.getElementById('contenedorPreguntas');
+        preguntas.forEach((item, idx) => {
+            if (item.mod) {
+                contenedor.innerHTML += `<div class="mod-divider">${item.mod}</div>`;
+            }
+            let opcionesHtml = '';
+            item.opciones.forEach((op, i) => {
+                opcionesHtml += `
+                    <label class="opcion">
+                        <input type="radio" name="p${idx}" value="${i}" required>
+                        <span><strong>${String.fromCharCode(65 + i)}.</strong> ${op}</span>
+                    </label>
+                `;
+            });
+            contenedor.innerHTML += `
+                <div class="pregunta-card">
+                    <div class="pregunta-texto">${idx + 1}. ${item.q}</div>
+                    ${opcionesHtml}
+                </div>
+            `;
+        });
+
+        window.verificarIntentos = async (cedula) => {
+            const docLimpio = String(cedula || '').trim();
+            const aviso = document.getElementById('avisoIntentos');
+            const btn = document.getElementById('btnEnviar');
+            if (!docLimpio || docLimpio.length < 5) {
+                aviso.innerHTML = '';
+                btn.disabled = false;
+                return true;
+            }
+            aviso.innerHTML = '<div class="aviso-box" style="background:#f1f5f9;color:#475569;">Verificando intentos disponibles...</div>';
+            try {
+                const q = query(
+                    collection(db, "evaluaciones"),
+                    where("documento", "==", docLimpio),
+                    where("examen", "==", NOMBRE_EXAMEN)
+                );
+                const snap = await getDocs(q);
+                const usados = snap.size;
+                if (usados === 0) {
+                    aviso.innerHTML = `<div class="aviso-box aviso-ok"><i class="fas fa-check-circle"></i> Habilitado: <strong>Intento 1 de ${MAX_INTENTOS}</strong> para el Examen Final.</div>`;
+                    btn.disabled = false;
+                    return true;
+                } else if (usados < MAX_INTENTOS) {
+                    const ultimo = snap.docs[snap.docs.length - 1].data();
+                    aviso.innerHTML = `<div class="aviso-box aviso-warn"><i class="fas fa-triangle-exclamation"></i> Ya tienes 1 intento registrado (Puntaje anterior: ${ultimo.puntaje ?? 'N/A'}%). Este será tu <strong>Intento ${usados + 1} de ${MAX_INTENTOS} (último)</strong>.</div>`;
+                    btn.disabled = false;
+                    return true;
+                } else {
+                    aviso.innerHTML = `<div class="aviso-box aviso-block"><i class="fas fa-ban"></i> Límite alcanzado: ya completaste los <strong>${MAX_INTENTOS} intentos permitidos</strong> para el Examen Final.</div>`;
+                    btn.disabled = true;
+                    return false;
+                }
+            } catch (err) {
+                console.error("Error verificando intentos:", err);
+                aviso.innerHTML = '';
+                btn.disabled = false;
+                return true;
+            }
+        };
+
+        document.getElementById('formExamen').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const documento = document.getElementById('documento').value.trim();
+            const nombre = document.getElementById('nombre').value.trim();
+            const profesion = document.getElementById('profesion').value.trim();
+            const btn = document.getElementById('btnEnviar');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verificando y calificando...';
+
+            const permitido = await window.verificarIntentos(documento);
+            if (!permitido) {
+                btn.innerHTML = '<i class="fas fa-ban"></i> Límite de intentos alcanzado';
+                return;
+            }
+
+            let aciertos = 0;
+            const reporte = [];
+
+            preguntas.forEach((item, idx) => {
+                const sel = document.querySelector(`input[name="p${idx}"]:checked`);
+                const val = sel ? parseInt(sel.value, 10) : -1;
+                const esCorrecta = (val === item.correcta);
+                if (esCorrecta) aciertos++;
+                reporte.push({
+                    pregunta: item.q,
+                    respuestaDada: val >= 0 ? item.opciones[val] : "Sin responder",
+                    respuestaCorrecta: item.opciones[item.correcta],
+                    esCorrecta
+                });
+            });
+
+            const puntaje = Math.round((aciertos / preguntas.length) * 100);
+            const aprobado = puntaje >= UMBRAL;
+
+            try {
+                await addDoc(collection(db, "evaluaciones"), {
+                    documento,
+                    nombre,
+                    profesion,
+                    examen: NOMBRE_EXAMEN,
+                    aciertos,
+                    totalPreguntas: preguntas.length,
+                    puntaje,
+                    estado: aprobado ? "Aprobado" : "No Aprobado",
+                    reporte,
+                    fechaRegistro: serverTimestamp()
+                });
+            } catch (err) {
+                console.error("Error guardando evaluación:", err);
+                alert("Hubo un error de conexión al guardar tu evaluación. Verifica tu internet e intenta nuevamente.");
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Finalizar y Enviar Evaluación Final';
+                return;
+            }
+
+            document.getElementById('formExamen').style.display = 'none';
+            const resBox = document.getElementById('resultadoBox');
+            resBox.className = aprobado ? 'aprobado' : 'reprobado';
+            resBox.style.display = 'block';
+            resBox.innerHTML = `
+                <i class="fas ${aprobado ? 'fa-award' : 'fa-circle-exclamation'}" style="font-size:50px;"></i>
+                <h2 style="margin-top:10px;">${aprobado ? '¡Evaluación Final Aprobada!' : 'Evaluación Final No Aprobada'}</h2>
+                <div class="score-big">${puntaje}%</div>
+                <p style="font-size:15px;"><strong>${nombre}</strong> (C.C. ${documento})</p>
+                <p style="margin-top:6px;">Obtuviste <strong>${aciertos} de ${preguntas.length}</strong> aciertos (Mínimo requerido: ${UMBRAL}%).</p>
+                <p style="margin-top:14px; font-size:13px; opacity:0.88;">Tu resultado ya quedó registrado en el sistema académico del Instituto Técnico Élite para el Acta Final Consolidada.</p>
+            `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

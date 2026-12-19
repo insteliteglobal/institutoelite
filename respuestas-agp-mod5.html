@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clave / Informe | AGP - Módulo 5</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: #f0f4f9; color: #1f2a44; padding: 20px 14px 40px; }
+        .container { max-width: 850px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(31,53,101,0.08); overflow: hidden; border: 1px solid #e2e8f0; }
+        .header { background: linear-gradient(135deg, #1f3565, #2a5298); color: #fff; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .header h1 { font-size: 20px; font-weight: 800; }
+        .header p { font-size: 13px; opacity: 0.9; margin-top: 3px; }
+        .btn-print { background: #fff; color: #1f3565; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .content { padding: 24px; }
+        .item { border: 1px solid #e2e8f0; border-left: 4px solid #059669; border-radius: 10px; padding: 15px 18px; margin-bottom: 14px; background: #f8fafc; }
+        .item h3 { font-size: 14.5px; color: #1e293b; margin-bottom: 8px; line-height: 1.4; }
+        .ans { font-size: 13.5px; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 7px 12px; border-radius: 7px; display: inline-block; font-weight: 700; margin-bottom: 6px; }
+        .just { font-size: 12.8px; color: #475569; line-height: 1.45; }
+        @media print { .btn-print { display: none; } body { background: #fff; padding: 0; } .container { box-shadow: none; border: none; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>Clave Oficial de Respuestas — AGP Módulo 5</h1>
+                <p>Ofimática, datos y seguridad de la información (50 horas)</p>
+            </div>
+            <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Imprimir Clave</button>
+        </div>
+        <div class="content">
+            <div class="item">
+                <h3>1. Principal ventaja de utilizar plantillas institucionales en un procesador de texto:</h3>
+                <div class="ans">B. Asegura uniformidad en encabezados, pies de página, márgenes y estilos, ahorrando tiempo y reduciendo errores de formato.</div>
+                <p class="just"><strong>Justificación:</strong> Mantiene la identidad visual oficial y agiliza la elaboración de comunicaciones.</p>
+            </div>
+            <div class="item">
+                <h3>2. ¿Para qué sirve la herramienta 'Validación de datos' en una hoja de cálculo?</h3>
+                <div class="ans">B. Para restringir el tipo de dato o crear listas desplegables (ej. Pendiente, En trámite, Cerrado) evitando errores de digitación.</div>
+                <p class="just"><strong>Justificación:</strong> Estandariza los registros y mejora la calidad de los datos de seguimiento.</p>
+            </div>
+            <div class="item">
+                <h3>3. Fórmula =SI(HOY()>D2;"VENCIDO";"EN TÉRMINO") si hoy es 20 de diciembre y D2 es 15 de diciembre:</h3>
+                <div class="ans">B. VENCIDO.</div>
+                <p class="just"><strong>Justificación:</strong> La fecha actual es mayor a la fecha límite en D2, por lo que la condición es verdadera.</p>
+            </div>
+            <div class="item">
+                <h3>4. Herramienta para identificar registros duplicados en una hoja de control:</h3>
+                <div class="ans">A. Formato condicional → Resaltar reglas de celdas → Valores duplicados.</div>
+                <p class="just"><strong>Justificación:</strong> Señala visualmente de inmediato los radicados o datos repetidos.</p>
+            </div>
+            <div class="item">
+                <h3>5. ¿Para qué se utilizan los 'Filtros' en una tabla de seguimiento?</h3>
+                <div class="ans">B. Para mostrar temporalmente solo las filas que cumplen ciertos criterios (ej. trámites por dependencia o estado) sin perder los demás datos.</div>
+                <p class="just"><strong>Justificación:</strong> Facilita la consulta segmentada sin alterar la base original.</p>
+            </div>
+            <div class="item">
+                <h3>6. ¿Qué es el 'control de versiones' en un repositorio institucional?</h3>
+                <div class="ans">B. Un registro ordenado que conserva el historial de cambios de un documento, permitiendo saber quién lo editó, cuándo y recuperar versiones anteriores si es necesario.</div>
+                <p class="just"><strong>Justificación:</strong> Evita confusiones entre borradores y protege la trazabilidad documental.</p>
+            </div>
+            <div class="item">
+                <h3>7. Nivel de permiso adecuado para un funcionario que solo necesita revisar un informe sin modificarlo:</h3>
+                <div class="ans">C. Solo lectura / Visualizador.</div>
+                <p class="just"><strong>Justificación:</strong> Principio de mínimo privilegio: otorgar solo el acceso necesario para la tarea.</p>
+            </div>
+            <div class="item">
+                <h3>8. Práctica que protege mejor las cuentas y la información institucional:</h3>
+                <div class="ans">C. Usar contraseñas seguras y únicas, no compartirlas, activar verificación en dos pasos cuando esté disponible y bloquear la pantalla al ausentarse.</div>
+                <p class="just"><strong>Justificación:</strong> Reduce el riesgo de accesos no autorizados o suplantación.</p>
+            </div>
+            <div class="item">
+                <h3>9. En Colombia, el tratamiento y protección de datos personales exige:</h3>
+                <div class="ans">B. Tratar los datos solo para la finalidad autorizada o legalmente competente, garantizando su seguridad, veracidad y confidencialidad.</div>
+                <p class="just"><strong>Justificación:</strong> Cumple con la normativa de protección de datos y el respeto a la intimidad ciudadana.</p>
+            </div>
+            <div class="item">
+                <h3>10. Convención adecuada para nombrar archivos oficiales en un repositorio:</h3>
+                <div class="ans">B. AÑO-MES-DIA_Dependencia_TipoDoc_Radicado (ej. 2026-12-19_Planeacion_Oficio_045.pdf).</div>
+                <p class="just"><strong>Justificación:</strong> Facilita el orden cronológico automático y la búsqueda rápida.</p>
+            </div>
+            <div class="item">
+                <h3>11. Qué hacer ante un correo sospechoso que pide credenciales (phishing):</h3>
+                <div class="ans">C. No hacer clic en el enlace, no entregar credenciales y reportar el incidente al área de sistemas o soporte de seguridad.</div>
+                <p class="just"><strong>Justificación:</strong> Previene el robo de cuentas y la infección de equipos institucionales.</p>
+            </div>
+            <div class="item">
+                <h3>12. Función de una fórmula de conteo condicional (como CONTAR.SI):</h3>
+                <div class="ans">A. Contar cuántos registros cumplen una condición específica, por ejemplo, cuántos trámites están en estado 'Pendiente'.</div>
+                <p class="just"><strong>Justificación:</strong> Permite generar resúmenes automáticos de gestión y control.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
