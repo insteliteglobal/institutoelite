@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4: Evaluación, viabilidad y programación | Instituto Técnico Élite</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f3f5f8; color: #1f2a44; }
+        .navbar { background: #1f3565; color: white; display: flex; justify-content: space-between; align-items: center; padding: 15px 60px; position: sticky; top: 0; z-index: 1000; }
+        .logo { font-weight: 600; font-size: 18px; }
+        .navbar nav { display: flex; align-items: center; }
+        .navbar nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 15px; }
+        .btn-blanco { background: white; color: #1f3565 !important; padding: 6px 14px; border-radius: 6px; font-weight: 600; }
+        .menu-toggle { display: none; font-size: 26px; cursor: pointer; }
+        .hero { height: 170px; background: linear-gradient(rgba(31,53,101,0.88),rgba(42,82,152,0.85)), url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80"); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 0 20px; }
+        .hero h1 { font-size: 24px; max-width: 900px; }
+        .hero p { font-size: 14px; opacity: 0.9; margin-top: 6px; }
+        .contenedor { padding: 40px 20px; max-width: 920px; margin: auto; }
+        .form-evaluacion { background: white; padding: 38px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+        .section-title { color: #1f3565; border-bottom: 2px solid #e0e6ed; padding-bottom: 10px; margin-bottom: 22px; margin-top: 10px; font-size: 19px; }
+        .form-group { margin-bottom: 18px; }
+        label.field-label { display: block; font-weight: bold; color: #333; margin-bottom: 6px; font-size: 14px; }
+        input[type="text"], input[type="date"] { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; }
+        .question-block { background: #f9fafb; padding: 18px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #1f3565; }
+        .question-text { font-weight: 600; margin-bottom: 12px; color: #1f2a44; font-size: 15px; line-height: 1.45; }
+        .options-group label { display: flex; align-items: flex-start; padding: 10px 12px; background: white; border: 1px solid #e0e6ed; border-radius: 6px; margin-bottom: 7px; cursor: pointer; font-size: 14px; line-height: 1.4; color: #334155; }
+        .options-group label:hover { border-color: #1f3565; background: #f0f4f8; }
+        .options-group input[type="radio"] { margin-right: 10px; margin-top: 3px; width: 17px; height: 17px; accent-color: #1f3565; flex-shrink: 0; }
+        .error-highlight { border-left: 4px solid #dc3545 !important; background-color: #fff8f8 !important; }
+        .action-buttons { display: flex; justify-content: flex-end; margin-top: 28px; border-top: 2px solid #e0e6ed; padding-top: 22px; }
+        .btn-enviar { background: #1f3565; color: white; padding: 14px 36px; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+        .whatsapp { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; text-decoration: none; z-index: 1000; }
+        .modal-overlay, .loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: opacity 0.3s; }
+        .modal-overlay { background: rgba(0,0,0,0.6); }
+        .loading-overlay { background: rgba(255,255,255,0.95); flex-direction: column; z-index: 3000; }
+        .modal-overlay.active, .loading-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box { background: white; padding: 28px; border-radius: 12px; text-align: center; max-width: 400px; }
+        .btn-cerrar-modal { background: #1f3565; color: white; border: none; padding: 10px 24px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #1f3565; border-radius: 50%; width: 48px; height: 48px; animation: spin 1s linear infinite; margin-bottom: 14px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        #resultadoFinal { display: none; text-align: center; padding: 20px 0; }
+        .resultado-card { background: white; max-width: 620px; margin: auto; padding: 38px 28px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .nota-circulo { width: 125px; height: 125px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; color: white; margin: 0 auto 18px auto; }
+        .nota-aprobado { background: #10b981; }
+        .nota-reprobado { background: #ef4444; }
+        @media(max-width: 900px) { .navbar { padding: 15px 25px; } .menu-toggle { display: block; } .navbar nav { position: absolute; top: 65px; left: 0; width: 100%; background: #1f3565; flex-direction: column; display: none; } .navbar nav a { margin: 14px 0; } .navbar nav.active { display: flex; } .btn-enviar { width: 100%; justify-content: center; } .form-evaluacion { padding: 22px 18px; } }
+    </style>
+</head>
+<body>
+    <div class="modal-overlay" id="alertaModal"><div class="modal-box"><i class="fas fa-exclamation-circle" style="font-size:48px; color:#dc3545; margin-bottom:12px;"></i><h3 style="color:#1f3565;">Preguntas Pendientes</h3><p style="color:#555; font-size:14.5px; margin-top:8px;">Hemos marcado en rojo las preguntas sin responder.</p><button class="btn-cerrar-modal" onclick="document.getElementById('alertaModal').classList.remove('active')">Entendido</button></div></div>
+    <div class="loading-overlay" id="loadingPdf"><div class="spinner"></div><h3 style="color:#1f3565;">Procesando y Calificando...</h3><p style="color:#666;">Guardando registro institucional.</p></div>
+    <header class="navbar"><div class="logo">Instituto Técnico Élite</div><div class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('active')"><i class="fas fa-bars"></i></div><nav id="menu"><a href="inicio.html">Inicio</a><a href="oferta-academica.html">Oferta Académica</a><a href="pagos-en-linea.html">Pagos en línea</a><a href="quienes-somos.html">Quiénes somos</a><a href="contacto.html">Contacto</a><a href="certificados.html">Certificados</a><a class="btn-blanco" href="https://INSTITUTOELITE.q10.com/Preinscripcion">Inscribirse</a></nav></header>
+    <section class="hero" id="heroSection"><div><h1>Módulo 4: Evaluación, viabilidad y programación</h1><p>Técnico Laboral en Formulación y Proyecto de Inversión Pública • 12 Preguntas</p></div></section>
+    <section class="contenedor">
+        <div class="form-evaluacion" id="contenedorForm">
+            <form id="evaluacionForm">
+                <h2 class="section-title"><i class="fas fa-user-graduate"></i> Datos del Estudiante</h2>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-bottom:24px;">
+                    <div class="form-group"><label class="field-label">Nombre completo:</label><input type="text" id="nombreEstudiante" required placeholder="Nombres y Apellidos"></div>
+                    <div class="form-group"><label class="field-label">Profesión / Área:</label><input type="text" id="profesionEstudiante" required placeholder="Su profesión o programa"></div>
+                    <div class="form-group"><label class="field-label">Documento de identidad:</label><input type="text" id="documentoEstudiante" required placeholder="Ej. 1000123456"></div>
+                    <div class="form-group"><label class="field-label">Fecha:</label><input type="date" id="fechaActual" required></div>
+                </div>
+                <h2 class="section-title"><i class="fas fa-scale-balanced"></i> Evaluación de Competencias (1-12)</h2>
+
+                <div class="question-block"><div class="question-text">1. La evaluación financiera se diferencia de la evaluación económica y social en que:</div><div class="options-group"><label><input type="radio" name="P1" value="A"> A) No considera ningún tipo de costo.</label><label><input type="radio" name="P1" value="B" data-correct="true"> B) La financiera analiza flujos a precios de mercado para el ejecutor; la económica y social mide el bienestar neto para toda la sociedad.</label><label><input type="radio" name="P1" value="C"> C) La social únicamente mide utilidades privadas.</label><label><input type="radio" name="P1" value="D"> D) Ambas excluyen el valor del dinero en el tiempo.</label></div></div>
+                <div class="question-block"><div class="question-text">2. Si un proyecto presenta un Valor Presente Neto (VPN) mayor que cero (VPN &gt; 0), significa que:</div><div class="options-group"><label><input type="radio" name="P2" value="A"> A) Pierde valor y debe rechazarse.</label><label><input type="radio" name="P2" value="B" data-correct="true"> B) Los beneficios actualizados superan a los costos actualizados bajo los supuestos evaluados.</label><label><input type="radio" name="P2" value="C"> C) No necesita presupuesto de inversión.</label><label><input type="radio" name="P2" value="D"> D) Los costos son mayores que los beneficios.</label></div></div>
+                <div class="question-block"><div class="question-text">3. ¿En qué consiste la relación Beneficio-Costo (RBC)?</div><div class="options-group"><label><input type="radio" name="P3" value="A"> A) En sumar los nombres de los beneficiarios.</label><label><input type="radio" name="P3" value="B" data-correct="true"> B) En dividir el valor presente de los beneficios entre el valor presente de los costos; si es mayor a 1, el resultado es favorable.</label><label><input type="radio" name="P3" value="C"> C) En restar la población objetivo de la población total.</label><label><input type="radio" name="P3" value="D"> D) En multiplicar el número de meses por la tasa de interés.</label></div></div>
+                <div class="question-block"><div class="question-text">4. La evaluación multicriterio resulta especialmente útil cuando:</div><div class="options-group"><label><input type="radio" name="P4" value="A"> A) No existen objetivos ni metas definidas.</label><label><input type="radio" name="P4" value="B" data-correct="true"> B) Se deben ponderar diversos criterios técnicos, sociales, ambientales e institucionales que no siempre se expresan solo en dinero.</label><label><input type="radio" name="P4" value="C"> C) Se desea omitir el análisis de costos.</label><label><input type="radio" name="P4" value="D"> D) Solo hay una alternativa y ningún riesgo.</label></div></div>
+                <div class="question-block"><div class="question-text">5. ¿Qué permite identificar el análisis de sensibilidad?</div><div class="options-group"><label><input type="radio" name="P5" value="A"> A) El clima laboral de los funcionarios.</label><label><input type="radio" name="P5" value="B" data-correct="true"> B) Qué tanto cambian los indicadores de viabilidad ante variaciones en supuestos críticos como costos, demanda o plazos.</label><label><input type="radio" name="P5" value="C"> C) El número de facturas electrónicas emitidas.</label><label><input type="radio" name="P5" value="D"> D) La garantía de fábrica de los equipos.</label></div></div>
+                <div class="question-block"><div class="question-text">6. ¿Por qué deben explicitarse los supuestos utilizados en una evaluación ex ante?</div><div class="options-group"><label><input type="radio" name="P6" value="A"> A) Para que nadie pueda auditar el cálculo.</label><label><input type="radio" name="P6" value="B" data-correct="true"> B) Para garantizar transparencia, trazabilidad y permitir verificar si el resultado se sostiene bajo distintas condiciones.</label><label><input type="radio" name="P6" value="C"> C) Para ocultar posibles pérdidas económicas.</label><label><input type="radio" name="P6" value="D"> D) Porque los supuestos reemplazan a la población objetivo.</label></div></div>
+                <div class="question-block"><div class="question-text">7. En un proyecto social donde los beneficios no son fácilmente monetizables, se puede aplicar un enfoque de:</div><div class="options-group"><label><input type="radio" name="P7" value="A"> A) Costo-eficiencia o costo mínimo para alcanzar la meta.</label><label><input type="radio" name="P7" value="B" data-correct="true"> B) Costo-eficiencia, comparando el menor costo por unidad de producto o beneficiario atendido con calidad.</label><label><input type="radio" name="P7" value="C"> C) Aprobación sin revisión financiera.</label><label><input type="radio" name="P7" value="D"> D) Eliminación de indicadores de producto.</label></div></div>
+                <div class="question-block"><div class="question-text">8. Un concepto formativo de viabilidad "condicionado" indica que:</div><div class="options-group"><label><input type="radio" name="P8" value="A"> A) El proyecto puede ejecutarse inmediatamente sin corregir nada.</label><label><input type="radio" name="P8" value="B" data-correct="true"> B) Existen requisitos, soportes o ajustes pendientes que deben cumplirse antes de avanzar a la siguiente etapa o programación.</label><label><input type="radio" name="P8" value="C"> C) El formulador tiene facultad legal para girar recursos.</label><label><input type="radio" name="P8" value="D"> D) No se requieren fuentes de financiación.</label></div></div>
+                <div class="question-block"><div class="question-text">9. Al emitir recomendaciones técnicas sobre una iniciativa de inversión, el formulador debe evitar:</div><div class="options-group"><label><input type="radio" name="P9" value="A"> A) Citar la evidencia utilizada en la evaluación.</label><label><input type="radio" name="P9" value="B" data-correct="true"> B) Usurpar una decisión oficial que legalmente corresponde a la autoridad o instancia competente.</label><label><input type="radio" name="P9" value="C"> C) Señalar riesgos y condiciones pendientes.</label><label><input type="radio" name="P9" value="D"> D) Documentar la metodología empleada.</label></div></div>
+                <div class="question-block"><div class="question-text">10. La tasa social de descuento se emplea en la evaluación económica y social para:</div><div class="options-group"><label><input type="radio" name="P10" value="A"> A) Calcular descuentos en tiendas comerciales.</label><label><input type="radio" name="P10" value="B" data-correct="true"> B) Traer a valor presente los costos y beneficios futuros reflejando el costo de oportunidad de los recursos públicos.</label><label><input type="radio" name="P10" value="C"> C) Determinar el porcentaje de retención en la fuente.</label><label><input type="radio" name="P10" value="D"> D) Establecer el valor del salario mínimo anual.</label></div></div>
+                <div class="question-block"><div class="question-text">11. Cuando una alternativa tiene mayor VPN en el escenario base pero se vuelve negativa ante un pequeño aumento de costos, se concluye que:</div><div class="options-group"><label><input type="radio" name="P11" value="A"> A) Es completamente inmune a los riesgos.</label><label><input type="radio" name="P11" value="B" data-correct="true"> B) Es altamente sensible y presenta riesgo de inviabilidad, por lo que conviene evaluar alternativas más robustas o mitigar ese riesgo.</label><label><input type="radio" name="P11" value="C"> C) Se debe eliminar el análisis de sensibilidad del informe.</label><label><input type="radio" name="P11" value="D"> D) El proyecto no requiere seguimiento financiero.</label></div></div>
+                <div class="question-block"><div class="question-text">12. La ruta de programación posterior a la viabilidad técnica busca principalmente:</div><div class="options-group"><label><input type="radio" name="P12" value="A"> A) Archivar el proyecto sin buscar recursos.</label><label><input type="radio" name="P12" value="B" data-correct="true"> B) Priorizar la iniciativa en el presupuesto y cronograma de vigencias según disponibilidad de fuentes de financiación.</label><label><input type="radio" name="P12" value="C"> C) Ignorar las metas del plan de desarrollo.</label><label><input type="radio" name="P12" value="D"> D) Contratar la interventoría antes de definir el proyecto.</label></div></div>
+
+                <div class="action-buttons"><button type="button" class="btn-enviar" onclick="procesarYCalificar()"><i class="fas fa-paper-plane"></i> Finalizar y Calificar</button></div>
+            </form>
+        </div>
+        <div id="resultadoFinal"><div class="resultado-card"><div id="iconoNota" class="nota-circulo"></div><h2 style="color:#1f3565; margin-bottom:10px;" id="tituloResultado"></h2><p style="color:#475569; font-size:16px; margin-bottom:22px;" id="detalleResultado"></p><div style="background:#f8fafc; border-left:4px solid #1f3565; padding:14px 18px; border-radius:6px; font-size:14px; text-align:left; color:#334155;"><i class="fas fa-check-circle" style="color:#10b981; margin-right:6px;"></i> Los resultados fueron guardados en el sistema institucional.</div></div></div>
+    </section>
+    <a href="https://wa.me/573045778728" class="whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script>document.getElementById('fechaActual').valueAsDate = new Date();</script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        const app = initializeApp({ apiKey: "AIzaSyB_p4Ha6LhDneiqxu-HLFt9G8BRnszH1ho", authDomain: "elite-matriculas.firebaseapp.com", projectId: "elite-matriculas", storageBucket: "elite-matriculas.firebasestorage.app", messagingSenderId: "836674120343", appId: "1:836674120343:web:c4ae124456a764045b97d2" });
+        const db = getFirestore(app);
+        const NOTA_APROBATORIA = 70, TOTAL_PREGUNTAS = 12;
+        window.procesarYCalificar = async function() {
+            const nombre = document.getElementById('nombreEstudiante').value.trim(), profesion = document.getElementById('profesionEstudiante').value.trim(), documento = document.getElementById('documentoEstudiante').value.trim();
+            if (!nombre || !profesion || !documento) { alert("Por favor complete sus datos personales."); return; }
+            let esValido = true, primerIncompleto = null;
+            document.querySelectorAll('.error-highlight').forEach(el => el.classList.remove('error-highlight'));
+            document.querySelectorAll('.question-block').forEach((block) => { if (!block.querySelector('input[type="radio"]:checked')) { esValido = false; block.classList.add('error-highlight'); if (!primerIncompleto) primerIncompleto = block; } });
+            if (!esValido) { document.getElementById('alertaModal').classList.add('active'); primerIncompleto.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+            document.getElementById('loadingPdf').classList.add('active');
+            let correctas = 0, reporte = [];
+            document.querySelectorAll('.question-block').forEach((block, idx) => { const radioSel = block.querySelector('input[type="radio"]:checked'); const esCorrecta = radioSel.hasAttribute('data-correct'); if (esCorrecta) correctas++; const radioOk = block.querySelector('input[type="radio"][data-correct="true"]'); reporte.push({ numero: idx + 1, pregunta: block.querySelector('.question-text').innerText, respuestaDada: radioSel.parentElement.innerText.trim(), respuestaCorrecta: radioOk ? radioOk.parentElement.innerText.trim() : '', esCorrecta }); });
+            const puntaje = Math.round((correctas / TOTAL_PREGUNTAS) * 100), estado = puntaje >= NOTA_APROBATORIA ? "Aprobado" : "No Aprobado";
+            try {
+                await addDoc(collection(db, "evaluaciones"), { origen: "Examen", examen: "FIP - Módulo 4: Evaluación, viabilidad y programación", nombre, profesion, documento, fechaRegistro: serverTimestamp(), puntaje, estado, aciertos: correctas, totalPreguntas: TOTAL_PREGUNTAS, reporte });
+                document.getElementById('loadingPdf').classList.remove('active'); document.getElementById('contenedorForm').style.display = 'none'; document.getElementById('heroSection').style.display = 'none'; document.getElementById('resultadoFinal').style.display = 'block';
+                const circulo = document.getElementById('iconoNota'); circulo.innerText = puntaje + "%"; circulo.className = "nota-circulo " + (estado === "Aprobado" ? "nota-aprobado" : "nota-reprobado");
+                document.getElementById('tituloResultado').innerText = estado === "Aprobado" ? "¡Felicitaciones! Has Aprobado" : "Evaluación No Aprobada";
+                document.getElementById('detalleResultado').innerText = `Has obtenido ${correctas} aciertos sobre ${TOTAL_PREGUNTAS} preguntas. Mínimo aprobatorio: ${NOTA_APROBATORIA}%.`;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (e) { document.getElementById('loadingPdf').classList.remove('active'); alert("Error guardando en Firebase."); }
+        };
+        document.addEventListener('change', e => { if (e.target.type === 'radio') e.target.closest('.question-block').classList.remove('error-highlight'); });
+    </script>
+</body>
+</html>
