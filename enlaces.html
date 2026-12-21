@@ -145,6 +145,26 @@
         .tecnico-accordion.open .tecnico-chevron { transform: rotate(180deg); }
         .tecnico-body { display: none; padding: 22px; background: #f8fafc; }
         .tecnico-accordion.open .tecnico-body { display: block; }
+        /* Scroll suave sin que el navbar tape el título */
+        .tecnico-accordion { scroll-margin-top: 90px; }
+
+        /* Colores distintivos por categoría */
+        .cat-academicos .tecnico-header { background: linear-gradient(135deg, #065f46, #059669); }
+        .cat-academicos .modulo-mini-card { border-top-color: #059669; }
+        .cat-academicos .modulo-badge { background: #d1fae5; color: #065f46; }
+        .cat-academicos .btn-mod-open { background: #059669; }
+
+        .cat-diplomados .tecnico-header { background: linear-gradient(135deg, #4c1d95, #6d28d9); }
+        .cat-diplomados .modulo-mini-card { border-top-color: #6d28d9; }
+        .cat-diplomados .modulo-badge { background: #ede9fe; color: #4c1d95; }
+        .cat-diplomados .btn-mod-open { background: #6d28d9; }
+
+        .cat-cursos .tecnico-header { background: linear-gradient(135deg, #b45309, #d97706); }
+        .cat-cursos .modulo-mini-card { border-top-color: #d97706; }
+        .cat-cursos .modulo-badge { background: #fef3c7; color: #92400e; }
+        .cat-cursos .btn-mod-open { background: #d97706; }
+
+        .cat-empty { text-align: center; padding: 28px 16px; color: #64748b; font-size: 13.5px; }
 
         .modulos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; }
         .modulo-mini-card { background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; border-top: 4px solid #1f3565; box-shadow: 0 3px 10px rgba(0,0,0,0.02); }
@@ -427,181 +447,10 @@
             <div id="evaluaciones" class="tab-content active">
                 <div class="cat-filters">
                     <button class="btn-cat active" onclick="filtrarCategoria('todos', this)"><i class="fas fa-th-large"></i> Todos</button>
-                    <button class="btn-cat" onclick="filtrarCategoria('docentes', this)"><i class="fas fa-chalkboard-user"></i> Diplomados / Docentes</button>
-                    <button class="btn-cat" onclick="filtrarCategoria('salud', this)"><i class="fas fa-heartbeat"></i> Salud</button>
                     <button class="btn-cat" onclick="filtrarCategoria('tecnicos', this)"><i class="fas fa-graduation-cap"></i> Técnicos Laborales</button>
-                </div>
-
-                <div class="links-grid" id="grid-evaluaciones">
-                    
-                    <!-- 1. Pedagogía y Didáctica -->
-                    <div class="link-card" data-category="docentes" style="--bg-1: #eef2ff; --bg-2: #e0e7ff; --accent-dark: #3730a3;" data-title="Pedagogia Didactica Innovacion Docente">
-                        <div class="icon-wrapper"><i class="fas fa-chalkboard-teacher"></i></div>
-                        <h3 class="link-title">Pedagogía y Didáctica</h3>
-                        <p class="link-desc">Evaluación Docente: Pedagogía, Didáctica e Innovación Educativa.</p>
-                        <div class="btn-group">
-                            <a href="ExamenPedagogia.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="RespuestasPedagogia.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Pedagogía, Didáctica e Innovación Docente', 'ExamenPedagogia.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 2. Evaluación Formativa -->
-                    <div class="link-card" data-category="docentes" style="--bg-1: #fefce8; --bg-2: #fef9c3; --accent-dark: #854d0e;" data-title="Evaluacion Formativa Mejora Aprendizajes">
-                        <div class="icon-wrapper"><i class="fas fa-clipboard-check"></i></div>
-                        <h3 class="link-title">Evaluación Formativa</h3>
-                        <p class="link-desc">Evaluación Docente: Evaluación Formativa y Estrategias para el Mejoramiento.</p>
-                        <div class="btn-group">
-                            <a href="ExamenEvaluacionFormativa.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="RespuestasEvaluacionFormativa.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Evaluación Formativa y Estrategias para el Mejoramiento', 'ExamenEvaluacionFormativa.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 3. Gestión y Liderazgo -->
-                    <div class="link-card" data-category="docentes" style="--bg-1: #f0fdf4; --bg-2: #dcfce7; --accent-dark: #166534;" data-title="Gestion Educativa Liderazgo Escolar Directiva">
-                        <div class="icon-wrapper"><i class="fas fa-sitemap"></i></div>
-                        <h3 class="link-title">Gestión y Liderazgo</h3>
-                        <p class="link-desc">Evaluación Directiva: Gestión Educativa, Liderazgo Escolar y Convivencia.</p>
-                        <div class="btn-group">
-                            <a href="ExamenGestionLiderazgo.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="RespuestasGestionyLiderazgo.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Gestión Educativa y Liderazgo Escolar', 'ExamenGestionLiderazgo.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 4. Administración y Gobierno -->
-                    <div class="link-card" data-category="docentes" style="--bg-1: #f8fafc; --bg-2: #e2e8f0; --accent-dark: #334155;" data-title="Administracion Educativa Gobierno Escolar Gestion Institucional PEI">
-                        <div class="icon-wrapper"><i class="fas fa-landmark"></i></div>
-                        <h3 class="link-title">Administración y Gobierno</h3>
-                        <p class="link-desc">Evaluación Institucional: Administración Educativa, Gobierno Escolar y PEI.</p>
-                        <div class="btn-group">
-                            <a href="ExamenAdministracionGobierno.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="RespuestasAdministracionyGobierno.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Administración Educativa, Gobierno Escolar y Gestión Institucional', 'ExamenAdministracionGobierno.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 5. Planeación y Calidad -->
-                    <div class="link-card" data-category="docentes" style="--bg-1: #eff6ff; --bg-2: #dbeafe; --accent-dark: #1d4ed8;" data-title="Planeacion Institucional Gestion Calidad Educativa Indicadores">
-                        <div class="icon-wrapper"><i class="fas fa-chart-line"></i></div>
-                        <h3 class="link-title">Planeación y Calidad</h3>
-                        <p class="link-desc">Evaluación Directiva: Planeación Estratégica, Indicadores y Calidad Educativa.</p>
-                        <div class="btn-group">
-                            <a href="ExamenPlaneacionCalidad.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="RespuestasPlaneacionyCalidad.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Planeación Institucional y Gestión de la Calidad Educativa', 'ExamenPlaneacionCalidad.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 6. Derechos Humanos y Paz -->
-                    <div class="link-card" data-category="docentes" style="--bg-1: #f0f9ff; --bg-2: #e0f2fe; --accent-dark: #0284c7;" data-title="Derechos Humanos Construccion Paz">
-                        <div class="icon-wrapper"><i class="fas fa-dove"></i></div>
-                        <h3 class="link-title">Derechos Humanos y Paz</h3>
-                        <p class="link-desc">Evaluación Final: Derechos Humanos, Marco Constitucional y Construcción de Paz.</p>
-                        <div class="btn-group">
-                            <a href="ExamenDerechosHumanos.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="RespuestasDerechosHumanos.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Derechos Humanos y Construcción de Paz', 'ExamenDerechosHumanos.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 7. APS (Atención Primaria en Salud) -->
-                    <div class="link-card" data-category="salud" style="--bg-1: #ecfdf5; --bg-2: #d1fae5; --accent-dark: #059669;" data-title="APS Atencion Primaria Salud Publica Comunitaria">
-                        <div class="icon-wrapper"><i class="fas fa-heartbeat"></i></div>
-                        <h3 class="link-title">APS</h3>
-                        <p class="link-desc">Evaluación Final: Atención Primaria en Salud, RIAS y Salud Pública.</p>
-                        <div class="btn-group">
-                            <a href="ExamenAPS.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="RespuestasAtencionPrimariaEnSalud.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Atención Primaria en Salud (APS)', 'ExamenAPS.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 8. Competencias ASIS -->
-                    <div class="link-card" data-category="salud" style="--bg-1: #f5f3ff; --bg-2: #ede9fe; --accent-dark: #7c3aed;" data-title="ASIS Analisis Situacion Salud Epidemiologia Integrador">
-                        <div class="icon-wrapper"><i class="fas fa-microscope"></i></div>
-                        <h3 class="link-title">Competencias ASIS</h3>
-                        <p class="link-desc">Examen Integrador: Evaluación de Competencias en Análisis de Situación de Salud.</p>
-                        <div class="btn-group">
-                            <a href="ExamenASIS.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="REspuestasASIS.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el Examen Integrador de Competencias ASIS', 'ExamenASIS.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 9. FASS (Facturación y Auditoría) -->
-                    <div class="link-card" data-category="salud" style="--bg-1: #fff7ed; --bg-2: #ffedd5; --accent-dark: #ea580c;" data-title="FASS Facturacion Auditoria Servicios Salud RIPS Glosas SOAT ISS">
-                        <div class="icon-wrapper"><i class="fas fa-file-invoice-dollar"></i></div>
-                        <h3 class="link-title">Facturación y Auditoría (FASS)</h3>
-                        <p class="link-desc">Evaluación Final: Facturación, RIPS, Manuales SOAT/ISS y Auditoría de Cuentas Médicas.</p>
-                        <div class="btn-group">
-                            <a href="ExamenFASS.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="RespuestasFacturacionAuditoriaSalud.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Facturación y Auditoría de Servicios en Salud', 'ExamenFASS.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 10. SMC (Salud Mental y Apoyo) -->
-                    <div class="link-card" data-category="salud" style="--bg-1: #f0fdfa; --bg-2: #ccfbf1; --accent-dark: #0d9488;" data-title="SMC Salud Mental Comunitaria Apoyo Psicosocial PAP mhGAP">
-                        <div class="icon-wrapper"><i class="fas fa-brain"></i></div>
-                        <h3 class="link-title">Salud Mental y Apoyo (SMC)</h3>
-                        <p class="link-desc">Evaluación Final: Salud Mental Comunitaria, Apoyo Psicosocial y Primeros Auxilios Psicológicos.</p>
-                        <div class="btn-group">
-                            <a href="ExamenSMC.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="RespuestasSMC.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Salud Mental Comunitaria y Apoyo Psicosocial', 'ExamenSMC.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 11. SPGB (Salud Pública y Gestión) -->
-                    <div class="link-card" data-category="salud" style="--bg-1: #fff1f2; --bg-2: #ffe4e6; --accent-dark: #e11d48;" data-title="SPGB Salud Publica Gestion Bienestar Epidemiologia FESP Determinantes">
-                        <div class="icon-wrapper"><i class="fas fa-hands-holding-circle"></i></div>
-                        <h3 class="link-title">Salud Pública y Gestión (SPGB)</h3>
-                        <p class="link-desc">Evaluación Final: Salud Pública, Determinantes Sociales, Epidemiología y Gestión del Bienestar.</p>
-                        <div class="btn-group">
-                            <a href="ExamenSPGB.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="RespuestasSPGB.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Salud Pública y Gestión del Bienestar (SPGB)', 'ExamenSPGB.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 12. Pedagogía Digital e IA -->
-                    <div class="link-card" data-category="docentes" style="--bg-1: #ecfeff; --bg-2: #cffafe; --accent-dark: #0e7490;" data-title="Pedagogia Digital Inteligencia Artificial IA Aplicadas Aula">
-                        <div class="icon-wrapper"><i class="fas fa-robot"></i></div>
-                        <h3 class="link-title">Pedagogía Digital e IA</h3>
-                        <p class="link-desc">Evaluación Docente: Pedagogía Digital e Inteligencia Artificial Aplicadas al Aula.</p>
-                        <div class="btn-group">
-                            <a href="examen-pedagogia-digital-ia.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="respuestas-pedagogia-digital-ia.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Pedagogía Digital e Inteligencia Artificial Aplicadas al Aula', 'examen-pedagogia-digital-ia.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 13. Educación Inclusiva y DUA -->
-                    <div class="link-card" data-category="docentes" style="--bg-1: #fdf4ff; --bg-2: #fae8ff; --accent-dark: #a21caf;" data-title="Educacion Inclusiva DUA Ajustes Razonables PIAR Aula">
-                        <div class="icon-wrapper"><i class="fas fa-universal-access"></i></div>
-                        <h3 class="link-title">Educación Inclusiva y DUA</h3>
-                        <p class="link-desc">Evaluación Docente: Educación Inclusiva, DUA y Ajustes Razonables en el Aula.</p>
-                        <div class="btn-group">
-                            <a href="examen-educacion-inclusiva-dua.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="respuestas-educacion-inclusiva-dua.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Educación Inclusiva, DUA y Ajustes Razonables en el Aula', 'examen-educacion-inclusiva-dua.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <!-- 14. Uso Pedagógico de las TIC en AVA -->
-                    <div class="link-card" data-category="docentes" style="--bg-1: #f0f9ff; --bg-2: #e0f2fe; --accent-dark: #0369a1;" data-title="Uso Pedagogico TIC Ambientes Virtuales Aprendizaje AVA LMS Moodle">
-                        <div class="icon-wrapper"><i class="fas fa-network-wired"></i></div>
-                        <h3 class="link-title">TIC en Ambientes Virtuales (AVA)</h3>
-                        <p class="link-desc">Evaluación Docente: Uso Pedagógico de las TIC en Ambientes Virtuales de Aprendizaje.</p>
-                        <div class="btn-group">
-                            <a href="examen-uso-pedagogico-tic-ava.html" target="_blank" class="btn-action btn-open">Abrir Examen</a>
-                            <a href="respuestas-uso-pedagogico-tic-ava.html" target="_blank" class="btn-action btn-respuestas"><i class="fas fa-file-lines"></i> Clave / Informe</a>
-                            <button class="btn-action btn-share" onclick="compartir('el examen de Uso Pedagógico de las TIC en Ambientes Virtuales de Aprendizaje', 'examen-uso-pedagogico-tic-ava.html')"><i class="fab fa-whatsapp"></i> Compartir por WhatsApp</button>
-                        </div>
-                    </div>
-
+                    <button class="btn-cat" onclick="filtrarCategoria('academicos', this)"><i class="fas fa-book-open"></i> Conocimientos Académicos</button>
+                    <button class="btn-cat" onclick="filtrarCategoria('diplomados', this)"><i class="fas fa-award"></i> Diplomados</button>
+                    <button class="btn-cat" onclick="filtrarCategoria('cursos', this)"><i class="fas fa-certificate"></i> Cursos</button>
                 </div>
 
                 <!-- ACORDEÓN TÉCNICO LABORAL: FORMULACIÓN Y PROYECTO DE INVERSIÓN PÚBLICA -->
@@ -745,6 +594,7 @@
                         </div>
                     </div>
                 </div>
+
                 <!-- ACORDEÓN TÉCNICO LABORAL: AUXILIAR ADMINISTRATIVO PARA LA GESTIÓN PÚBLICA -->
                 <div class="tecnico-accordion" data-category="tecnicos" data-title="Tecnico Laboral Auxiliar Administrativo Gestion Publica Estado Peticiones Documental SECOP MIPG CUOC 41101" id="acc-agp">
                     <div class="tecnico-header" onclick="toggleAcordeon('acc-agp')">
@@ -883,6 +733,202 @@
                                     </button>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACORDEÓN CONOCIMIENTOS ACADÉMICOS -->
+                <div class="tecnico-accordion cat-academicos" data-category="academicos" data-title="Conocimientos Academicos Derechos Humanos Construccion Paz" id="acc-academicos">
+                    <div class="tecnico-header" onclick="toggleAcordeon('acc-academicos')">
+                        <div class="tecnico-header-info">
+                            <div class="tecnico-header-icon"><i class="fas fa-book-open"></i></div>
+                            <div>
+                                <h3>Conocimientos Académicos</h3>
+                                <p>1 evaluación activa • Derechos Humanos y Construcción de Paz</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down tecnico-chevron"></i>
+                    </div>
+                    <div class="tecnico-body">
+                        <div class="modulos-grid">
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Académico</span>
+                                <h4>Derechos Humanos y Paz</h4>
+                                <p>Derechos Humanos, Marco Constitucional y Construcción de Paz.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="ExamenDerechosHumanos.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="RespuestasDerechosHumanos.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Derechos Humanos y Construcción de Paz', 'ExamenDerechosHumanos.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACORDEÓN DIPLOMADOS -->
+                <div class="tecnico-accordion cat-diplomados" data-category="diplomados" data-title="Diplomados Docentes Directivos Salud Pedagogia Evaluacion Formativa Liderazgo Gobierno Planeacion IA DUA TIC APS ASIS FASS SMC SPGB" id="acc-diplomados">
+                    <div class="tecnico-header" onclick="toggleAcordeon('acc-diplomados')">
+                        <div class="tecnico-header-info">
+                            <div class="tecnico-header-icon"><i class="fas fa-award"></i></div>
+                            <div>
+                                <h3>Diplomados</h3>
+                                <p>13 evaluaciones • Actualización Pedagógica, Directivos y Área de la Salud</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down tecnico-chevron"></i>
+                    </div>
+                    <div class="tecnico-body">
+                        <div class="modulos-grid">
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Docentes</span>
+                                <h4>Pedagogía y Didáctica</h4>
+                                <p>Pedagogía, Didáctica e Innovación Educativa.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="ExamenPedagogia.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="RespuestasPedagogia.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Pedagogía, Didáctica e Innovación Docente', 'ExamenPedagogia.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Docentes</span>
+                                <h4>Evaluación Formativa</h4>
+                                <p>Evaluación Formativa y Estrategias para el Mejoramiento.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="ExamenEvaluacionFormativa.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="RespuestasEvaluacionFormativa.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Evaluación Formativa y Estrategias para el Mejoramiento', 'ExamenEvaluacionFormativa.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Directivos</span>
+                                <h4>Gestión y Liderazgo</h4>
+                                <p>Gestión Educativa, Liderazgo Escolar y Convivencia.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="ExamenGestionLiderazgo.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="RespuestasGestionyLiderazgo.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Gestión Educativa y Liderazgo Escolar', 'ExamenGestionLiderazgo.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Directivos</span>
+                                <h4>Administración y Gobierno</h4>
+                                <p>Administración Educativa, Gobierno Escolar y PEI.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="ExamenAdministracionGobierno.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="RespuestasAdministracionyGobierno.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Administración Educativa, Gobierno Escolar y Gestión Institucional', 'ExamenAdministracionGobierno.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Directivos</span>
+                                <h4>Planeación y Calidad</h4>
+                                <p>Planeación Estratégica, Indicadores y Calidad Educativa.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="ExamenPlaneacionCalidad.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="RespuestasPlaneacionyCalidad.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Planeación Institucional y Gestión de la Calidad Educativa', 'ExamenPlaneacionCalidad.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Docentes</span>
+                                <h4>Pedagogía Digital e IA</h4>
+                                <p>Pedagogía Digital e Inteligencia Artificial Aplicadas al Aula.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="examen-pedagogia-digital-ia.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="respuestas-pedagogia-digital-ia.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Pedagogía Digital e Inteligencia Artificial Aplicadas al Aula', 'examen-pedagogia-digital-ia.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Docentes</span>
+                                <h4>Educación Inclusiva y DUA</h4>
+                                <p>Educación Inclusiva, DUA y Ajustes Razonables en el Aula.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="examen-educacion-inclusiva-dua.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="respuestas-educacion-inclusiva-dua.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Educación Inclusiva, DUA y Ajustes Razonables en el Aula', 'examen-educacion-inclusiva-dua.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Docentes</span>
+                                <h4>TIC en Ambientes Virtuales (AVA)</h4>
+                                <p>Uso Pedagógico de las TIC en Ambientes Virtuales de Aprendizaje.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="examen-uso-pedagogico-tic-ava.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="respuestas-uso-pedagogico-tic-ava.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Uso Pedagógico de las TIC en Ambientes Virtuales de Aprendizaje', 'examen-uso-pedagogico-tic-ava.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Salud</span>
+                                <h4>APS</h4>
+                                <p>Atención Primaria en Salud, RIAS y Salud Pública.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="ExamenAPS.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="RespuestasAtencionPrimariaEnSalud.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Atención Primaria en Salud (APS)', 'ExamenAPS.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Salud</span>
+                                <h4>Competencias ASIS</h4>
+                                <p>Análisis de Situación de Salud y Epidemiología.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="ExamenASIS.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="REspuestasASIS.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el Examen Integrador de Competencias ASIS', 'ExamenASIS.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Salud</span>
+                                <h4>Facturación y Auditoría (FASS)</h4>
+                                <p>Facturación, RIPS, Manuales SOAT/ISS y Auditoría.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="ExamenFASS.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="RespuestasFacturacionAuditoriaSalud.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Facturación y Auditoría de Servicios en Salud', 'ExamenFASS.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Salud</span>
+                                <h4>Salud Mental y Apoyo (SMC)</h4>
+                                <p>Salud Mental Comunitaria y Primeros Auxilios Psicológicos.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="ExamenSMC.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="RespuestasSMC.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Salud Mental Comunitaria y Apoyo Psicosocial', 'ExamenSMC.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                            <div class="modulo-mini-card">
+                                <span class="modulo-badge">Salud</span>
+                                <h4>Salud Pública y Gestión (SPGB)</h4>
+                                <p>Determinantes Sociales, Epidemiología y Gestión del Bienestar.</p>
+                                <div class="modulo-btn-row">
+                                    <a href="ExamenSPGB.html" target="_blank" class="btn-mod btn-mod-open"><i class="fas fa-pen-to-square"></i> Abrir</a>
+                                    <a href="RespuestasSPGB.html" target="_blank" class="btn-mod btn-mod-key"><i class="fas fa-file-lines"></i> Clave</a>
+                                    <button class="btn-mod btn-mod-wa" onclick="compartir('el examen de Salud Pública y Gestión del Bienestar (SPGB)', 'ExamenSPGB.html')"><i class="fab fa-whatsapp"></i> Compartir</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACORDEÓN CURSOS -->
+                <div class="tecnico-accordion cat-cursos" data-category="cursos" data-title="Cursos Cortos Talleres Seminarios" id="acc-cursos">
+                    <div class="tecnico-header" onclick="toggleAcordeon('acc-cursos')">
+                        <div class="tecnico-header-info">
+                            <div class="tecnico-header-icon"><i class="fas fa-certificate"></i></div>
+                            <div>
+                                <h3>Cursos</h3>
+                                <p>Próximamente • Sin evaluaciones registradas aún</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down tecnico-chevron"></i>
+                    </div>
+                    <div class="tecnico-body">
+                        <div class="cat-empty">
+                            <i class="fas fa-clock" style="font-size:28px; color:#d97706; margin-bottom:8px; display:block;"></i>
+                            Aún no hay evaluaciones en la categoría de <strong>Cursos</strong>. Cuando crees la primera, aparecerá aquí.
                         </div>
                     </div>
                 </div>
@@ -1184,18 +1230,19 @@
             });
         }
 
-        function toggleAcordeon(id) {
+       function toggleAcordeon(id) {
             const actual = document.getElementById(id);
             const estabaAbierto = actual.classList.contains('open');
 
-            // Cierra todos los demás técnicos abiertos
             document.querySelectorAll('.tecnico-accordion').forEach(acc => {
                 acc.classList.remove('open');
             });
 
-            // Si no estaba abierto, lo abre ahora
             if (!estabaAbierto) {
                 actual.classList.add('open');
+                setTimeout(() => {
+                    actual.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 50);
             }
         }
 
