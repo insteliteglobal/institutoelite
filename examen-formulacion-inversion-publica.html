@@ -98,6 +98,10 @@
             .tab-btn { padding: 10px; font-size: 14px; width: 100%; border-bottom: 1px solid #e0e6ed; }
             .tab-btn.active { border-bottom: 1px solid #1f3565; border-left: 4px solid #1f3565; }
         }
+    .aviso-box { padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; line-height: 1.4; }
+        .aviso-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+        .aviso-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+        .aviso-block { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
     </style>
 </head>
 <body>
@@ -130,7 +134,6 @@
             <a href="contacto.html">Contacto</a>
             <a href="certificados.html">Certificados</a>
             <a class="btn-blanco" href="https://INSTITUTOELITE.q10.com/Preinscripcion">Inscribirse</a>
-            <a class="btn-blanco" href="https://institutoelite.edu.co">Inicio</a>
         </nav>
     </header>
 
@@ -155,7 +158,7 @@
                         </div>
                         <div class="form-group">
                             <label class="field-label">Documento de identidad:</label>
-                            <input type="text" id="documentoEstudiante" required placeholder="Ej. 1000123456">
+                            <input type="text" id="documentoEstudiante" required placeholder="Ej. 1000123456" onblur="verificarIntentos(this.value)"><div id="avisoIntentos" style="margin-top:8px;"></div>
                         </div>
                         <div class="form-group">
                             <label class="field-label">Fecha:</label>
@@ -696,7 +699,7 @@
     <!-- FIREBASE Y CALIFICACIÓN AUTOMÁTICA -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyB_p4Ha6LhDneiqxu-HLFt9G8BRnszH1ho",
@@ -709,6 +712,54 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+        const MAX_INTENTOS = 2;
+
+        function obtenerNombreExamen() {
+            const h1 = document.querySelector('#heroSection h1');
+            const texto = h1 ? h1.innerText.trim() : '';
+            if (texto.includes('Módulo')) return 'FIP - ' + texto;
+            return 'Técnico Laboral en Formulación y Proyecto de Inversión Pública';
+        }
+
+        window.verificarIntentos = async (cedula) => {
+            const docLimpio = String(cedula || '').trim();
+            const aviso = document.getElementById('avisoIntentos');
+            const btn = document.querySelector('.btn-enviar');
+            if (!docLimpio || docLimpio.length < 5) {
+                aviso.innerHTML = '';
+                if (btn) btn.disabled = false;
+                return true;
+            }
+            aviso.innerHTML = '<div class="aviso-box" style="background:#f1f5f9;color:#475569;">Verificando intentos disponibles...</div>';
+            try {
+                const q = query(
+                    collection(db, "evaluaciones"),
+                    where("documento", "==", docLimpio),
+                    where("examen", "==", obtenerNombreExamen())
+                );
+                const snap = await getDocs(q);
+                const usados = snap.size;
+                if (usados === 0) {
+                    aviso.innerHTML = `<div class="aviso-box aviso-ok"><i class="fas fa-check-circle"></i> Habilitado: <strong>Intento 1 de ${MAX_INTENTOS}</strong>.</div>`;
+                    if (btn) btn.disabled = false;
+                    return true;
+                } else if (usados < MAX_INTENTOS) {
+                    const ultimo = snap.docs[snap.docs.length - 1].data();
+                    aviso.innerHTML = `<div class="aviso-box aviso-warn"><i class="fas fa-triangle-exclamation"></i> Ya tienes 1 intento (Puntaje anterior: ${ultimo.puntaje ?? 'N/A'}%). Este será tu <strong>Intento ${usados + 1} de ${MAX_INTENTOS} (último)</strong>.</div>`;
+                    if (btn) btn.disabled = false;
+                    return true;
+                } else {
+                    aviso.innerHTML = `<div class="aviso-box aviso-block"><i class="fas fa-ban"></i> Límite alcanzado: ya completaste los <strong>${MAX_INTENTOS} intentos permitidos</strong>.</div>`;
+                    if (btn) btn.disabled = true;
+                    return false;
+                }
+            } catch (err) {
+                console.error("Error verificando intentos:", err);
+                aviso.innerHTML = '';
+                if (btn) btn.disabled = false;
+                return true;
+            }
+        };
 
         const NOTA_APROBATORIA = 70;
         const TOTAL_PREGUNTAS = 40;
@@ -752,6 +803,11 @@
                 return;
             }
 
+            const permitido = await window.verificarIntentos(documento);
+            if (!permitido) {
+                alert("Ya alcanzaste el límite máximo de 2 intentos para esta evaluación.");
+                return;
+            }
             document.getElementById('loadingPdf').classList.add('active');
 
             let correctas = 0;
