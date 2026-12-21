@@ -3,83 +3,408 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clave / Informe | Examen Final Auxiliar en Gestión Pública</title>
+    <title>Informe Pedagógico de Respuestas | Técnico Laboral en Auxiliar Administrativo para la Gestión Pública</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-        body { background: #f0f4f9; color: #1f2a44; padding: 20px 14px 40px; }
-        .container { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(31,53,101,0.08); overflow: hidden; border: 1px solid #e2e8f0; }
-        .header { background: linear-gradient(135deg, #065f46, #059669); color: #fff; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
-        .header h1 { font-size: 20px; font-weight: 800; }
-        .header p { font-size: 13px; opacity: 0.92; margin-top: 3px; }
-        .btn-print { background: #fff; color: #065f46; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-        .content { padding: 24px; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        th, td { border: 1px solid #cbd5e1; padding: 9px 11px; text-align: left; vertical-align: top; }
-        th { background: #1f3565; color: #fff; font-size: 12px; text-transform: uppercase; }
-        tr:nth-child(even) td { background: #f8fafc; }
-        .ok { color: #065f46; font-weight: 700; }
-        @media print { .btn-print { display: none; } body { background: #fff; padding: 0; } .container { box-shadow: none; border: none; } }
+        :root {
+            --primary: #1f3565;
+            --secondary: #2a5298;
+            --accent: #10b981;
+            --bg-body: #f3f5f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2a44;
+            --text-muted: #5a6a85;
+            --border-color: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg-body); color: var(--text-main); line-height: 1.6; padding: 30px 15px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        .report-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 35px 30px; border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(31, 53, 101, 0.15); margin-bottom: 30px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+        .report-title h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+        .report-title p { font-size: 14px; opacity: 0.9; }
+
+        .report-badge {
+            background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(5px);
+            padding: 10px 18px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px;
+        }
+
+        .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .stat-card .num { font-size: 24px; font-weight: 800; color: var(--primary); }
+        .stat-card .lbl { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+
+        .module-header {
+            background: #eef2f7; color: var(--primary); padding: 14px 20px;
+            border-radius: 10px; font-weight: 800; font-size: 16px; margin: 35px 0 20px 0;
+            display: flex; align-items: center; gap: 10px; border-left: 5px solid var(--primary);
+        }
+
+        .item-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .item-num { display: inline-block; font-size: 12px; font-weight: 800; background: var(--primary); color: white; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; text-transform: uppercase; }
+        .item-question { font-size: 15.5px; font-weight: 700; color: var(--text-main); margin-bottom: 15px; line-height: 1.45; }
+        
+        .correct-answer-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #065f46; font-weight: 600; }
+        .correct-answer-box i { margin-top: 3px; color: var(--accent); }
+        .justification-box { background: #f8fafc; border-left: 3px solid var(--secondary); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13.5px; color: #475569; }
+        .justification-box strong { color: var(--primary); }
+
+        @media print { body { background: white; padding: 0; } .report-header { box-shadow: none; border-radius: 0; } .item-card { break-inside: avoid; } }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div>
-                <h1>Clave Oficial — Examen Final (40 Preguntas)</h1>
-                <p>Técnico Laboral en Auxiliar Administrativo para la Gestión Pública • CUOC 41101</p>
-            </div>
-            <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Imprimir Clave</button>
+
+<div class="container">
+
+    <header class="report-header">
+        <div class="report-title">
+            <h1>Informe Pedagógico y Matriz de Respuestas</h1>
+            <p>Técnico Laboral en Auxiliar Administrativo para la Gestión Pública • CUOC 41101 | Instituto Técnico Élite</p>
         </div>
-        <div class="content">
-            <table>
-                <thead>
-                    <tr><th style="width:6%;text-align:center;">N°</th><th style="width:20%;">Módulo</th><th style="width:12%;text-align:center;">Clave</th><th>Respuesta Correcta</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td style="text-align:center;">1</td><td>M01 Estado</td><td class="ok" style="text-align:center;">B</td><td>La Rama Ejecutiva en el nivel territorial.</td></tr>
-                    <tr><td style="text-align:center;">2</td><td>M01 Estado</td><td class="ok" style="text-align:center;">B</td><td>El Manual Específico de Funciones y de Competencias Laborales.</td></tr>
-                    <tr><td style="text-align:center;">3</td><td>M01 Estado</td><td class="ok" style="text-align:center;">B</td><td>El auxiliar apoya la recepción, trámite y archivo; el jefe decide, dirige y suscribe actos oficiales.</td></tr>
-                    <tr><td style="text-align:center;">4</td><td>M01 Estado</td><td class="ok" style="text-align:center;">B</td><td>Reportar el posible conflicto de interés al jefe inmediato para su trámite correspondiente.</td></tr>
-                    <tr><td style="text-align:center;">5</td><td>M01 Estado</td><td class="ok" style="text-align:center;">B</td><td>Reportar condiciones inseguras, mantener postura ergonómica y seguir las rutas de evacuación.</td></tr>
-                    <tr><td style="text-align:center;">6</td><td>M02 PQRSFD</td><td class="ok" style="text-align:center;">C</td><td>15 días hábiles.</td></tr>
-                    <tr><td style="text-align:center;">7</td><td>M02 PQRSFD</td><td class="ok" style="text-align:center;">B</td><td>10 días hábiles.</td></tr>
-                    <tr><td style="text-align:center;">8</td><td>M02 PQRSFD</td><td class="ok" style="text-align:center;">C</td><td>30 días hábiles.</td></tr>
-                    <tr><td style="text-align:center;">9</td><td>M02 PQRSFD</td><td class="ok" style="text-align:center;">B</td><td>Queja.</td></tr>
-                    <tr><td style="text-align:center;">10</td><td>M02 PQRSFD</td><td class="ok" style="text-align:center;">B</td><td>Informar al interesado (de inmediato o dentro de los 5 días siguientes) y remitirla a la entidad competente.</td></tr>
-                    <tr><td style="text-align:center;">11</td><td>M03 Documental</td><td class="ok" style="text-align:center;">A</td><td>La radicación.</td></tr>
-                    <tr><td style="text-align:center;">12</td><td>M03 Documental</td><td class="ok" style="text-align:center;">B</td><td>Los tiempos de permanencia de series y subseries en cada fase de archivo y su disposición final.</td></tr>
-                    <tr><td style="text-align:center;">13</td><td>M03 Documental</td><td class="ok" style="text-align:center;">B</td><td>Relacionar en orden los documentos del expediente garantizando integridad y consulta.</td></tr>
-                    <tr><td style="text-align:center;">14</td><td>M03 Documental</td><td class="ok" style="text-align:center;">B</td><td>Metadatos.</td></tr>
-                    <tr><td style="text-align:center;">15</td><td>M03 Documental</td><td class="ok" style="text-align:center;">B</td><td>Una transferencia primaria soportada con el Formato Único de Inventario Documental (FUID).</td></tr>
-                    <tr><td style="text-align:center;">16</td><td>M04 Redacción</td><td class="ok" style="text-align:center;">B</td><td>Redactar de forma directa, comprensible, precisa y respetuosa para la ciudadanía.</td></tr>
-                    <tr><td style="text-align:center;">17</td><td>M04 Redacción</td><td class="ok" style="text-align:center;">B</td><td>Memorando.</td></tr>
-                    <tr><td style="text-align:center;">18</td><td>M04 Redacción</td><td class="ok" style="text-align:center;">A</td><td>Un acta.</td></tr>
-                    <tr><td style="text-align:center;">19</td><td>M04 Redacción</td><td class="ok" style="text-align:center;">B</td><td>Incorporar los anexos exactos o corregir el texto antes de pasarlo a firma y despacho.</td></tr>
-                    <tr><td style="text-align:center;">20</td><td>M04 Redacción</td><td class="ok" style="text-align:center;">B</td><td>Revisión de forma/ortografía, visto bueno y firma del competente, radicación de salida y despacho con constancia.</td></tr>
-                    <tr><td style="text-align:center;">21</td><td>M05 Ofimática</td><td class="ok" style="text-align:center;">B</td><td>Restringir entradas o crear listas desplegables que evitan errores de digitación.</td></tr>
-                    <tr><td style="text-align:center;">22</td><td>M05 Ofimática</td><td class="ok" style="text-align:center;">B</td><td>VENCIDO.</td></tr>
-                    <tr><td style="text-align:center;">23</td><td>M05 Ofimática</td><td class="ok" style="text-align:center;">A</td><td>Formato condicional → Valores duplicados.</td></tr>
-                    <tr><td style="text-align:center;">24</td><td>M05 Ofimática</td><td class="ok" style="text-align:center;">C</td><td>Solo lectura / Visualizador.</td></tr>
-                    <tr><td style="text-align:center;">25</td><td>M05 Ofimática</td><td class="ok" style="text-align:center;">B</td><td>No hacer clic, no entregar credenciales y reportarlo al área de soporte/sistemas.</td></tr>
-                    <tr><td style="text-align:center;">26</td><td>M06 Trámites</td><td class="ok" style="text-align:center;">B</td><td>Sábados, domingos y días festivos oficiales.</td></tr>
-                    <tr><td style="text-align:center;">27</td><td>M06 Trámites</td><td class="ok" style="text-align:center;">B</td><td>El envío es la remisión del documento; la notificación es el acto formal con constancias legales que pone en conocimiento la decisión al interesado.</td></tr>
-                    <tr><td style="text-align:center;">28</td><td>M06 Trámites</td><td class="ok" style="text-align:center;">B</td><td>Está resuelto, comunicado/notificado con constancias y debidamente archivado e indexado.</td></tr>
-                    <tr><td style="text-align:center;">29</td><td>M06 Trámites</td><td class="ok" style="text-align:center;">B</td><td>Elevar una alerta temprana al jefe o responsable y verificar/gestionar el soporte faltante.</td></tr>
-                    <tr><td style="text-align:center;">30</td><td>M06 Trámites</td><td class="ok" style="text-align:center;">B</td><td>Guardar la constancia del rebote en el expediente, verificar datos y reportar al responsable.</td></tr>
-                    <tr><td style="text-align:center;">31</td><td>M07 Contratación</td><td class="ok" style="text-align:center;">B</td><td>Precontractual → Contractual → Postcontractual.</td></tr>
-                    <tr><td style="text-align:center;">32</td><td>M07 Contratación</td><td class="ok" style="text-align:center;">A</td><td>El Certificado de Disponibilidad Presupuestal (CDP).</td></tr>
-                    <tr><td style="text-align:center;">33</td><td>M07 Contratación</td><td class="ok" style="text-align:center;">A</td><td>El Registro Presupuestal (RP).</td></tr>
-                    <tr><td style="text-align:center;">34</td><td>M07 Contratación</td><td class="ok" style="text-align:center;">A</td><td>SECOP II.</td></tr>
-                    <tr><td style="text-align:center;">35</td><td>M07 Contratación</td><td class="ok" style="text-align:center;">B</td><td>Retener preventivamente el trámite, señalar el soporte ausente y reportarlo para revisión.</td></tr>
-                    <tr><td style="text-align:center;">36</td><td>M08 Planeación</td><td class="ok" style="text-align:center;">A</td><td>MIPG (Modelo Integrado de Planeación y Gestión).</td></tr>
-                    <tr><td style="text-align:center;">37</td><td>M08 Planeación</td><td class="ok" style="text-align:center;">C</td><td>90%.</td></tr>
-                    <tr><td style="text-align:center;">38</td><td>M08 Planeación</td><td class="ok" style="text-align:center;">A</td><td>Hasta qué día se incluyeron los registros en el cálculo del informe.</td></tr>
-                    <tr><td style="text-align:center;">39</td><td>M08 Planeación</td><td class="ok" style="text-align:center;">B</td><td>Identificar la diferencia, revisar corte o soportes pendientes y reportarla al responsable.</td></tr>
-                    <tr><td style="text-align:center;">40</td><td>M08 Planeación</td><td class="ok" style="text-align:center;">A</td><td>Un control interno.</td></tr>
-                </tbody>
-            </table>
+        <div class="report-badge">
+            <i class="fas fa-check-double"></i> 40 Reactivos Calibrados
         </div>
+    </header>
+
+    <section class="stats-bar">
+        <div class="stat-card">
+            <div class="num">40</div>
+            <div class="lbl">Preguntas Totales</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">2.5 pts</div>
+            <div class="lbl">Valor por Pregunta</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">70%</div>
+            <div class="lbl">Umbral de Aprobación (28 aciertos)</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">100%</div>
+            <div class="lbl">Opción Múltiple / Casos</div>
+        </div>
+    </section>
+
+    <div class="module-header">
+        <i class="fas fa-landmark"></i> M01: Organización del Estado, Función Pública e Integridad (Preguntas 1 a 5)
     </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 1</span>
+        <div class="item-question">En la estructura del Estado colombiano, una alcaldía municipal pertenece a:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La Rama Ejecutiva en el nivel territorial.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Las alcaldías y gobernaciones integran la Rama Ejecutiva del poder público en el orden territorial.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 2</span>
+        <div class="item-question">¿Qué documento define el propósito, funciones esenciales y requisitos de cada empleo público?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) El Manual Específico de Funciones y de Competencias Laborales.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Establece formalmente las responsabilidades, requisitos y competencias de cada cargo dentro de la entidad.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 3</span>
+        <div class="item-question">La diferencia principal entre el auxiliar administrativo y el jefe de la dependencia es que:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) El auxiliar apoya la recepción, trámite y archivo; el jefe decide, dirige y suscribe actos oficiales.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Delimita el alcance operativo de apoyo frente a la dirección y decisión de fondo del superior competente.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 4</span>
+        <div class="item-question">Si a un auxiliar le asignan un trámite donde tiene un interés familiar o personal, debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Reportar el posible conflicto de interés al jefe inmediato para su trámite correspondiente.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Protege la imparcialidad, la transparencia y la integridad en el ejercicio de la función pública.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 5</span>
+        <div class="item-question">En prevención de riesgos laborales (SST) dentro de la oficina pública, es correcto:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Reportar condiciones inseguras, mantener postura ergonómica y seguir las rutas de evacuación.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Promueve el autocuidado y la prevención de accidentes y enfermedades laborales en el entorno administrativo.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-headset"></i> M02: Servicio a la Ciudadanía y Gestión de Peticiones — PQRSFD (Preguntas 6 a 10)
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 6</span>
+        <div class="item-question">Según la Ley 1755 de 2015, el término general para resolver una petición de interés general o particular es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> C) 15 días hábiles.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Es el plazo legal general fijado por la Ley 1755 de 2015 para dar respuesta de fondo a las peticiones.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 7</span>
+        <div class="item-question">El término legal para resolver una petición de documentos y de información es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) 10 días hábiles.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La norma establece un término especial más corto para la entrega de copias o información pública.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 8</span>
+        <div class="item-question">El término legal para resolver una consulta elevada ante las autoridades es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> C) 30 días hábiles.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Las consultas técnicas o jurídicas sobre materias a cargo de la entidad cuentan con 30 días hábiles para su resolución.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 9</span>
+        <div class="item-question">Un ciudadano presenta una manifestación por la conducta grosera de un funcionario. Esto se clasifica como:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Queja.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Una queja expresa inconformidad por la conducta o atención de un servidor público o contratista.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 10</span>
+        <div class="item-question">Si la entidad recibe una petición que NO es de su competencia, debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Informar al interesado (de inmediato o dentro de los 5 días siguientes) y remitirla a la entidad competente.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Garantiza el derecho de petición mediante traslado por competencia sin dejar desatendido al ciudadano.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-folder-open"></i> M03: Gestión Documental y Expediente Electrónico (Preguntas 11 a 15)
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 11</span>
+        <div class="item-question">¿Qué proceso asigna un número consecutivo único, fecha y hora de recepción para dar trazabilidad oficial?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) La radicación.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Formaliza el ingreso o salida de comunicaciones oficiales y fija el punto de partida para el control de términos.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 12</span>
+        <div class="item-question">La Tabla de Retención Documental (TRD) permite definir:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Los tiempos de permanencia de series y subseries en cada fase de archivo y su disposición final.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Es el instrumento archivístico clave para organizar la conservación, selección o eliminación autorizada de documentos.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 13</span>
+        <div class="item-question">¿Cuál es la función del índice electrónico en un expediente digital o híbrido?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Relacionar en orden los documentos del expediente garantizando integridad y consulta.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Permite verificar la secuencia lógica, foliación electrónica y completitud de todo el expediente.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 14</span>
+        <div class="item-question">Los datos estructurados que describen el contexto, autor, fecha y gestión de un documento electrónico se llaman:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Metadatos.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Aseguran la autenticidad, recuperación y preservación de los documentos electrónicos a lo largo del tiempo.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 15</span>
+        <div class="item-question">El Archivo Central recibe desde las oficinas productoras los expedientes mediante:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Una transferencia primaria soportada con el Formato Único de Inventario Documental (FUID).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Garantiza el control y la trazabilidad documental en el traslado desde el archivo de gestión al central.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-pen-nib"></i> M04: Redacción Administrativa y Comunicaciones Oficiales (Preguntas 16 a 20)
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 16</span>
+        <div class="item-question">El principio de 'lenguaje claro' en la gestión pública busca:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Redactar de forma directa, comprensible, precisa y respetuosa para la ciudadanía.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Facilita que cualquier ciudadano comprenda fácilmente la información y decisiones de la entidad.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 17</span>
+        <div class="item-question">El tipo documental indicado para enviar una comunicación interna entre dependencias de la misma entidad es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Memorando.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Es el formato oficial destinado a la comunicación interna entre áreas o servidores de la misma institución.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 18</span>
+        <div class="item-question">Para dejar constancia formal de los temas, asistentes, compromisos y decisiones de una reunión se elabora:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Un acta.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Documenta oficialmente lo tratado y acordado en comités, mesas de trabajo o reuniones administrativas.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 19</span>
+        <div class="item-question">Si un oficio dice 'Se adjuntan tres folios' y no están anexos, el auxiliar debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Incorporar los anexos exactos o corregir el texto antes de pasarlo a firma y despacho.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Evita despachar comunicaciones incompletas o con inconsistencias entre el texto y sus soportes.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 20</span>
+        <div class="item-question">La ruta correcta antes de despachar una comunicación oficial es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Revisión de forma/ortografía, visto bueno y firma del competente, radicación de salida y despacho con constancia.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Asegura calidad formal, validez institucional y trazabilidad de la entrega al destinatario.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-laptop-code"></i> M05: Ofimática, Datos y Seguridad de la Información (Preguntas 21 a 25)
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 21</span>
+        <div class="item-question">En una hoja de cálculo, la 'Validación de datos' se usa para:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Restringir entradas o crear listas desplegables que evitan errores de digitación.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Estandariza los valores permitidos en las tablas de seguimiento y mejora la confiabilidad de los datos.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 22</span>
+        <div class="item-question">En =SI(HOY()&gt;D2;"VENCIDO";"EN TÉRMINO"), si hoy es 20/12 y D2 es 10/12, el resultado es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) VENCIDO.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Como la fecha actual es posterior a la fecha límite en D2, la condición se cumple y devuelve el valor verdadero.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 23</span>
+        <div class="item-question">¿Qué herramienta de hoja de cálculo resalta automáticamente radicados repetidos?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Formato condicional → Valores duplicados.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Permite detectar visualmente y de inmediato registros duplicados en bases de control.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 24</span>
+        <div class="item-question">Si un usuario externo solo debe revisar un reporte sin alterarlo, se le asigna permiso de:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> C) Solo lectura / Visualizador.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Aplica el principio de mínimo privilegio para proteger la integridad de los archivos institucionales.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 25</span>
+        <div class="item-question">Ante un correo sospechoso que pide usuario y contraseña mediante un enlace urgente (phishing), se debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) No hacer clic, no entregar credenciales y reportarlo al área de soporte/sistemas.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Previene el robo de cuentas institucionales y posibles incidentes de seguridad informática.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-clipboard-check"></i> M06: Procedimiento Administrativo y Control de Trámites (Preguntas 26 a 30)
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 26</span>
+        <div class="item-question">En el conteo de términos en días hábiles en Colombia, se excluyen:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Sábados, domingos y días festivos oficiales.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Los plazos administrativos en días hábiles solo contabilizan días laborables oficiales.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 27</span>
+        <div class="item-question">La diferencia entre 'envío' y 'notificación' es que:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) El envío es la remisión del documento; la notificación es el acto formal con constancias legales que pone en conocimiento la decisión al interesado.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La notificación exige formalidades y soporte que acrediten el conocimiento legal del acto administrativo.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 28</span>
+        <div class="item-question">Un trámite se considera con 'cierre documentado' cuando:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Está resuelto, comunicado/notificado con constancias y debidamente archivado e indexado.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Un cierre real requiere resolución de fondo, soporte de notificación y archivo completo en el expediente.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 29</span>
+        <div class="item-question">Si faltan 2 días hábiles para vencer un trámite y no aparece la constancia de entrega, el auxiliar debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Elevar una alerta temprana al jefe o responsable y verificar/gestionar el soporte faltante.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Permite actuar preventivamente antes de que se venza el término legal o se cierre sin evidencia.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 30</span>
+        <div class="item-question">Si un correo institucional rebota por dirección errada, corresponde:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Guardar la constancia del rebote en el expediente, verificar datos y reportar al responsable.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Conserva la trazabilidad de lo ocurrido e impide dar por notificado un envío fallido.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-file-contract"></i> M07: Apoyo Documental a la Contratación y al Presupuesto Público (Preguntas 31 a 35)
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 31</span>
+        <div class="item-question">Las tres etapas del proceso contractual en orden son:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Precontractual → Contractual → Postcontractual.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Refleja la secuencia lógica desde la planeación y selección hasta la ejecución y liquidación final.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 32</span>
+        <div class="item-question">¿Cuál documento garantiza previamente que existe apropiación presupuestal libre antes de contratar?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) El Certificado de Disponibilidad Presupuestal (CDP).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Respalda previamente que la entidad cuenta con recursos libres en el rubro correspondiente.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 33</span>
+        <div class="item-question">¿Qué documento afecta en firme el presupuesto una vez perfeccionado el contrato con un tercero específico?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) El Registro Presupuestal (RP).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Compromete definitivamente los recursos presupuestales a favor del contratista y contrato firmado.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 34</span>
+        <div class="item-question">La plataforma pública transaccional para gestionar y consultar contratación estatal en Colombia es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) SECOP II.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Centraliza la publicidad, gestión y trazabilidad en línea de la contratación pública colombiana.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 35</span>
+        <div class="item-question">Si en una carpeta de pago falta la certificación de cumplimiento del supervisor, el auxiliar debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Retener preventivamente el trámite, señalar el soporte ausente y reportarlo para revisión.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Ningún pago contractual debe tramitarse sin la acreditación de cumplimiento del supervisor.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-chart-line"></i> M08: Planeación, Indicadores y Apoyo al Control Interno (Preguntas 36 a 40)
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 36</span>
+        <div class="item-question">El marco de referencia colombiano para dirigir, planear, ejecutar, evaluar y controlar la gestión pública se denomina:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) MIPG (Modelo Integrado de Planeación y Gestión).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Orienta la gestión institucional hacia resultados medibles, transparencia y valor público.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 37</span>
+        <div class="item-question">En (Trámites atendidos a tiempo / Total de trámites por atender) × 100, si se atendieron 45 de 50, el cumplimiento es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> C) 90%.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El cálculo corresponde a (45 / 50) × 100 = 90%.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 38</span>
+        <div class="item-question">La 'fecha de corte' en un reporte de gestión indica:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Hasta qué día se incluyeron los registros en el cálculo del informe.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Permite conciliar cifras y auditar con exactitud el periodo evaluado frente a las fuentes.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 39</span>
+        <div class="item-question">Si un reporte mensual dice 30 cierres pero la base fuente solo tiene 27 con soporte, el auxiliar debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Identificar la diferencia, revisar corte o soportes pendientes y reportarla al responsable.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Protege la veracidad y consistencia del informe frente a las evidencias verificables.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 40</span>
+        <div class="item-question">Una acción preventiva como una lista de chequeo, revisión cruzada o alerta de vencimiento se denomina:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Un control interno.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Los controles internos ayudan a prevenir o mitigar riesgos operativos y de incumplimiento.</div>
+    </article>
+
+</div>
+
 </body>
 </html>
