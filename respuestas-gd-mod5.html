@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clave / Informe | GD - Módulo 5</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: #f0f4f9; color: #1f2a44; padding: 20px 14px 40px; }
+        .container { max-width: 850px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(31,53,101,0.08); overflow: hidden; border: 1px solid #e2e8f0; }
+        .header { background: linear-gradient(135deg, #1f3565, #2a5298); color: #fff; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .header h1 { font-size: 20px; font-weight: 800; }
+        .header p { font-size: 13px; opacity: 0.9; margin-top: 3px; }
+        .btn-print { background: #fff; color: #1f3565; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .content { padding: 24px; }
+        .item { border: 1px solid #e2e8f0; border-left: 4px solid #059669; border-radius: 10px; padding: 15px 18px; margin-bottom: 14px; background: #f8fafc; }
+        .item h3 { font-size: 14.5px; color: #1e293b; margin-bottom: 8px; line-height: 1.4; }
+        .ans { font-size: 13.5px; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 7px 12px; border-radius: 7px; display: inline-block; font-weight: 700; margin-bottom: 6px; }
+        .just { font-size: 12.8px; color: #475569; line-height: 1.45; }
+        @media print { .btn-print { display: none; } body { background: #fff; padding: 0; } .container { box-shadow: none; border: none; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>Clave Oficial de Respuestas — GD Módulo 5</h1>
+                <p>Digitalización, captura e indexación documental (70 horas)</p>
+            </div>
+            <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Imprimir Clave</button>
+        </div>
+        <div class="content">
+            <div class="item">
+                <h3>1. ¿Digitalizar un documento físico autoriza automáticamente a eliminar el original en papel?</h3>
+                <div class="ans">B. No; la digitalización no equivale a eliminación ni autenticación automática sin cumplir la TRD y autorización formal.</div>
+                <p class="just"><strong>Justificación:</strong> La disposición final del papel depende exclusivamente de la TRD y del Comité de Archivo.</p>
+            </div>
+            <div class="item">
+                <h3>2. En el alistamiento previo a la digitalización de un lote, ¿qué se debe hacer?</h3>
+                <div class="ans">B. Retirar ganchos/clips, alisar dobleces, verificar orden y foliación, y reparar rasgaduras mínimas si aplica según guía.</div>
+                <p class="just"><strong>Justificación:</strong> Un buen alistamiento evita atascos, daños al original y capturas incompletas.</p>
+            </div>
+            <div class="item">
+                <h3>3. ¿Para qué sirve la tecnología OCR (Reconocimiento Óptico de Caracteres) en la digitalización?</h3>
+                <div class="ans">B. Para convertir la imagen del texto escaneado en texto buscable y seleccionable.</div>
+                <p class="just"><strong>Justificación:</strong> El OCR facilita la indexación y la búsqueda rápida de palabras dentro de archivos PDF.</p>
+            </div>
+            <div class="item">
+                <h3>4. ¿Qué formato digital es ampliamente recomendado para la preservación a largo plazo de documentos textuales digitalizados?</h3>
+                <div class="ans">A. PDF/A (o TIFF para imágenes maestras).</div>
+                <p class="just"><strong>Justificación:</strong> PDF/A y TIFF son estándares abiertos que garantizan legibilidad y estabilidad en el tiempo.</p>
+            </div>
+            <div class="item">
+                <h3>5. Durante el control de calidad de una imagen digitalizada, el auxiliar debe verificar principalmente:</h3>
+                <div class="ans">B. Legibilidad, orientación correcta, bordes completos (sin recortes), orden secuencial y que no falten páginas.</div>
+                <p class="just"><strong>Justificación:</strong> Si una página sale torcida, borrosa o incompleta, debe ir a reproceso antes de entregar el lote.</p>
+            </div>
+            <div class="item">
+                <h3>6. Si durante el control de calidad se detectan dos páginas ilegibles en un lote de 100 folios, corresponde:</h3>
+                <div class="ans">B. Marcar el lote para reproceso, volver a digitalizar las páginas afectadas y documentar la corrección.</div>
+                <p class="just"><strong>Justificación:</strong> El reproceso controlado asegura que el 100 % del paquete digital sea íntegro y legible.</p>
+            </div>
+            <div class="item">
+                <h3>7. ¿Qué es la &#x27;indexación&#x27; en un proceso de captura documental?</h3>
+                <div class="ans">B. Asignar metadatos clave (código de serie, fecha, radicado, tipo documental, asunto) para permitir su búsqueda y recuperación exacta.</div>
+                <p class="just"><strong>Justificación:</strong> Sin indexación, los documentos escaneados se vuelven archivos imposibles de localizar.</p>
+            </div>
+            <div class="item">
+                <h3>8. ¿Cuál es una convención adecuada para nombrar archivos digitalizados en un repositorio institucional?</h3>
+                <div class="ans">B. AÑO-MES-DIA_Serie_Radicado_Consecutivo.pdf</div>
+                <p class="just"><strong>Justificación:</strong> Un nombre estandarizado facilita el ordenamiento automático y la trazabilidad.</p>
+            </div>
+            <div class="item">
+                <h3>9. ¿Qué se recomienda verificar respecto a los documentos que tienen información en ambas caras (reverso)?</h3>
+                <div class="ans">B. Configurar el escaneo en modo dúplex o verificar manualmente que las caras escritas hayan sido capturadas sin omitir sellos ni anotaciones.</div>
+                <p class="just"><strong>Justificación:</strong> En gestión documental, el reverso suele contener sellos, firmas o constancias de gran valor probatorio.</p>
+            </div>
+            <div class="item">
+                <h3>10. ¿Qué documento deja constancia formal de la entrega y verificación de un lote digitalizado?</h3>
+                <div class="ans">B. El acta de digitalización y/o planilla de control de calidad del lote.</div>
+                <p class="just"><strong>Justificación:</strong> Asegura la cadena de custodia y trazabilidad entre el archivo físico y el paquete digital.</p>
+            </div>
+            <div class="item">
+                <h3>11. Al trabajar con lotes digitalizados que contienen datos personales, el auxiliar debe:</h3>
+                <div class="ans">B. Almacenarlos únicamente en repositorios institucionales autorizados, con permisos restringidos y copias de respaldo.</div>
+                <p class="just"><strong>Justificación:</strong> Protege la confidencialidad y cumple la normativa de protección de datos personales.</p>
+            </div>
+            <div class="item">
+                <h3>12. Una resolución de 300 DPI (ppp) para digitalización de documentos administrativos textuales generalmente busca:</h3>
+                <div class="ans">B. Equilibrar buena legibilidad y precisión para OCR con un tamaño de archivo manejable.</div>
+                <p class="just"><strong>Justificación:</strong> 300 DPI es una referencia estándar en procesos de captura documental administrativa.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
