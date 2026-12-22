@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Pedagógico de Respuestas | Técnico Laboral en Gestión Documental y Expediente Electrónico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1f3565;
+            --secondary: #2a5298;
+            --accent: #10b981;
+            --bg-body: #f3f5f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2a44;
+            --text-muted: #5a6a85;
+            --border-color: #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg-body); color: var(--text-main); line-height: 1.6; padding: 30px 15px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .report-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 35px 30px; border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(31, 53, 101, 0.15); margin-bottom: 30px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+        .report-title h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+        .report-title p { font-size: 14px; opacity: 0.9; }
+        .report-badge {
+            background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(5px);
+            padding: 10px 18px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px;
+        }
+        .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .stat-card .num { font-size: 24px; font-weight: 800; color: var(--primary); }
+        .stat-card .lbl { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+        .module-header {
+            background: #eef2f7; color: var(--primary); padding: 14px 20px;
+            border-radius: 10px; font-weight: 800; font-size: 16px; margin: 35px 0 20px 0;
+            display: flex; align-items: center; gap: 10px; border-left: 5px solid var(--primary);
+        }
+        .item-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .item-num { display: inline-block; font-size: 12px; font-weight: 800; background: var(--primary); color: white; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; text-transform: uppercase; }
+        .item-question { font-size: 15.5px; font-weight: 700; color: var(--text-main); margin-bottom: 15px; line-height: 1.45; }
+        .correct-answer-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #065f46; font-weight: 600; }
+        .correct-answer-box i { margin-top: 3px; color: var(--accent); }
+        .justification-box { background: #f8fafc; border-left: 3px solid var(--secondary); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13.5px; color: #475569; }
+        .justification-box strong { color: var(--primary); }
+        @media print { body { background: white; padding: 0; } .report-header { box-shadow: none; border-radius: 0; } .item-card { break-inside: avoid; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="report-header">
+        <div class="report-title">
+            <h1>Informe Pedagógico y Matriz de Respuestas</h1>
+            <p>Técnico Laboral en Gestión Documental y Expediente Electrónico • CUOC 33433 | Instituto Técnico Élite</p>
+        </div>
+        <div class="report-badge">
+            <i class="fas fa-check-double"></i> 40 Preguntas
+        </div>
+    </header>
+
+    <section class="stats-bar">
+        <div class="stat-card"><div class="num">40</div><div class="lbl">Preguntas Totales</div></div>
+        <div class="stat-card"><div class="num">2.5 pts</div><div class="lbl">Valor por Pregunta</div></div>
+        <div class="stat-card"><div class="num">70%</div><div class="lbl">Umbral de Aprobación (28 aciertos)</div></div>
+        <div class="stat-card"><div class="num">100%</div><div class="lbl">Opción Múltiple / Casos</div></div>
+    </section>
+
+    <div class="module-header">
+        <i class="fas fa-folder-open"></i> M01: Inducción, aprendizaje autónomo y herramientas virtuales
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 1</span>
+        <div class="item-question">¿Cuál es el propósito principal de elaborar un plan personal de estudio en la metodología a distancia?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Organizar tiempos, metas, entregas y actividades para avanzar de forma autónoma y constante.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Un plan personal de estudio permite gestionar el tiempo y cumplir oportunamente con las actividades académicas.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 2</span>
+        <div class="item-question">Dentro de las herramientas virtuales institucionales, ¿para qué sirve el LMS (Sistema de Gestión de Aprendizaje)?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Para acceder a contenidos, entregar evidencias, recibir retroalimentación y llevar trazabilidad académica.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El LMS centraliza los recursos, entregas, calificaciones y la trazabilidad del proceso formativo.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 3</span>
+        <div class="item-question">¿Qué práctica protege la identidad digital y la autoría en la plataforma educativa?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Usar credenciales individuales, robustas y personales, cerrando sesión al terminar.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El uso individual y seguro de credenciales garantiza la autenticidad e integridad de las entregas.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 4</span>
+        <div class="item-question">En la comunicación virtual académica, la &#x27;netiqueta&#x27; se refiere a:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Las normas de respeto, claridad, cortesía y buena convivencia en foros, correos y sesiones en línea.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La netiqueta promueve interacciones respetuosas y efectivas en entornos virtuales.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-folder-open"></i> M02: Fundamentos de gestión documental, archivo y normativa
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 5</span>
+        <div class="item-question">¿Cuál es la Ley General de Archivos en Colombia?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Ley 594 de 2000.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La Ley 594 de 2000 dicta la Ley General de Archivos y regula la función archivística en el país.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 6</span>
+        <div class="item-question">¿Qué norma corresponde al Acuerdo Único de la Función Archivística expedido por el Archivo General de la Nación (AGN)?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Acuerdo AGN 001 de 2024.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El Acuerdo AGN 001 de 2024 compila y actualiza la normativa reglamentaria de la función archivística.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 7</span>
+        <div class="item-question">La totalidad de los documentos producidos o recibidos por una institución en el ejercicio de sus funciones se denomina:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Fondo documental.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El fondo documental agrupa toda la producción documental de una entidad.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 8</span>
+        <div class="item-question">Un conjunto de unidades documentales de estructura y contenido homogéneos, emanados de un mismo órgano o sujeto productor, es una:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Serie documental.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Las series (ej. Actas, Contratos, Historias Laborales) agrupan documentos que reflejan una misma función o actividad.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-folder-open"></i> M03: Producción, recepción, radicación y distribución documental
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 9</span>
+        <div class="item-question">¿Cuál es la finalidad principal de la radicación en una ventanilla única?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Asignar un número consecutivo único con fecha y hora para dejar constancia oficial y garantizar trazabilidad.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La radicación formaliza el ingreso o salida y fija el inicio del conteo de términos legales.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 10</span>
+        <div class="item-question">Antes de radicar un documento físico recibido en ventanilla, el auxiliar debe verificar:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Que esté dirigido a la entidad, sea legible, tenga firma si aplica y coincidan los anexos anunciados.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El cotejo previo evita radicar comunicaciones incompletas o destinadas a otra institución.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 11</span>
+        <div class="item-question">Si un oficio físico anuncia &#x27;Se adjuntan 5 folios&#x27; y solo trae 3, el auxiliar debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Dejar constancia escrita de la novedad (faltan 2 folios), informar al remitente o al área competente según procedimiento.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Registrar la inconsistencia de anexos protege la responsabilidad de la ventanilla única y la trazabilidad.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 12</span>
+        <div class="item-question">¿Cuál es la diferencia entre una comunicación oficial externa y una interna?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) La externa se dirige a ciudadanos u otras entidades; la interna circula entre dependencias o servidores de la misma organización.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Permite seleccionar el tipo documental adecuado (oficio/carta vs. memorando) y la serie correspondiente.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-folder-open"></i> M04: Clasificación, ordenación, descripción e instrumentos archivísticos
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 13</span>
+        <div class="item-question">¿Qué establece el principio archivístico de procedencia?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Que los documentos producidos por una entidad o dependencia no deben mezclarse con los de otra.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El principio de procedencia conserva la relación del documento con la oficina que lo produjo.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 14</span>
+        <div class="item-question">¿Qué establece el principio de orden original?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Que los documentos dentro de un expediente deben conservar el orden cronológico o secuencial en que fueron producidos durante el trámite.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El orden original permite reconstruir con fidelidad el desarrollo administrativo de un trámite.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 15</span>
+        <div class="item-question">¿Qué instrumento archivístico clasifica jerárquicamente el fondo, las secciones, subsecciones, series y subseries documentales?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Cuadro de Clasificación Documental (CCD).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El CCD refleja la estructura orgánico-funcional de la entidad y sirve de base para las TRD.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 16</span>
+        <div class="item-question">¿Para qué sirve la Tabla de Retención Documental (TRD)?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Para definir los tiempos de permanencia de series y subseries en archivo de gestión y central, y su disposición final.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La TRD regula el ciclo vital y evita la acumulación desordenada o la eliminación indebida.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-folder-open"></i> M05: Digitalización, captura e indexación documental
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 17</span>
+        <div class="item-question">¿Digitalizar un documento físico autoriza automáticamente a eliminar el original en papel?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) No; la digitalización no equivale a eliminación ni autenticación automática sin cumplir la TRD y autorización formal.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La disposición final del papel depende exclusivamente de la TRD y del Comité de Archivo.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 18</span>
+        <div class="item-question">En el alistamiento previo a la digitalización de un lote, ¿qué se debe hacer?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Retirar ganchos/clips, alisar dobleces, verificar orden y foliación, y reparar rasgaduras mínimas si aplica según guía.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Un buen alistamiento evita atascos, daños al original y capturas incompletas.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 19</span>
+        <div class="item-question">¿Para qué sirve la tecnología OCR (Reconocimiento Óptico de Caracteres) en la digitalización?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Para convertir la imagen del texto escaneado en texto buscable y seleccionable.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El OCR facilita la indexación y la búsqueda rápida de palabras dentro de archivos PDF.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 20</span>
+        <div class="item-question">¿Qué formato digital es ampliamente recomendado para la preservación a largo plazo de documentos textuales digitalizados?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) PDF/A (o TIFF para imágenes maestras).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> PDF/A y TIFF son estándares abiertos que garantizan legibilidad y estabilidad en el tiempo.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-folder-open"></i> M06: Expediente electrónico, metadatos e índice electrónico
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 21</span>
+        <div class="item-question">¿Qué es un expediente electrónico de archivo?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Un conjunto de documentos electrónicos correspondientes a un mismo procedimiento o asunto administrativo, organizados con vínculo archivístico, metadatos e índice.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Mantiene la unidad documental y la secuencia de todas las actuaciones de un trámite digital.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 22</span>
+        <div class="item-question">¿Qué es el &#x27;vínculo archivístico&#x27; en un expediente electrónico?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La relación lógica y contextual que une a los documentos de un mismo trámite dentro del expediente y los diferencia de otros.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Sin vínculo archivístico, los documentos pierden su contexto administrativo y valor probatorio.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 23</span>
+        <div class="item-question">¿Cuál es la función del índice electrónico en un expediente?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Relacionar en orden todos los documentos incorporados al expediente, garantizando integridad, secuencia y recuperación confiable.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El índice electrónico actúa como la &#x27;hoja de control&#x27; y garantía de integridad del expediente digital.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 24</span>
+        <div class="item-question">Los metadatos que registran quién creó el documento, en qué fecha, bajo qué serie documental y qué versión tiene son metadatos de:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Identificación, contexto y gestión.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Aseguran que el documento sea comprensible, trazable y verificable en el tiempo.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-folder-open"></i> M07: Sistemas de gestión de documentos electrónicos de archivo
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 25</span>
+        <div class="item-question">¿Qué significan las siglas SGDEA?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Sistema de Gestión de Documentos Electrónicos de Archivo.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El SGDEA permite capturar, gestionar, clasificar, retener y preservar documentos y expedientes electrónicos.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 26</span>
+        <div class="item-question">¿Qué es el principio de &#x27;segregación de funciones&#x27; y &#x27;mínimo privilegio&#x27; en un SGDEA?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Asignar a cada rol únicamente los permisos necesarios para sus tareas, separando quién crea, quién aprueba y quién administra.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Reduce riesgos de fraude, errores accidentales y alteraciones no autorizadas.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 27</span>
+        <div class="item-question">¿Para qué sirve la &#x27;bitácora de auditoría&#x27; (log de transacciones) dentro de un SGDEA?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Para registrar automáticamente quién accedió, creó, modificó, consultó o movió un documento, con fecha y hora.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La bitácora es fundamental para la trazabilidad, transparencia y respuesta ante auditorías.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 28</span>
+        <div class="item-question">En un SGDEA, cuando un auxiliar necesita un cambio en la configuración de permisos o de la TRD del sistema, debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Documentar la solicitud y escalarla al administrador del SGDEA o responsable autorizado.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El rol auxiliar opera el sistema conforme a permisos establecidos; no altera la configuración estructural.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-folder-open"></i> M08: Acceso, consulta, préstamos, transferencias y servicio
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 29</span>
+        <div class="item-question">¿Qué instrumento archivístico define qué información es pública, clasificada o reservada y quién puede acceder a ella?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Tabla de Control de Acceso (TCA).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La TCA articula la transparencia (Ley 1712 de 2014) con la reserva legal y la protección de datos.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 30</span>
+        <div class="item-question">Antes de entregar un expediente físico en préstamo o consulta, el auxiliar debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Verificar la autorización/rol del solicitante, diligenciar el formato o testigo de préstamo y registrar fecha, estado y folios.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El control de préstamos evita extravíos y permite rastrear en todo momento dónde está cada expediente.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 31</span>
+        <div class="item-question">¿Qué es un &#x27;testigo&#x27; en el préstamo de un expediente físico?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Una hoja o ficha de control que se deja en el lugar exacto de la carpeta prestada indicando quién la tiene, fecha y fecha de devolución.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Señala visualmente la ubicación temporal del expediente retirado de la estantería.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 32</span>
+        <div class="item-question">¿Cuál es la diferencia entre una transferencia documental primaria y una secundaria?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La primaria traslada documentos del Archivo de Gestión al Archivo Central; la secundaria traslada documentos de conservación total del Archivo Central al Archivo Histórico.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Responde al ciclo vital de los documentos definido en la TRD.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-folder-open"></i> M09: Conservación preventiva, disposición y preservación digital
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 33</span>
+        <div class="item-question">¿Qué es el Sistema Integrado de Conservación (SIC)?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) El conjunto de planes, programas, estrategias y procedimientos orientados a garantizar la preservación y conservación física y digital de los documentos.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Articula la conservación preventiva del soporte físico y la preservación digital a largo plazo.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 34</span>
+        <div class="item-question">¿Cuál de los siguientes factores representa un riesgo ambiental o biológico común en depósitos de archivo?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Humedad excesiva, altas temperaturas, polvo, radiación solar directa e insectos/roedores.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Estos agentes aceleran el deterioro químico, físico y biológico del papel.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 35</span>
+        <div class="item-question">Al detectar humedad o señales de moho en una caja de archivo, el auxiliar debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Aislar preventivamente la novedad, evitar manipular sin elementos de protección (EPP) y reportar de inmediato al responsable para intervención técnica.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La intervención impropia puede dañar el documento y afectar la salud respiratoria del trabajador.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 36</span>
+        <div class="item-question">¿Qué práctica de manipulación protege los documentos físicos?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Usar manos limpias, evitar doblar esquinas, usar cajas y carpetas adecuadas y no usar cinta adhesiva común ni grapas.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La conservación preventiva prolonga la vida útil del soporte sin intervenciones invasivas.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-folder-open"></i> M10: Práctica integradora de gestión documental
+    </div>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 37</span>
+        <div class="item-question">¿Cuál es el objetivo principal del módulo de Práctica Integradora de Gestión Documental?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Integrar en un caso completo las competencias de trámite, organización, digitalización, expediente electrónico, control y preservación bajo supervisión.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Valida el desempeño integral y la autonomía supervisada del estudiante antes de certificarse.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 38</span>
+        <div class="item-question">Al iniciar un caso integrador sobre un lote documental asignado, el primer paso técnico es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Realizar un diagnóstico inicial y un plan de trabajo identificando volumen, soportes, series, estado y riesgos.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Un diagnóstico previo permite planificar recursos, tiempos y controles de calidad.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 39</span>
+        <div class="item-question">¿Qué caracteriza a un &#x27;portafolio final&#x27; trazable y evaluable?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Evidencias completas, ordenadas, recuperables, seguras y soportadas con registros, índices, inventarios y actas de las etapas ejecutadas.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Demuestra de forma verificable el cumplimiento de todas las competencias laborales del programa.</div>
+    </article>
+
+    <article class="item-card">
+        <span class="item-num">Pregunta 40</span>
+        <div class="item-question">Para medir la productividad y calidad de un proceso de digitalización y organización documental, ¿qué indicador es pertinente?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Cantidad de folios/expedientes procesados por jornada y porcentaje de lotes aprobados sin reproceso en control de calidad.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Permite evaluar objetivamente tanto el avance operativo como el cumplimiento de estándares.</div>
+    </article>
+
+</div>
+</body>
+</html>
