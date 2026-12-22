@@ -45,6 +45,10 @@
         .nota-aprobado { background: #10b981; }
         .nota-reprobado { background: #ef4444; }
         @media(max-width: 900px) { .navbar { padding: 15px 25px; } .menu-toggle { display: block; } .navbar nav { position: absolute; top: 65px; left: 0; width: 100%; background: #1f3565; flex-direction: column; display: none; } .navbar nav a { margin: 14px 0; } .navbar nav.active { display: flex; } .btn-enviar { width: 100%; justify-content: center; } .form-evaluacion { padding: 22px 18px; } }
+    .aviso-box { padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; line-height: 1.4; }
+        .aviso-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+        .aviso-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+        .aviso-block { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
     </style>
 </head>
 <body>
@@ -59,7 +63,7 @@
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-bottom:24px;">
                     <div class="form-group"><label class="field-label">Nombre completo:</label><input type="text" id="nombreEstudiante" required placeholder="Nombres y Apellidos"></div>
                     <div class="form-group"><label class="field-label">Profesión / Área:</label><input type="text" id="profesionEstudiante" required placeholder="Su profesión o programa"></div>
-                    <div class="form-group"><label class="field-label">Documento de identidad:</label><input type="text" id="documentoEstudiante" required placeholder="Ej. 1000123456"></div>
+                    <div class="form-group"><label class="field-label">Documento de identidad:</label><input type="text" id="documentoEstudiante" required placeholder="Ej. 1000123456" onblur="verificarIntentos(this.value)"><div id="avisoIntentos" style="margin-top:8px;"></div></div>
                     <div class="form-group"><label class="field-label">Fecha:</label><input type="date" id="fechaActual" required></div>
                 </div>
                 <h2 class="section-title"><i class="fas fa-laptop-code"></i> Evaluación de Competencias (1-12)</h2>
@@ -86,9 +90,57 @@
     <script>document.getElementById('fechaActual').valueAsDate = new Date();</script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
         const app = initializeApp({ apiKey: "AIzaSyB_p4Ha6LhDneiqxu-HLFt9G8BRnszH1ho", authDomain: "elite-matriculas.firebaseapp.com", projectId: "elite-matriculas", storageBucket: "elite-matriculas.firebasestorage.app", messagingSenderId: "836674120343", appId: "1:836674120343:web:c4ae124456a764045b97d2" });
         const db = getFirestore(app);
+        const MAX_INTENTOS = 2;
+
+        function obtenerNombreExamen() {
+            const h1 = document.querySelector('#heroSection h1');
+            const texto = h1 ? h1.innerText.trim() : '';
+            if (texto.includes('Módulo')) return 'FIP - ' + texto;
+            return 'Técnico Laboral en Formulación y Proyecto de Inversión Pública';
+        }
+
+        window.verificarIntentos = async (cedula) => {
+            const docLimpio = String(cedula || '').trim();
+            const aviso = document.getElementById('avisoIntentos');
+            const btn = document.querySelector('.btn-enviar');
+            if (!docLimpio || docLimpio.length < 5) {
+                aviso.innerHTML = '';
+                if (btn) btn.disabled = false;
+                return true;
+            }
+            aviso.innerHTML = '<div class="aviso-box" style="background:#f1f5f9;color:#475569;">Verificando intentos disponibles...</div>';
+            try {
+                const q = query(
+                    collection(db, "evaluaciones"),
+                    where("documento", "==", docLimpio),
+                    where("examen", "==", obtenerNombreExamen())
+                );
+                const snap = await getDocs(q);
+                const usados = snap.size;
+                if (usados === 0) {
+                    aviso.innerHTML = `<div class="aviso-box aviso-ok"><i class="fas fa-check-circle"></i> Habilitado: <strong>Intento 1 de ${MAX_INTENTOS}</strong>.</div>`;
+                    if (btn) btn.disabled = false;
+                    return true;
+                } else if (usados < MAX_INTENTOS) {
+                    const ultimo = snap.docs[snap.docs.length - 1].data();
+                    aviso.innerHTML = `<div class="aviso-box aviso-warn"><i class="fas fa-triangle-exclamation"></i> Ya tienes 1 intento (Puntaje anterior: ${ultimo.puntaje ?? 'N/A'}%). Este será tu <strong>Intento ${usados + 1} de ${MAX_INTENTOS} (último)</strong>.</div>`;
+                    if (btn) btn.disabled = false;
+                    return true;
+                } else {
+                    aviso.innerHTML = `<div class="aviso-box aviso-block"><i class="fas fa-ban"></i> Límite alcanzado: ya completaste los <strong>${MAX_INTENTOS} intentos permitidos</strong>.</div>`;
+                    if (btn) btn.disabled = true;
+                    return false;
+                }
+            } catch (err) {
+                console.error("Error verificando intentos:", err);
+                aviso.innerHTML = '';
+                if (btn) btn.disabled = false;
+                return true;
+            }
+        };
         const NOTA_APROBATORIA = 70, TOTAL_PREGUNTAS = 12;
         window.procesarYCalificar = async function() {
             const nombre = document.getElementById('nombreEstudiante').value.trim(), profesion = document.getElementById('profesionEstudiante').value.trim(), documento = document.getElementById('documentoEstudiante').value.trim();
@@ -97,6 +149,11 @@
             document.querySelectorAll('.error-highlight').forEach(el => el.classList.remove('error-highlight'));
             document.querySelectorAll('.question-block').forEach((block) => { if (!block.querySelector('input[type="radio"]:checked')) { esValido = false; block.classList.add('error-highlight'); if (!primerIncompleto) primerIncompleto = block; } });
             if (!esValido) { document.getElementById('alertaModal').classList.add('active'); primerIncompleto.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+            const permitido = await window.verificarIntentos(documento);
+            if (!permitido) {
+                alert("Ya alcanzaste el límite máximo de 2 intentos para esta evaluación.");
+                return;
+            }
             document.getElementById('loadingPdf').classList.add('active');
             let correctas = 0, reporte = [];
             document.querySelectorAll('.question-block').forEach((block, idx) => { const radioSel = block.querySelector('input[type="radio"]:checked'); const esCorrecta = radioSel.hasAttribute('data-correct'); if (esCorrecta) correctas++; const radioOk = block.querySelector('input[type="radio"][data-correct="true"]'); reporte.push({ numero: idx + 1, pregunta: block.querySelector('.question-text').innerText, respuestaDada: radioSel.parentElement.innerText.trim(), respuestaCorrecta: radioOk ? radioOk.parentElement.innerText.trim() : '', esCorrecta }); });
