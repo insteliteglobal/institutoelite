@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Pedagógico de Respuestas | Etnoeducación, Interculturalidad e Innovación Docente</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1f3565;
+            --secondary: #2a5298;
+            --accent: #10b981;
+            --bg-body: #f3f5f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2a44;
+            --text-muted: #5a6a85;
+            --border-color: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg-body); color: var(--text-main); line-height: 1.6; padding: 30px 15px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        .report-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 35px 30px; border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(31, 53, 101, 0.15); margin-bottom: 30px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+        .report-title h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+        .report-title p { font-size: 14px; opacity: 0.9; }
+
+        .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .report-badge {
+            background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(5px);
+            padding: 10px 18px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px;
+        }
+        .btn-print {
+            background: white; color: var(--primary); border: none; padding: 10px 18px;
+            border-radius: 30px; font-size: 13px; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .btn-print:hover { background: #f1f5f9; }
+
+        .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .stat-card .num { font-size: 24px; font-weight: 800; color: var(--primary); }
+        .stat-card .lbl { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+
+        .module-header {
+            background: #eef2f7; color: var(--primary); padding: 14px 20px;
+            border-radius: 10px; font-weight: 800; font-size: 16px; margin: 35px 0 20px 0;
+            display: flex; align-items: center; gap: 10px; border-left: 5px solid var(--primary);
+        }
+
+        .item-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .item-num { display: inline-block; font-size: 12px; font-weight: 800; background: var(--primary); color: white; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; text-transform: uppercase; }
+        .item-question { font-size: 15.5px; font-weight: 700; color: var(--text-main); margin-bottom: 15px; line-height: 1.45; }
+        
+        .correct-answer-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #065f46; font-weight: 600; }
+        .correct-answer-box i { margin-top: 3px; color: var(--accent); }
+        .justification-box { background: #f8fafc; border-left: 3px solid var(--secondary); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13.5px; color: #475569; }
+        .justification-box strong { color: var(--primary); }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .report-header { box-shadow: none; border-radius: 0; }
+            .btn-print { display: none; }
+            .item-card { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header class="report-header">
+        <div class="report-title">
+            <h1>Informe Pedagógico y Matriz de Respuestas</h1>
+            <p>Etnoeducación, Interculturalidad e Innovación Docente | Instituto Técnico Élite</p>
+        </div>
+        <div class="header-actions">
+            <div class="report-badge">
+                <i class="fas fa-check-double"></i> 40 Preguntas
+            </div>
+            <button class="btn-print" onclick="window.print()">
+                <i class="fas fa-print"></i> Imprimir Clave
+            </button>
+        </div>
+    </header>
+
+    <section class="stats-bar">
+        <div class="stat-card">
+            <div class="num">40</div>
+            <div class="lbl">Preguntas Totales</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">2.5 pts</div>
+            <div class="lbl">Valor por Pregunta</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">70%</div>
+            <div class="lbl">Umbral de Aprobación (28 aciertos)</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">100%</div>
+            <div class="lbl">Opción Múltiple / Casos</div>
+        </div>
+    </section>
+
+    <div class="module-header">
+        <i class="fas fa-globe-americas"></i> Módulos 1, 2 y 3: Fundamentos Normativos, Interculturalidad y Territorio (Preguntas 1 a 16)
+    </div>
+    <!-- P1 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 1</span>
+        <div class="item-question">De acuerdo con la Constitución Política de Colombia de 1991 (artículos 7, 10, 68 y 70), el reconocimiento y protección de la diversidad étnica y cultural de la Nación implica en el ámbito educativo que:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Las integrantes y los integrantes de los grupos étnicos tienen derecho a una formación que respete y desarrolle su identidad cultural, reconociendo además la oficialidad de sus lenguas en sus territorios.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El artículo 7 protege la diversidad étnica y cultural, el artículo 10 reconoce las lenguas y dialectos de los grupos étnicos como oficiales en sus territorios y el artículo 68 garantiza el derecho a una formación que respete y desarrolle su identidad cultural.</div>
+    </article>
+
+    <!-- P2 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 2</span>
+        <div class="item-question">Según la Ley General de Educación (Ley 115 de 1994, artículos 55 a 63), ¿cómo se define la "Etnoeducación" en Colombia?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Como la educación que se ofrece a grupos o comunidades que integran la nacionalidad y que poseen una cultura, una lengua, unas tradiciones y unos fueros propios y autóctonos, ligada al ambiente, al proceso productivo y social con respeto a sus creencias.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El artículo 55 de la Ley 115 de 1994 define la etnoeducación como aquella ofrecida a comunidades con cultura, lengua, tradiciones y fueros propios y autóctonos, articulada con su entorno y sus valores culturales.</div>
+    </article>
+
+    <!-- P3 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 3</span>
+        <div class="item-question">El Decreto 804 de 1995 (compilado en el Decreto Único Reglamentario 1075 de 2015) reglamenta la atención educativa para grupos étnicos estableciendo como uno de sus principios rectores la "Integralidad", la cual significa:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La concepción global que cada pueblo posee y que posibilita una relación armónica y recíproca entre los hombres, su realidad social y la naturaleza.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El artículo 2 del Decreto 804 de 1995 define la integralidad como la concepción global de cada pueblo que articula armónicamente la persona, la comunidad y la naturaleza.</div>
+    </article>
+
+    <!-- P4 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 4</span>
+        <div class="item-question">La Ley 70 de 1993 y el Decreto 1122 de 1998 consagraron una política obligatoria para todos los establecimientos educativos del país (oficiales y privados, étnicos y no étnicos) denominada:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Cátedra de Estudios Afrocolombianos (CEA).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El artículo 39 de la Ley 70 de 1993 y el Decreto 1122 de 1998 establecen la obligatoriedad de la Cátedra de Estudios Afrocolombianos en todos los niveles educativos del país.</div>
+    </article>
+
+    <!-- P5 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 5</span>
+        <div class="item-question">El Convenio 169 de la OIT (ratificado por Colombia mediante la Ley 21 de 1991) garantiza a los pueblos indígenas y tribales en materia educativa:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) El derecho a participar en la formulación y ejecución de los programas educativos que respondan a sus necesidades particulares, abarquen su historia y conocimientos, y el derecho a ser consultados previamente.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El Convenio 169 de la OIT (arts. 6 y 27) consagra el derecho a la consulta previa y a la participación activa de los pueblos en la formulación de sus programas y servicios educativos.</div>
+    </article>
+
+    <!-- P6 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 6</span>
+        <div class="item-question">La Ley 1381 de 2010 (Ley de Lenguas Nativas) reconoce y protege las lenguas de los grupos étnicos en Colombia. En el ámbito escolar, esta norma establece que:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) En las instituciones educativas ubicadas en territorios de grupos étnicos con lengua propia, debe garantizarse la educación bilingüe e intercultural que fortalezca tanto la lengua materna como el castellano.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La Ley 1381 de 2010 garantiza el derecho de los pueblos étnicos a recibir educación bilingüe en su lengua nativa y castellano para asegurar su preservación y transmisión intergeneracional.</div>
+    </article>
+
+    <!-- P7 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 7</span>
+        <div class="item-question">¿Qué diferencia conceptual fundamental existe entre "Multiculturalidad" e "Interculturalidad" en la pedagogía contemporánea?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La multiculturalidad constata la coexistencia de diversas culturas en un mismo espacio (tolerancia pasiva), mientras la interculturalidad promueve el diálogo horizontal, la reciprocidad, la valoración mutua y la transformación de relaciones de desigualdad entre ellas.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Mientras la multiculturalidad describe un hecho social de coexistencia, la interculturalidad es un proyecto ético-pedagógico de diálogo equitativo, respeto mutuo y enriquecimiento recíproco.</div>
+    </article>
+
+    <!-- P8 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 8</span>
+        <div class="item-question">En el marco de la "Interculturalidad Crítica" (Catherine Walsh y pedagogías decoloniales latinoamericanas), la escuela tiene el desafío de:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Cuestionar las estructuras históricas de racismo, discriminación y colonialidad del saber, legitimando los conocimientos ancestrales en diálogo horizontal con el saber científico escolar.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La interculturalidad crítica supera el folclorismo superficial para visibilizar y transformar las asimetrías de poder, racismo y exclusión epistémica.</div>
+    </article>
+
+    <!-- P9 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 9</span>
+        <div class="item-question">¿Qué es el "Proyecto Educativo Comunitario (PEC)" en los pueblos indígenas y el "Proyecto Etnoeducativo Institucional" frente al PEI tradicional?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Una construcción colectiva y participativa liderada por la comunidad, autoridades tradicionales, mayores y docentes, que orienta la formación desde la cosmovisión, historia, lengua y plan de vida del pueblo.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El PEC (reconocido en el Decreto 1075 de 2015 y el SEIP) nace del diálogo comunitario y refleja la identidad, cosmovisión, territorio y plan de vida de la comunidad.</div>
+    </article>
+
+    <!-- P10 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 10</span>
+        <div class="item-question">La Ley 1482 de 2011 (Ley Antidiscriminación, modificada por la Ley 1752 de 2015) sanciona penalmente los actos de discriminación y hostigamiento por motivos de raza, etnia, religión u origen. En la escuela, el docente previene estas conductas cuando:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Promueve activamente la valoración de la diferencia, desnaturaliza estereotipos y activa de inmediato la Ruta de Atención Integral ante cualquier acto de exclusión o racismo.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La prevención del racismo y la xenofobia exige intervención pedagógica activa, sensibilización comunitaria y activación de la Ruta de Atención Integral (Ley 1620/2013).</div>
+    </article>
+
+    <!-- P11 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 11</span>
+        <div class="item-question">El Sistema Educativo Indígena Propio (SEIP), desarrollado por los pueblos indígenas de Colombia y reconocido por el Estado (Decreto 1345 de 2023 y normas concordantes), se estructura alrededor de tres componentes articulados:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Político-organizativo, Pedagógico y Administrativo y de gestión.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El SEIP articula los componentes político-organizativo, pedagógico y administrativo-de gestión desde la autonomía de los pueblos indígenas.</div>
+    </article>
+
+    <!-- P12 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 12</span>
+        <div class="item-question">En el contexto de la pedagogía intercultural y la atención a comunidades del Caribe colombiano (como los pueblos Zenú, afrocolombianos y campesinos), el concepto de "Territorio" se comprende como:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Un espacio vivo de identidad, memoria, espiritualidad, producción, tejido social y relación armónica con la naturaleza que constituye el principal escenario pedagógico.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> En la etnoeducación, el territorio es una construcción social, histórica y simbólica que orienta los aprendizajes y el sentido de pertenencia.</div>
+    </article>
+
+    <!-- P13 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 13</span>
+        <div class="item-question">La "Pedagogía de la Memoria" y la oralidad en las comunidades étnicas y rurales tienen como propósito formativo principal:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Preservar y transmitir los saberes de los mayores, sabedores, cantaoras y líderes comunitarios, fortaleciendo la identidad histórica, la autoestima cultural y la resiliencia colectiva.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La oralidad y la memoria ancestral conectan las generaciones y legitiman el conocimiento comunitario dentro del currículo escolar.</div>
+    </article>
+
+    <!-- P14 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 14</span>
+        <div class="item-question">¿Cuál es la principal finalidad pedagógica de la "Etnoeducación Afrocolombiana" frente a los fenómenos históricos de invisibilización en los textos escolares?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Visibilizar y dignificar el legado histórico, cultural, científico, político y espiritual de las comunidades negras, afrocolombianas, raizales y palenqueras en la construcción de la Nación colombiana.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La CEA busca reconocer y exaltar la contribución integral de las comunidades NARP a la identidad y desarrollo de Colombia en todo el territorio nacional.</div>
+    </article>
+
+    <!-- P15 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 15</span>
+        <div class="item-question">De acuerdo con la Ley 115 de 1994 y el Decreto 1075 de 2015, ¿qué principio etnoeducativo establece que el proceso educativo debe ser el resultado de la concertación e interacción entre el Estado y los grupos étnicos?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Participación comunitaria.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El principio de participación comunitaria (Decreto 804 de 1995) garantiza la capacidad de los pueblos para orientar, desarrollar y evaluar sus procesos etnoeducativos.</div>
+    </article>
+
+    <!-- P16 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 16</span>
+        <div class="item-question">En el aula intercultural, cuando un estudiante migrante o desplazado se incorpora a la institución educativa con un dialecto, acento o referentes culturales distintos, la postura docente idónea es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Acogerlo con hospitalidad pedagógica, valorar sus saberes previos como riqueza para el curso, adaptar ejemplos y promover la empatía en la convivencia escolar.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La acogida intercultural transforma la llegada de estudiantes migrantes o víctimas en una oportunidad de empatía, diálogo y aprendizaje mutuo.</div>
+    </article>
+
+
+    <div class="module-header">
+        <i class="fas fa-chalkboard-teacher"></i> Módulos 4, 5 y 6: Innovación Pedagógica, TIC/IA, Evaluación y Convivencia (Preguntas 17 a 32)
+    </div>
+    <!-- P17 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 17</span>
+        <div class="item-question">En la "Investigación-Acción Participativa (IAP)" aplicada al aula etnoeducativa e intercultural, el docente y los estudiantes asumen el rol de:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Co-investigadores que problematizan su realidad territorial, dialogan con sabedores locales y construyen propuestas transformadoras para su comunidad.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La IAP vincula el conocimiento escolar con la vida comunitaria, convirtiendo la investigación en motor de transformación social.</div>
+    </article>
+
+    <!-- P18 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 18</span>
+        <div class="item-question">La metodología de "Diálogo de Saberes" en la innovación docente intercultural consiste en:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Generar un encuentro respetuoso y horizontal entre el conocimiento científico escolar y los saberes ancestrales, campesinos y populares para enriquecer la comprensión del mundo.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El diálogo de saberes legitima diversas epistemologías y promueve aprendizajes significativos y contextualizados.</div>
+    </article>
+
+    <!-- P19 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 19</span>
+        <div class="item-question">En el área de Matemáticas, un ejemplo concreto de innovación etnoeducativa basada en la "Etnomatemática" (Ubiratán D'Ambrosio) es:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Estudiar geometría, patrones numéricos, simetría y proporcionalidad a partir de los tejidos tradicionales (como la caña flecha del sombrero vueltiao), la arquitectura vernácula o las prácticas agrícolas locales.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La etnomatemática valora y conecta los sistemas de conteo, medida, geometría y patrones presentes en la cultura local con las matemáticas formales.</div>
+    </article>
+
+    <!-- P20 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 20</span>
+        <div class="item-question">¿Cómo se articula la "Innovación Docente" con el Diseño Universal para el Aprendizaje (DUA - Decreto 1421 de 2017) en aulas cultural y funcionalmente diversas?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Ofreciendo múltiples formas de implicación (conectadas con la identidad y cultura), múltiples formas de representación (oral, visual, lengua materna, concreta) y múltiples formas de acción y expresión.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El DUA y la interculturalidad convergen en flexibilizar el currículo, la didáctica y la evaluación para responder a la diversidad humana.</div>
+    </article>
+
+    <!-- P21 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 21</span>
+        <div class="item-question">Al diseñar una secuencia didáctica intercultural con herramientas digitales y Recursos Educativos Digitales (RED), ¿qué criterio garantiza pertinencia y respeto cultural?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Crear o curar recursos contextualizados (pódcast de relatos locales, mapas interactivos del territorio, diccionarios digitales bilingües) respetando derechos de autor y licencias abiertas.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Las TIC puestas al servicio de la etnoeducación permiten preservar, crear y difundir la memoria y las lenguas locales con sentido crítico.</div>
+    </article>
+
+    <!-- P22 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 22</span>
+        <div class="item-question">En el uso ético de la Inteligencia Artificial (IA) generativa en contextos etnoeducativos e interculturales, el docente debe prestar especial atención a:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Identificar y corregir posibles sesgos culturales, estereotipos étnicos o "alucinaciones" históricas de los algoritmos, contrastando siempre con las fuentes comunitarias y oficiales.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Los modelos de IA pueden reproducir sesgos occidentales o coloniales; el criterio humano y comunitario es indispensable para validar sus contenidos.</div>
+    </article>
+
+    <!-- P23 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 23</span>
+        <div class="item-question">De conformidad con la Ley 1581 de 2012 (Protección de Datos Personales) y la Ley 1098 de 2006 (Código de Infancia y Adolescencia), al sistematizar experiencias etnoeducativas con fotografías y testimonios de estudiantes menores de edad, es obligatorio:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Contar con el consentimiento informado previo y expreso de los padres o representantes legales, y resguardar la intimidad y dignidad de los menores.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La imagen y los datos de niños, niñas y adolescentes son datos sensibles con protección reforzada que requieren autorización expresa de sus acudientes.</div>
+    </article>
+
+    <!-- P24 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 24</span>
+        <div class="item-question">En la evaluación de aprendizajes en aulas interculturales (articulada con el Decreto 1290 de 2009 - SIEE), ¿qué característica define una "Evaluación Culturalmente Pertinente"?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Ser continua, formativa, participativa y contextualizada, valorando saberes y competencias mediante múltiples instrumentos (portafolios, relatos orales, proyectos comunitarios, rúbricas claras).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Una evaluación intercultural y formativa reconoce diversas formas de saber y expresarse, manteniendo altas expectativas y criterios transparentes.</div>
+    </article>
+
+    <!-- P25 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 25</span>
+        <div class="item-question">¿Qué establece el Decreto 1290 de 2009 (compilado en el Decreto 1075 de 2015) respecto a la autonomía institucional en el Sistema Institucional de Evaluación (SIEE)?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Permite que cada establecimiento educativo, con participación de su comunidad, defina criterios, estrategias de valoración integral, escala institucional (articulada a la nacional) y mecanismos de seguimiento pertinentes a su PEI/PEC.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El SIEE otorga autonomía responsable para articular la evaluación con el PEI/PEC y el contexto sociocultural de la comunidad.</div>
+    </article>
+
+    <!-- P26 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 26</span>
+        <div class="item-question">La Ley 1620 de 2013 y el Decreto 1965 de 2013 crearon el Sistema Nacional de Convivencia Escolar. ¿Por qué la interculturalidad fortalece directamente la convivencia escolar?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Porque promueve los derechos humanos, el respeto a la diversidad, la empatía, el diálogo para la resolución pacífica de conflictos y la erradicación de la discriminación y el acoso escolar.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La convivencia intercultural educa en el respeto, la igualdad y la valoración mutua, previniendo la violencia y el acoso por motivos étnicos o culturales.</div>
+    </article>
+
+    <!-- P27 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 27</span>
+        <div class="item-question">La "Sistematización de Experiencias Educativas" (Óscar Jara) como estrategia de innovación docente consiste en:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Interpretar críticamente una o varias experiencias pedagógicas para extraer aprendizajes significativos, compartirlas con otros docentes y transformar las prácticas del aula.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Sistematizar permite producir conocimiento pedagógico propio desde la reflexión crítica sobre la práctica vivida en el territorio.</div>
+    </article>
+
+    <!-- P28 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 28</span>
+        <div class="item-question">En el diseño curricular intercultural, la "Transversalidad" de la Cátedra de Estudios Afrocolombianos (Decreto 1122 de 1998) significa que:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Sus contenidos, valores y referentes históricos deben integrarse en las diversas áreas obligatorias (Ciencias Sociales, Lenguaje, Ciencias Naturales, Ética, Artística, Matemáticas) y en el PEI.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El Decreto 1122 de 1998 dispone la integración transversal de los estudios afrocolombianos en todo el currículo y no como un evento esporádico.</div>
+    </article>
+
+    <!-- P29 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 29</span>
+        <div class="item-question">¿Qué metodología activa resulta especialmente potente para vincular la innovación docente con la resolución de problemas ambientales y culturales del territorio?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) El Aprendizaje Basado en Proyectos (ABP) comunitarios, donde los estudiantes investigan una problemática real de su entorno y proponen soluciones sostenibles articulando saberes locales y escolares.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El ABP conecta la teoría escolar con el territorio, estimula el trabajo colaborativo y fortalece la conciencia ciudadana y cultural.</div>
+    </article>
+
+    <!-- P30 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 30</span>
+        <div class="item-question">El concepto de "Interculturalidad para Todos" en Colombia implica que la formación en diversidad étnica y cultural debe dirigirse:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) A toda la población estudiantil del país (rural y urbana, étnica y mayoritaria) para construir una sociedad democrática, pluralista y libre de racismo.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Colombia es un Estado pluralista; la interculturalidad es un principio formativo para toda la ciudadanía, no solo para las minorías étnicas.</div>
+    </article>
+
+    <!-- P31 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 31</span>
+        <div class="item-question">El papel del "Sabedor(a) o Mayor Comunitario" invitado al aula escolar bajo el enfoque etnoeducativo se caracteriza por:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Compartir conocimientos ancestrales, lengua, memoria oral, técnicas artesanales o manejo ambiental en un diálogo respetuoso y planificado con el docente.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El sabedor es un portador vivo del patrimonio inmaterial cuyo diálogo con la escuela enriquece profundamente la pertinencia pedagógica.</div>
+    </article>
+
+    <!-- P32 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 32</span>
+        <div class="item-question">En el marco de la "Gobernanza Escolar y la Participación Comunitaria", la articulación entre la escuela, la familia y las autoridades tradicionales (cabildos, consejos comunitarios, juntas de acción comunal) fortalece:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La corresponsabilidad educativa, la pertinencia del currículo, la permanencia escolar y el sentido de pertenencia hacia la institución.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El trabajo conjunto entre escuela, familia y organizaciones comunitarias asegura legitimidad, pertenencia y sostenibilidad de los proyectos educativos.</div>
+    </article>
+
+
+    <div class="module-header">
+        <i class="fas fa-balance-scale"></i> Aplicación Práctica: Casos de Aula Etnoeducativa e Intercultural (Preguntas 33 a 40)
+    </div>
+    <!-- P33 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 33</span>
+        <div class="item-question">CASO 1: En una institución educativa urbana, el único abordaje de la diversidad cultural consiste en realizar un acto cívico el 12 de octubre con disfraces y danzas, sin incluir la historia ni los aportes de los pueblos indígenas y afrocolombianos en el plan de estudios. Como docente innovador en etnoeducación, ¿qué transformación debe proponer?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Transitar del folclorismo esporádico hacia una transversalización curricular real: integrar la Cátedra de Estudios Afrocolombianos (Ley 70/1993 y Decreto 1122/1998) y la interculturalidad crítica en los planes de área, proyectos pedagógicos y recursos didácticos durante todo el año.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Superar el folclorismo ocasional e integrar transversalmente la diversidad en el currículo es un mandato del Decreto 1122 de 1998 y de la interculturalidad crítica.</div>
+    </article>
+
+    <!-- P34 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 34</span>
+        <div class="item-question">CASO 2: En una escuela rural con estudiantes pertenecientes a una comunidad indígena que hablan su lengua materna en el hogar, un docente nuevo decide prohibir el uso de esa lengua dentro del salón de clases argumentando que "retrasa el aprendizaje del castellano". A la luz de la Constitución (art. 10) y la Ley 1381 de 2010, ¿cuál es la valoración correcta?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La medida vulnera derechos fundamentales y lingüísticos; debe promoverse un modelo bilingüe e intercultural que fortalezca la lengua materna como base cognitiva e identitaria y enseñe el castellano de manera aditiva y respetuosa.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La Constitución (art. 10) y la Ley 1381 de 2010 protegen el derecho a la educación bilingüe en lengua nativa y castellano; prohibirla constituye una vulneración de derechos.</div>
+    </article>
+
+    <!-- P35 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 35</span>
+        <div class="item-question">CASO 3: Una docente de Ciencias Naturales en un municipio ribereño del Caribe quiere enseñar el tema de ecosistemas, biodiversidad y sostenibilidad. En lugar de limitarse a ejemplos de bosques de pinos europeos del libro de texto, decide organizar una salida de observación al humedal local acompañada de pescadores y mayores de la comunidad para contrastar saberes tradicionales con conceptos científicos. ¿Qué enfoque aplica?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Diálogo de saberes e innovación etnoeducativa situada en el territorio, articulando el saber local con los Estándares Básicos de Competencias en Ciencias Naturales.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Integra el territorio como aula viva y articula el conocimiento comunitario con las competencias científicas escolares.</div>
+    </article>
+
+    <!-- P36 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 36</span>
+        <div class="item-question">CASO 4: Durante el descanso, un grupo de estudiantes se burla repetidamente de un compañero afrocolombiano por su tipo de cabello y color de piel, excluyéndolo de los juegos y creando un grupo de chat para ridiculizarlo. ¿Qué actuación institucional corresponde según la Ley 1482 de 2011, la Ley 1620 de 2013 y el Decreto 1965 de 2013?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Activar de inmediato la Ruta de Atención Integral para la Convivencia Escolar (Situación Tipo II por acoso y discriminación), proteger y restablecer los derechos de la víctima, informar a las familias, reportar al Comité Escolar de Convivencia y desarrollar acciones pedagógicas antirracistas con todo el grupo.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Las burlas racistas y el ciberacoso configuran una situación que exige protección inmediata a la víctima, activación de la Ruta de Convivencia Escolar y formación antirracista.</div>
+    </article>
+
+    <!-- P37 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 37</span>
+        <div class="item-question">CASO 5: Un profesor de Matemáticas desea implementar Etnomatemática en grado séptimo aprovechando que las familias de muchos estudiantes se dedican a la artesanía del tejido y al comercio agrícola. ¿Cuál de las siguientes actividades representa mejor una innovación didáctica intercultural?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Analizar las simetrías, patrones geométricos, secuencias y proporcionalidad presentes en los tejidos artesanales locales, diseñar un catálogo digital explicando las relaciones matemáticas descubiertas y socializarlo con la comunidad.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La etnomatemática conecta la riqueza geométrica y algebraica del patrimonio artesanal con el desarrollo de competencias matemáticas formales.</div>
+    </article>
+
+    <!-- P38 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 38</span>
+        <div class="item-question">CASO 6: Un docente utiliza una herramienta de Inteligencia Artificial generativa para elaborar una lectura sobre la historia de los pueblos indígenas de Colombia. Al revisarla, detecta que el texto presenta estereotipos antiguos, omite el papel histórico de líderes indígenas y menciona hechos inventados. ¿Cuál debe ser su decisión?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Descartar o corregir rigurosamente el texto contrastándolo con fuentes históricas verificadas, autores propios y memoria comunitaria, y usar el caso para fomentar el pensamiento crítico frente a los sesgos algorítmicos y alucinaciones de la IA.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La supervisión humana y crítica (Human-in-the-Loop) es indispensable para corregir sesgos culturales y alucinaciones en los contenidos generados por IA.</div>
+    </article>
+
+    <!-- P39 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 39</span>
+        <div class="item-question">CASO 7: Un estudiante con discapacidad auditiva perteneciente además a una comunidad afrocolombiana requiere apoyos pedagógicos para participar en un proyecto intercultural sobre memoria oral. A la luz del enfoque interseccional, el DUA y el Decreto 1421 de 2017, ¿cómo debe diseñar la actividad el docente?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Garantizar accesibilidad e inclusión real integrando interpretación en Lengua de Señas Colombiana (LSC), transcripciones y subtítulos de los relatos, apoyos visuales y permitiéndole expresar su producción mediante video con subtítulos, infografía o relato en LSC.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El enfoque interseccional y el DUA garantizan la plena participación de estudiantes en quienes confluyen diversidad étnica y discapacidad, eliminando barreras comunicativas.</div>
+    </article>
+
+    <!-- P40 -->
+    <article class="item-card">
+        <span class="item-num">Pregunta 40</span>
+        <div class="item-question">CASO 8: Al finalizar el año escolar, un equipo de docentes sistematiza con éxito un proyecto intercultural llamado "Voces y Memorias del Sinú" y desea publicar en la página web abierta del colegio un video documental con los rostros, nombres completos y testimonios de los niños participantes. ¿Qué requisito legal es indispensable cumplir antes de la publicación?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Obtener el consentimiento informado previo, escrito y expreso de los padres o representantes legales de cada menor (Ley 1581 de 2012 y Ley 1098 de 2006) y verificar el respeto por los derechos de autor de la música o imágenes utilizadas (Ley 23 de 1982).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La publicación de imagen y datos de menores exige autorización expresa de los representantes legales (Habeas Data e interés superior del niño) y respeto a los derechos de autor.</div>
+    </article>
+
+
+</div>
+
+</body>
+</html>

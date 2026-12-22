@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Final: Etnoeducación, Interculturalidad e Innovación Docente | Instituto Técnico Élite</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f3f5f8; color: #1f2a44; }
+
+        /* NAVBAR */
+        .navbar { background: #1f3565; color: white; display: flex; justify-content: space-between; align-items: center; padding: 15px 60px; position: sticky; top: 0; z-index: 1000; }
+        .logo { font-weight: 600; font-size: 18px; }
+        .navbar nav { display: flex; align-items: center; }
+        .navbar nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 15px; transition: opacity 0.3s; }
+        .navbar nav a:hover { opacity: 0.8; }
+        .btn-blanco { background: white; color: #1f3565 !important; padding: 6px 14px; border-radius: 6px; font-weight: 600; }
+        .menu-toggle { display: none; font-size: 26px; cursor: pointer; }
+
+        /* PORTADA */
+        .hero { height: 170px; background: linear-gradient(rgba(31,53,101,0.85),rgba(42,82,152,0.85)), url("https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80"); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 0 20px; }
+        .hero h1 { font-size: 27px; max-width: 900px; }
+        .hero p { font-size: 14px; opacity: 0.92; margin-top: 6px; }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor { padding: 40px 20px; max-width: 950px; margin: auto; }
+        .form-evaluacion { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+
+        /* PESTAÑAS (TABS) */
+        .tab-buttons { display: flex; border-bottom: 2px solid #e0e6ed; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn { background: none; border: none; padding: 15px 20px; font-size: 15.5px; font-weight: 600; color: #666; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s; flex-grow: 1; text-align: center; }
+        .tab-btn:hover { color: #1f3565; background: #f8fafc; }
+        .tab-btn.active { color: #1f3565; border-bottom: 3px solid #1f3565; background: #f0f4f8; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ESTILOS DE CAMPOS Y PREGUNTAS */
+        .section-title { color: #1f3565; border-bottom: 2px solid #e0e6ed; padding-bottom: 10px; margin-bottom: 25px; margin-top: 20px; font-size: 20px; }
+        .form-group { margin-bottom: 20px; transition: all 0.3s; }
+        label.field-label { display: block; font-weight: bold; color: #333; margin-bottom: 8px; font-size: 14.5px; }
+        input[type="text"], input[type="date"] { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; transition: border-color 0.3s, box-shadow 0.3s; }
+        input[type="text"]:focus, input[type="date"]:focus { border-color: #1f3565; outline: none; box-shadow: 0 0 0 3px rgba(31,53,101,0.1); }
+
+        /* AVISO DE INTENTOS */
+        #avisoIntentos { margin-bottom: 18px; }
+        .aviso-box { padding: 11px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+        .aviso-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+        .aviso-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+        .aviso-block { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+        .question-block { background: #f9fafb; padding: 20px; border-radius: 8px; margin-bottom: 18px; border-left: 4px solid #1f3565; transition: all 0.3s; }
+        .question-text { font-weight: 600; margin-bottom: 15px; color: #1f2a44; font-size: 15.5px; line-height: 1.45; }
+        .options-group label { display: flex; align-items: flex-start; padding: 12px 14px; background: white; border: 1px solid #e0e6ed; border-radius: 6px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; font-size: 14.5px; line-height: 1.4; color: #334155; }
+        .options-group label:hover { border-color: #1f3565; background: #f0f4f8; }
+        .options-group input[type="radio"] { margin-right: 12px; margin-top: 3px; width: 18px; height: 18px; accent-color: #1f3565; flex-shrink: 0; }
+
+        /* VALIDACIÓN VISUAL */
+        .error-highlight { border-left: 4px solid #dc3545 !important; background-color: #fff8f8 !important; box-shadow: 0 0 5px rgba(220, 53, 69, 0.25); }
+
+        /* BOTONES */
+        .action-buttons { display: flex; justify-content: space-between; margin-top: 30px; border-top: 2px solid #e0e6ed; padding-top: 25px; }
+        .btn-nav { background: #e2e8f0; color: #1f2a44; padding: 12px 25px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .btn-nav:hover { background: #cbd5e1; }
+        .btn-enviar { background: #1f3565; color: white; padding: 15px 40px; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.3s; }
+        .btn-enviar:hover:not(:disabled) { background: #152446; box-shadow: 0 4px 10px rgba(31,53,101,0.3); }
+        .btn-enviar:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        /* WHATSAPP */
+        .whatsapp { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; }
+
+        /* MODALES */
+        .modal-overlay, .loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: opacity 0.3s; }
+        .modal-overlay { background: rgba(0,0,0,0.6); }
+        .loading-overlay { background: rgba(255,255,255,0.95); flex-direction: column; z-index: 3000; }
+        .modal-overlay.active, .loading-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box { background: white; padding: 30px; border-radius: 12px; text-align: center; max-width: 420px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: translateY(-20px); transition: transform 0.3s; }
+        .modal-overlay.active .modal-box { transform: translateY(0); }
+        .modal-icon { font-size: 50px; color: #dc3545; margin-bottom: 15px; }
+        .modal-title { color: #1f3565; font-size: 22px; margin-bottom: 10px; }
+        .modal-text { color: #555; font-size: 15px; margin-bottom: 20px; }
+        .btn-cerrar-modal { background: #1f3565; color: white; border: none; padding: 10px 25px; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #1f3565; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin-bottom: 15px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* RESULTADO FINAL */
+        #resultadoFinal { display: none; text-align: center; padding: 20px 0; }
+        .resultado-card { background: white; max-width: 650px; margin: auto; padding: 40px 30px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .nota-circulo { width: 130px; height: 130px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 800; color: white; margin: 0 auto 20px auto; }
+        .nota-aprobado { background: #10b981; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35); }
+        .nota-reprobado { background: #ef4444; box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35); }
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+            .navbar { padding: 15px 25px; }
+            .menu-toggle { display: block; }
+            .navbar nav { position: absolute; top: 65px; left: 0; width: 100%; background: #1f3565; flex-direction: column; display: none; }
+            .navbar nav a { margin: 15px 0; }
+            .navbar nav.active { display: flex; }
+            .action-buttons { flex-direction: column; gap: 15px; }
+            .btn-nav, .btn-enviar { width: 100%; justify-content: center; }
+            .hero h1 { font-size: 20px; }
+            .tab-btn { padding: 10px; font-size: 14px; width: 100%; border-bottom: 1px solid #e0e6ed; }
+            .tab-btn.active { border-bottom: 1px solid #1f3565; border-left: 4px solid #1f3565; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="modal-overlay" id="alertaModal">
+        <div class="modal-box">
+            <i class="fas fa-exclamation-circle modal-icon"></i>
+            <h3 class="modal-title">Preguntas Pendientes</h3>
+            <p class="modal-text">Hemos marcado en rojo las preguntas sin responder y nos desplazamos a la sección correspondiente.</p>
+            <button class="btn-cerrar-modal" onclick="cerrarModal()">Entendido</button>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingPdf">
+        <div class="spinner"></div>
+        <h3 style="color:#1f3565;">Procesando y Calificando Evaluación...</h3>
+        <p style="color:#666;">Guardando registro institucional en tiempo real.</p>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">Instituto Técnico Élite</div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="menu">
+            <a href="inicio.html">Inicio</a>
+            <a href="oferta-academica.html">Oferta Académica</a>
+            <a href="pagos-en-linea.html">Pagos en línea</a>
+            <a href="quienes-somos.html">Quiénes somos</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="certificados.html">Certificados</a>
+            <a class="btn-blanco" href="https://INSTITUTOELITE.q10.com/Preinscripcion">Inscribirse</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="heroSection">
+        <div>
+            <h1>Evaluación Final: Etnoeducación, Interculturalidad e Innovación Docente</h1>
+            <p>Diplomado • 120 Horas • 40 Preguntas • Máximo 2 intentos</p>
+        </div>
+    </section>
+
+    <section class="contenedor">
+        <div class="form-evaluacion" id="contenedorForm">
+            <form id="formExamen" novalidate>
+                
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-user-graduate"></i> Datos del Estudiante / Profesional (Máximo 2 intentos)</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px;">
+                        <div class="form-group">
+                            <label class="field-label">Nombre del estudiante:</label>
+                            <input type="text" id="nombreEstudiante" required placeholder="Nombres y Apellidos">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Profesión / Área:</label>
+                            <input type="text" id="profesionEstudiante" required placeholder="Su profesión o área">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Documento de identidad:</label>
+                            <input type="text" id="documentoEstudiante" required placeholder="Ej. 1000123456" onblur="verificarIntentos(this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Fecha:</label>
+                            <input type="date" id="fechaActual" required>
+                        </div>
+                    </div>
+                    <div id="avisoIntentos"></div>
+                </div>
+
+                <!-- CONTROLES DE PESTAÑAS -->
+                <div class="tab-buttons" id="tabControls">
+                    <button type="button" class="tab-btn active" onclick="openTab(event, 'tab1')">1. Marco Normativo, Interculturalidad y Territorio (1-16)</button>
+                    <button type="button" class="tab-btn" onclick="openTab(event, 'tab2')">2. Innovación Docente, TIC/IA y Evaluación (17-32)</button>
+                    <button type="button" class="tab-btn" onclick="openTab(event, 'tab3')">3. Casos Prácticos de Aula Intercultural (33-40)</button>
+                </div>
+
+                <!-- PESTAÑA 1 -->
+                <div id="tab1" class="tab-content active">
+                    <h2 class="section-title"><i class="fas fa-globe-americas"></i> Módulos 1, 2 y 3: Fundamentos Normativos, Interculturalidad y Territorio</h2>
+                    <!-- P1 -->
+                    <div class="question-block">
+                        <div class="question-text">1. De acuerdo con la Constitución Política de Colombia de 1991 (artículos 7, 10, 68 y 70), el reconocimiento y protección de la diversidad étnica y cultural de la Nación implica en el ámbito educativo que:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P1" value="A"> A) Todas las comunidades étnicas deben renunciar a sus lenguas maternas para adoptar un currículo nacional único y homogéneo.</label>
+                        <label><input type="radio" name="P1" value="B" data-correct="true"> B) Las integrantes y los integrantes de los grupos étnicos tienen derecho a una formación que respete y desarrolle su identidad cultural, reconociendo además la oficialidad de sus lenguas en sus territorios.</label>
+                        <label><input type="radio" name="P1" value="C"> C) La enseñanza en comunidades indígenas, afrocolombianas y raizales corresponde únicamente a fundaciones privadas extranjeras.</label>
+                        <label><input type="radio" name="P1" value="D"> D) El Estado solo reconoce la cultura mayoritaria occidental como válida dentro de los establecimientos educativos oficiales.</label>
+                        </div>
+                    </div>
+                    <!-- P2 -->
+                    <div class="question-block">
+                        <div class="question-text">2. Según la Ley General de Educación (Ley 115 de 1994, artículos 55 a 63), ¿cómo se define la "Etnoeducación" en Colombia?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P2" value="A"> A) Como un programa de alfabetización acelerada exclusivo para adultos mayores en zonas rurales.</label>
+                        <label><input type="radio" name="P2" value="B" data-correct="true"> B) Como la educación que se ofrece a grupos o comunidades que integran la nacionalidad y que poseen una cultura, una lengua, unas tradiciones y unos fueros propios y autóctonos, ligada al ambiente, al proceso productivo y social con respeto a sus creencias.</label>
+                        <label><input type="radio" name="P2" value="C"> C) Como una asignatura optativa que se dicta una hora al mes durante el mes de octubre.</label>
+                        <label><input type="radio" name="P2" value="D"> D) Como un sistema educativo paralelo que no está sujeto a la inspección ni vigilancia del Estado.</label>
+                        </div>
+                    </div>
+                    <!-- P3 -->
+                    <div class="question-block">
+                        <div class="question-text">3. El Decreto 804 de 1995 (compilado en el Decreto Único Reglamentario 1075 de 2015) reglamenta la atención educativa para grupos étnicos estableciendo como uno de sus principios rectores la "Integralidad", la cual significa:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P3" value="A"> A) Que el estudiante debe aprobar todas las materias mediante un único examen estandarizado escrito.</label>
+                        <label><input type="radio" name="P3" value="B" data-correct="true"> B) La concepción global que cada pueblo posee y que posibilita una relación armónica y recíproca entre los hombres, su realidad social y la naturaleza.</label>
+                        <label><input type="radio" name="P3" value="C"> C) La obligación de eliminar los saberes ancestrales para dar prioridad únicamente a la tecnología digital.</label>
+                        <label><input type="radio" name="P3" value="D"> D) La unificación administrativa de todos los colegios indígenas y afrocolombianos bajo un mismo rector nacional.</label>
+                        </div>
+                    </div>
+                    <!-- P4 -->
+                    <div class="question-block">
+                        <div class="question-text">4. La Ley 70 de 1993 y el Decreto 1122 de 1998 consagraron una política obligatoria para todos los establecimientos educativos del país (oficiales y privados, étnicos y no étnicos) denominada:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P4" value="A" data-correct="true"> A) Cátedra de Estudios Afrocolombianos (CEA).</label>
+                        <label><input type="radio" name="P4" value="B"> B) Programa Nacional de Escuelas Bilingües en Inglés.</label>
+                        <label><input type="radio" name="P4" value="C"> C) Sistema de Evaluación Técnica Industrial.</label>
+                        <label><input type="radio" name="P4" value="D"> D) Servicio Militar Escolar Obligatorio.</label>
+                        </div>
+                    </div>
+                    <!-- P5 -->
+                    <div class="question-block">
+                        <div class="question-text">5. El Convenio 169 de la OIT (ratificado por Colombia mediante la Ley 21 de 1991) garantiza a los pueblos indígenas y tribales en materia educativa:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P5" value="A" data-correct="true"> A) El derecho a participar en la formulación y ejecución de los programas educativos que respondan a sus necesidades particulares, abarquen su historia y conocimientos, y el derecho a ser consultados previamente.</label>
+                        <label><input type="radio" name="P5" value="B"> B) La prohibición de acceder a la educación superior pública fuera de sus resguardos.</label>
+                        <label><input type="radio" name="P5" value="C"> C) La obligación de adoptar modelos educativos extranjeros sin adaptación territorial.</label>
+                        <label><input type="radio" name="P5" value="D"> D) La exoneración del cumplimiento de los derechos fundamentales de la infancia.</label>
+                        </div>
+                    </div>
+                    <!-- P6 -->
+                    <div class="question-block">
+                        <div class="question-text">6. La Ley 1381 de 2010 (Ley de Lenguas Nativas) reconoce y protege las lenguas de los grupos étnicos en Colombia. En el ámbito escolar, esta norma establece que:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P6" value="A"> A) Las lenguas nativas solo pueden utilizarse en el recreo escolar, nunca en las clases académicas.</label>
+                        <label><input type="radio" name="P6" value="B" data-correct="true"> B) En las instituciones educativas ubicadas en territorios de grupos étnicos con lengua propia, debe garantizarse la educación bilingüe e intercultural que fortalezca tanto la lengua materna como el castellano.</label>
+                        <label><input type="radio" name="P6" value="C"> C) El Estado tiene la facultad de prohibir las lenguas criollas y el palenquero en los colegios públicos.</label>
+                        <label><input type="radio" name="P6" value="D"> D) Solo se reconoce como lengua nativa el idioma inglés en las islas de San Andrés y Providencia.</label>
+                        </div>
+                    </div>
+                    <!-- P7 -->
+                    <div class="question-block">
+                        <div class="question-text">7. ¿Qué diferencia conceptual fundamental existe entre "Multiculturalidad" e "Interculturalidad" en la pedagogía contemporánea?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P7" value="A"> A) Son sinónimos exactos que describen la existencia de un solo grupo cultural dominante.</label>
+                        <label><input type="radio" name="P7" value="B" data-correct="true"> B) La multiculturalidad constata la coexistencia de diversas culturas en un mismo espacio (tolerancia pasiva), mientras la interculturalidad promueve el diálogo horizontal, la reciprocidad, la valoración mutua y la transformación de relaciones de desigualdad entre ellas.</label>
+                        <label><input type="radio" name="P7" value="C"> C) La interculturalidad consiste en aislar a cada grupo cultural en escuelas completamente separadas.</label>
+                        <label><input type="radio" name="P7" value="D"> D) La multiculturalidad aplica únicamente a países europeos y la interculturalidad a América Latina.</label>
+                        </div>
+                    </div>
+                    <!-- P8 -->
+                    <div class="question-block">
+                        <div class="question-text">8. En el marco de la "Interculturalidad Crítica" (Catherine Walsh y pedagogías decoloniales latinoamericanas), la escuela tiene el desafío de:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P8" value="A"> A) Reducir la diversidad cultural a bailes folclóricos y platos típicos en una fecha conmemorativa anual.</label>
+                        <label><input type="radio" name="P8" value="B" data-correct="true"> B) Cuestionar las estructuras históricas de racismo, discriminación y colonialidad del saber, legitimando los conocimientos ancestrales en diálogo horizontal con el saber científico escolar.</label>
+                        <label><input type="radio" name="P8" value="C"> C) Imponer un único canon cultural occidental como sinónimo universal de progreso.</label>
+                        <label><input type="radio" name="P8" value="D"> D) Evitar abordar conflictos sociales o étnicos dentro del aula de clases.</label>
+                        </div>
+                    </div>
+                    <!-- P9 -->
+                    <div class="question-block">
+                        <div class="question-text">9. ¿Qué es el "Proyecto Educativo Comunitario (PEC)" en los pueblos indígenas y el "Proyecto Etnoeducativo Institucional" frente al PEI tradicional?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P9" value="A"> A) Un documento administrativo opcional que solo contiene el inventario de muebles del colegio.</label>
+                        <label><input type="radio" name="P9" value="B" data-correct="true"> B) Una construcción colectiva y participativa liderada por la comunidad, autoridades tradicionales, mayores y docentes, que orienta la formación desde la cosmovisión, historia, lengua y plan de vida del pueblo.</label>
+                        <label><input type="radio" name="P9" value="C"> C) Una copia literal del Proyecto Educativo Institucional de un colegio privado de la capital.</label>
+                        <label><input type="radio" name="P9" value="D"> D) Un reglamento disciplinario centrado exclusivamente en sanciones punitivas.</label>
+                        </div>
+                    </div>
+                    <!-- P10 -->
+                    <div class="question-block">
+                        <div class="question-text">10. La Ley 1482 de 2011 (Ley Antidiscriminación, modificada por la Ley 1752 de 2015) sanciona penalmente los actos de discriminación y hostigamiento por motivos de raza, etnia, religión u origen. En la escuela, el docente previene estas conductas cuando:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P10" value="A"> A) Ignora los apodos racistas o xenófobos entre estudiantes considerándolos "bromas infantiles".</label>
+                        <label><input type="radio" name="P10" value="B" data-correct="true"> B) Promueve activamente la valoración de la diferencia, desnaturaliza estereotipos y activa de inmediato la Ruta de Atención Integral ante cualquier acto de exclusión o racismo.</label>
+                        <label><input type="radio" name="P10" value="C"> C) Permite que los estudiantes se segreguen en equipos según su color de piel o acento regional.</label>
+                        <label><input type="radio" name="P10" value="D"> D) Oculta la historia y los aportes de los pueblos afrocolombianos e indígenas en las clases de Sociales.</label>
+                        </div>
+                    </div>
+                    <!-- P11 -->
+                    <div class="question-block">
+                        <div class="question-text">11. El Sistema Educativo Indígena Propio (SEIP), desarrollado por los pueblos indígenas de Colombia y reconocido por el Estado (Decreto 1345 de 2023 y normas concordantes), se estructura alrededor de tres componentes articulados:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P11" value="A"> A) Financiero, Comercial y Tributario.</label>
+                        <label><input type="radio" name="P11" value="B" data-correct="true"> B) Político-organizativo, Pedagógico y Administrativo y de gestión.</label>
+                        <label><input type="radio" name="P11" value="C"> C) Militar, Deportivo y Recreativo.</label>
+                        <label><input type="radio" name="P11" value="D"> D) Arquitectónico, Tecnológico y Publicitario.</label>
+                        </div>
+                    </div>
+                    <!-- P12 -->
+                    <div class="question-block">
+                        <div class="question-text">12. En el contexto de la pedagogía intercultural y la atención a comunidades del Caribe colombiano (como los pueblos Zenú, afrocolombianos y campesinos), el concepto de "Territorio" se comprende como:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P12" value="A"> A) Una simple extensión geográfica de tierra sin significado cultural ni histórico.</label>
+                        <label><input type="radio" name="P12" value="B" data-correct="true"> B) Un espacio vivo de identidad, memoria, espiritualidad, producción, tejido social y relación armónica con la naturaleza que constituye el principal escenario pedagógico.</label>
+                        <label><input type="radio" name="P12" value="C"> C) Un predio urbano destinado únicamente a la construcción de centros comerciales.</label>
+                        <label><input type="radio" name="P12" value="D"> D) Un límite político que impide el intercambio de saberes entre municipios vecinos.</label>
+                        </div>
+                    </div>
+                    <!-- P13 -->
+                    <div class="question-block">
+                        <div class="question-text">13. La "Pedagogía de la Memoria" y la oralidad en las comunidades étnicas y rurales tienen como propósito formativo principal:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P13" value="A"> A) Reemplazar definitivamente el aprendizaje de la lectura y escritura convencional.</label>
+                        <label><input type="radio" name="P13" value="B" data-correct="true"> B) Preservar y transmitir los saberes de los mayores, sabedores, cantaoras y líderes comunitarios, fortaleciendo la identidad histórica, la autoestima cultural y la resiliencia colectiva.</label>
+                        <label><input type="radio" name="P13" value="C"> C) Limitar la enseñanza únicamente a memorizar fechas de batallas europeas.</label>
+                        <label><input type="radio" name="P13" value="D"> D) Evitar que los jóvenes conozcan los cambios contemporáneos del mundo.</label>
+                        </div>
+                    </div>
+                    <!-- P14 -->
+                    <div class="question-block">
+                        <div class="question-text">14. ¿Cuál es la principal finalidad pedagógica de la "Etnoeducación Afrocolombiana" frente a los fenómenos históricos de invisibilización en los textos escolares?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P14" value="A"> A) Fomentar el resentimiento entre distintos grupos sociales de la comunidad educativa.</label>
+                        <label><input type="radio" name="P14" value="B" data-correct="true"> B) Visibilizar y dignificar el legado histórico, cultural, científico, político y espiritual de las comunidades negras, afrocolombianas, raizales y palenqueras en la construcción de la Nación colombiana.</label>
+                        <label><input type="radio" name="P14" value="C"> C) Eliminar la historia universal y nacional del plan de estudios de básica secundaria.</label>
+                        <label><input type="radio" name="P14" value="D"> D) Aplicar la Cátedra de Estudios Afrocolombianos únicamente en los municipios de la costa pacífica.</label>
+                        </div>
+                    </div>
+                    <!-- P15 -->
+                    <div class="question-block">
+                        <div class="question-text">15. De acuerdo con la Ley 115 de 1994 y el Decreto 1075 de 2015, ¿qué principio etnoeducativo establece que el proceso educativo debe ser el resultado de la concertación e interacción entre el Estado y los grupos étnicos?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P15" value="A" data-correct="true"> A) Participación comunitaria.</label>
+                        <label><input type="radio" name="P15" value="B"> B) Centralización absoluta.</label>
+                        <label><input type="radio" name="P15" value="C"> C) Homogeneización curricular.</label>
+                        <label><input type="radio" name="P15" value="D"> D) Segregación administrativa.</label>
+                        </div>
+                    </div>
+                    <!-- P16 -->
+                    <div class="question-block">
+                        <div class="question-text">16. En el aula intercultural, cuando un estudiante migrante o desplazado se incorpora a la institución educativa con un dialecto, acento o referentes culturales distintos, la postura docente idónea es:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P16" value="A"> A) Corregir públicamente su acento en frente del grupo para que hable igual a los demás.</label>
+                        <label><input type="radio" name="P16" value="B" data-correct="true"> B) Acogerlo con hospitalidad pedagógica, valorar sus saberes previos como riqueza para el curso, adaptar ejemplos y promover la empatía en la convivencia escolar.</label>
+                        <label><input type="radio" name="P16" value="C"> C) Asignarle tareas en silencio al fondo del salón hasta que se adapte por sí solo.</label>
+                        <label><input type="radio" name="P16" value="D"> D) Restringir su participación en actividades culturales del colegio.</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <div></div>
+                        <button type="button" class="btn-nav" onclick="irA('tab2')">Siguiente: Innovación, TIC/IA y Evaluación <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 2 -->
+                <div id="tab2" class="tab-content">
+                    <h2 class="section-title"><i class="fas fa-chalkboard-teacher"></i> Módulos 4, 5 y 6: Innovación Pedagógica, TIC/IA, Evaluación y Convivencia</h2>
+                    <!-- P17 -->
+                    <div class="question-block">
+                        <div class="question-text">17. En la "Investigación-Acción Participativa (IAP)" aplicada al aula etnoeducativa e intercultural, el docente y los estudiantes asumen el rol de:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P17" value="A"> A) Observadores pasivos que copian definiciones de libros importados.</label>
+                        <label><input type="radio" name="P17" value="B" data-correct="true"> B) Co-investigadores que problematizan su realidad territorial, dialogan con sabedores locales y construyen propuestas transformadoras para su comunidad.</label>
+                        <label><input type="radio" name="P17" value="C"> C) Aplicadores mecánicos de encuestas comerciales sin análisis social.</label>
+                        <label><input type="radio" name="P17" value="D"> D) Evaluadores externos dedicados exclusivamente a calificar la ortografía.</label>
+                        </div>
+                    </div>
+                    <!-- P18 -->
+                    <div class="question-block">
+                        <div class="question-text">18. La metodología de "Diálogo de Saberes" en la innovación docente intercultural consiste en:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P18" value="A"> A) Imponer el conocimiento académico occidental por encima de cualquier saber tradicional.</label>
+                        <label><input type="radio" name="P18" value="B" data-correct="true"> B) Generar un encuentro respetuoso y horizontal entre el conocimiento científico escolar y los saberes ancestrales, campesinos y populares para enriquecer la comprensión del mundo.</label>
+                        <label><input type="radio" name="P18" value="C"> C) Realizar debates políticos partidistas durante las clases de Ciencias Naturales.</label>
+                        <label><input type="radio" name="P18" value="D"> D) Permitir que cada estudiante estudie únicamente lo que le resulta más fácil.</label>
+                        </div>
+                    </div>
+                    <!-- P19 -->
+                    <div class="question-block">
+                        <div class="question-text">19. En el área de Matemáticas, un ejemplo concreto de innovación etnoeducativa basada en la "Etnomatemática" (Ubiratán D'Ambrosio) es:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P19" value="A"> A) Prohibir a los estudiantes utilizar estrategias de cálculo mental aprendidas en sus familias.</label>
+                        <label><input type="radio" name="P19" value="B" data-correct="true"> B) Estudiar geometría, patrones numéricos, simetría y proporcionalidad a partir de los tejidos tradicionales (como la caña flecha del sombrero vueltiao), la arquitectura vernácula o las prácticas agrícolas locales.</label>
+                        <label><input type="radio" name="P19" value="C"> C) Dictar fórmulas algebraicas abstractas sin ningún vínculo con el entorno de los estudiantes.</label>
+                        <label><input type="radio" name="P19" value="D"> D) Eliminar los Estándares Básicos de Competencias de Matemáticas.</label>
+                        </div>
+                    </div>
+                    <!-- P20 -->
+                    <div class="question-block">
+                        <div class="question-text">20. ¿Cómo se articula la "Innovación Docente" con el Diseño Universal para el Aprendizaje (DUA - Decreto 1421 de 2017) en aulas cultural y funcionalmente diversas?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P20" value="A"> A) Mediante clases magistrales rígidas y pruebas escritas idénticas para todos los estudiantes.</label>
+                        <label><input type="radio" name="P20" value="B" data-correct="true"> B) Ofreciendo múltiples formas de implicación (conectadas con la identidad y cultura), múltiples formas de representación (oral, visual, lengua materna, concreta) y múltiples formas de acción y expresión.</label>
+                        <label><input type="radio" name="P20" value="C"> C) Separando en aulas distintas a los estudiantes por su origen étnico o condición de aprendizaje.</label>
+                        <label><input type="radio" name="P20" value="D"> D) Exonerando de toda actividad académica a los estudiantes que hablan una lengua distinta al español.</label>
+                        </div>
+                    </div>
+                    <!-- P21 -->
+                    <div class="question-block">
+                        <div class="question-text">21. Al diseñar una secuencia didáctica intercultural con herramientas digitales y Recursos Educativos Digitales (RED), ¿qué criterio garantiza pertinencia y respeto cultural?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P21" value="A"> A) Utilizar únicamente imágenes y ejemplos de ciudades europeas o norteamericanas.</label>
+                        <label><input type="radio" name="P21" value="B" data-correct="true"> B) Crear o curar recursos contextualizados (pódcast de relatos locales, mapas interactivos del territorio, diccionarios digitales bilingües) respetando derechos de autor y licencias abiertas.</label>
+                        <label><input type="radio" name="P21" value="C"> C) Subir a redes sociales abiertas los nombres y datos privados de los niños de la comunidad sin autorización.</label>
+                        <label><input type="radio" name="P21" value="D"> D) Reemplazar el diálogo con los sabedores mayores por respuestas automáticas de internet.</label>
+                        </div>
+                    </div>
+                    <!-- P22 -->
+                    <div class="question-block">
+                        <div class="question-text">22. En el uso ético de la Inteligencia Artificial (IA) generativa en contextos etnoeducativos e interculturales, el docente debe prestar especial atención a:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P22" value="A"> A) Aceptar sin revisión todo el texto que produce la IA porque siempre refleja la cultura local.</label>
+                        <label><input type="radio" name="P22" value="B" data-correct="true"> B) Identificar y corregir posibles sesgos culturales, estereotipos étnicos o "alucinaciones" históricas de los algoritmos, contrastando siempre con las fuentes comunitarias y oficiales.</label>
+                        <label><input type="radio" name="P22" value="C"> C) Ingresar los nombres completos, documentos y diagnósticos de sus estudiantes menores de edad en chats gratuitos de IA.</label>
+                        <label><input type="radio" name="P22" value="D"> D) Dejar que la IA redacte el Proyecto Educativo Comunitario sin participación de la comunidad.</label>
+                        </div>
+                    </div>
+                    <!-- P23 -->
+                    <div class="question-block">
+                        <div class="question-text">23. De conformidad con la Ley 1581 de 2012 (Protección de Datos Personales) y la Ley 1098 de 2006 (Código de Infancia y Adolescencia), al sistematizar experiencias etnoeducativas con fotografías y testimonios de estudiantes menores de edad, es obligatorio:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P23" value="A"> A) Publicar libremente las fotografías en perfiles personales de redes sociales para visibilizar el trabajo docente.</label>
+                        <label><input type="radio" name="P23" value="B" data-correct="true"> B) Contar con el consentimiento informado previo y expreso de los padres o representantes legales, y resguardar la intimidad y dignidad de los menores.</label>
+                        <label><input type="radio" name="P23" value="C"> C) Cobrar a las familias por el registro fotográfico de las actividades escolares.</label>
+                        <label><input type="radio" name="P23" value="D"> D) Compartir la base de datos de los estudiantes con terceros comerciales.</label>
+                        </div>
+                    </div>
+                    <!-- P24 -->
+                    <div class="question-block">
+                        <div class="question-text">24. En la evaluación de aprendizajes en aulas interculturales (articulada con el Decreto 1290 de 2009 - SIEE), ¿qué característica define una "Evaluación Culturalmente Pertinente"?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P24" value="A"> A) Aplicar únicamente pruebas cerradas memorísticas descontextualizadas de la realidad estudiantil.</label>
+                        <label><input type="radio" name="P24" value="B" data-correct="true"> B) Ser continua, formativa, participativa y contextualizada, valorando saberes y competencias mediante múltiples instrumentos (portafolios, relatos orales, proyectos comunitarios, rúbricas claras).</label>
+                        <label><input type="radio" name="P24" value="C"> C) Asignar calificación superior automática sin retroalimentación ni criterios de mejora.</label>
+                        <label><input type="radio" name="P24" value="D"> D) Sancionar con baja nota a los estudiantes cuyo español presente rasgos propios de su lengua o cultura de origen.</label>
+                        </div>
+                    </div>
+                    <!-- P25 -->
+                    <div class="question-block">
+                        <div class="question-text">25. ¿Qué establece el Decreto 1290 de 2009 (compilado en el Decreto 1075 de 2015) respecto a la autonomía institucional en el Sistema Institucional de Evaluación (SIEE)?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P25" value="A"> A) Prohíbe que las instituciones educativas ajusten sus criterios de evaluación al contexto cultural de sus estudiantes.</label>
+                        <label><input type="radio" name="P25" value="B" data-correct="true"> B) Permite que cada establecimiento educativo, con participación de su comunidad, defina criterios, estrategias de valoración integral, escala institucional (articulada a la nacional) y mecanismos de seguimiento pertinentes a su PEI/PEC.</label>
+                        <label><input type="radio" name="P25" value="C"> C) Obliga a reprobar al 20 % de los estudiantes cada año escolar.</label>
+                        <label><input type="radio" name="P25" value="D"> D) Asigna la evaluación de los estudiantes exclusivamente al alcalde municipal.</label>
+                        </div>
+                    </div>
+                    <!-- P26 -->
+                    <div class="question-block">
+                        <div class="question-text">26. La Ley 1620 de 2013 y el Decreto 1965 de 2013 crearon el Sistema Nacional de Convivencia Escolar. ¿Por qué la interculturalidad fortalece directamente la convivencia escolar?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P26" value="A"> A) Porque elimina la necesidad de contar con un Manual de Convivencia.</label>
+                        <label><input type="radio" name="P26" value="B" data-correct="true"> B) Porque promueve los derechos humanos, el respeto a la diversidad, la empatía, el diálogo para la resolución pacífica de conflictos y la erradicación de la discriminación y el acoso escolar.</label>
+                        <label><input type="radio" name="P26" value="C"> C) Porque evita que los estudiantes opinen sobre las normas del colegio.</label>
+                        <label><input type="radio" name="P26" value="D"> D) Porque delega toda la disciplina escolar en la policía de infancia.</label>
+                        </div>
+                    </div>
+                    <!-- P27 -->
+                    <div class="question-block">
+                        <div class="question-text">27. La "Sistematización de Experiencias Educativas" (Óscar Jara) como estrategia de innovación docente consiste en:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P27" value="A"> A) Guardar los trabajos de los estudiantes en una caja cerrada al finalizar el año escolar.</label>
+                        <label><input type="radio" name="P27" value="B" data-correct="true"> B) Interpretar críticamente una o varias experiencias pedagógicas para extraer aprendizajes significativos, compartirlas con otros docentes y transformar las prácticas del aula.</label>
+                        <label><input type="radio" name="P27" value="C"> C) Escribir únicamente una lista cronológica de gastos de papelería.</label>
+                        <label><input type="radio" name="P27" value="D"> D) Copiar informes de gestión de otros colegios cambiando el nombre de la institución.</label>
+                        </div>
+                    </div>
+                    <!-- P28 -->
+                    <div class="question-block">
+                        <div class="question-text">28. En el diseño curricular intercultural, la "Transversalidad" de la Cátedra de Estudios Afrocolombianos (Decreto 1122 de 1998) significa que:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P28" value="A"> A) Debe dictarse únicamente como un taller aislado de música y danza una vez al año.</label>
+                        <label><input type="radio" name="P28" value="B" data-correct="true"> B) Sus contenidos, valores y referentes históricos deben integrarse en las diversas áreas obligatorias (Ciencias Sociales, Lenguaje, Ciencias Naturales, Ética, Artística, Matemáticas) y en el PEI.</label>
+                        <label><input type="radio" name="P28" value="C"> C) Corresponde exclusivamente al profesor de Educación Física.</label>
+                        <label><input type="radio" name="P28" value="D"> D) Solo se enseña en grado undécimo antes de las pruebas Saber 11.</label>
+                        </div>
+                    </div>
+                    <!-- P29 -->
+                    <div class="question-block">
+                        <div class="question-text">29. ¿Qué metodología activa resulta especialmente potente para vincular la innovación docente con la resolución de problemas ambientales y culturales del territorio?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P29" value="A"> A) El dictado mecánico de definiciones extensas del tablero al cuaderno.</label>
+                        <label><input type="radio" name="P29" value="B" data-correct="true"> B) El Aprendizaje Basado en Proyectos (ABP) comunitarios, donde los estudiantes investigan una problemática real de su entorno y proponen soluciones sostenibles articulando saberes locales y escolares.</label>
+                        <label><input type="radio" name="P29" value="C"> C) La copia literal de páginas de enciclopedias sin análisis.</label>
+                        <label><input type="radio" name="P29" value="D"> D) El trabajo individual en silencio permanente prohibiendo el intercambio de ideas.</label>
+                        </div>
+                    </div>
+                    <!-- P30 -->
+                    <div class="question-block">
+                        <div class="question-text">30. El concepto de "Interculturalidad para Todos" en Colombia implica que la formación en diversidad étnica y cultural debe dirigirse:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P30" value="A"> A) Únicamente a las escuelas ubicadas en resguardos indígenas o consejos comunitarios.</label>
+                        <label><input type="radio" name="P30" value="B" data-correct="true"> B) A toda la población estudiantil del país (rural y urbana, étnica y mayoritaria) para construir una sociedad democrática, pluralista y libre de racismo.</label>
+                        <label><input type="radio" name="P30" value="C"> C) Solo a los docentes que nacieron en el departamento de Córdoba.</label>
+                        <label><input type="radio" name="P30" value="D"> D) Exclusivamente a los estudiantes de educación básica primaria.</label>
+                        </div>
+                    </div>
+                    <!-- P31 -->
+                    <div class="question-block">
+                        <div class="question-text">31. El papel del "Sabedor(a) o Mayor Comunitario" invitado al aula escolar bajo el enfoque etnoeducativo se caracteriza por:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P31" value="A"> A) Reemplazar administrativamente al rector de la institución educativa.</label>
+                        <label><input type="radio" name="P31" value="B" data-correct="true"> B) Compartir conocimientos ancestrales, lengua, memoria oral, técnicas artesanales o manejo ambiental en un diálogo respetuoso y planificado con el docente.</label>
+                        <label><input type="radio" name="P31" value="C"> C) Calificar numéricamente los exámenes de Física y Química del colegio.</label>
+                        <label><input type="radio" name="P31" value="D"> D) Asistir únicamente para firmar el acta de matrícula.</label>
+                        </div>
+                    </div>
+                    <!-- P32 -->
+                    <div class="question-block">
+                        <div class="question-text">32. En el marco de la "Gobernanza Escolar y la Participación Comunitaria", la articulación entre la escuela, la familia y las autoridades tradicionales (cabildos, consejos comunitarios, juntas de acción comunal) fortalece:</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P32" value="A"> A) La desvinculación de los padres del proceso formativo de sus hijos.</label>
+                        <label><input type="radio" name="P32" value="B" data-correct="true"> B) La corresponsabilidad educativa, la pertinencia del currículo, la permanencia escolar y el sentido de pertenencia hacia la institución.</label>
+                        <label><input type="radio" name="P32" value="C"> C) La imposición unilateral de decisiones sin consulta a la comunidad.</label>
+                        <label><input type="radio" name="P32" value="D"> D) La privatización de los servicios educativos rurales.</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" class="btn-nav" onclick="irA('tab1')"><i class="fas fa-arrow-left"></i> Anterior</button>
+                        <button type="button" class="btn-nav" onclick="irA('tab3')">Siguiente: Casos Prácticos <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 3 -->
+                <div id="tab3" class="tab-content">
+                    <h2 class="section-title"><i class="fas fa-balance-scale"></i> Aplicación Práctica: Casos de Aula Etnoeducativa e Intercultural</h2>
+                    <p style="color: #64748b; margin-bottom: 25px;">Analice con criterio pedagógico, normativo e intercultural cada situación escolar y elija la decisión profesional más fundamentada.</p>
+                    <!-- P33 -->
+                    <div class="question-block">
+                        <div class="question-text">33. CASO 1: En una institución educativa urbana, el único abordaje de la diversidad cultural consiste en realizar un acto cívico el 12 de octubre con disfraces y danzas, sin incluir la historia ni los aportes de los pueblos indígenas y afrocolombianos en el plan de estudios. Como docente innovador en etnoeducación, ¿qué transformación debe proponer?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P33" value="A"> A) Mantener únicamente el acto cívico anual porque es suficiente para cumplir la ley.</label>
+                        <label><input type="radio" name="P33" value="B" data-correct="true"> B) Transitar del folclorismo esporádico hacia una transversalización curricular real: integrar la Cátedra de Estudios Afrocolombianos (Ley 70/1993 y Decreto 1122/1998) y la interculturalidad crítica en los planes de área, proyectos pedagógicos y recursos didácticos durante todo el año.</label>
+                        <label><input type="radio" name="P33" value="C"> C) Suspender el acto cívico y prohibir hablar de culturas étnicas en clase para evitar debates.</label>
+                        <label><input type="radio" name="P33" value="D"> D) Dejar el tema únicamente como una tarea opcional de vacaciones.</label>
+                        </div>
+                    </div>
+                    <!-- P34 -->
+                    <div class="question-block">
+                        <div class="question-text">34. CASO 2: En una escuela rural con estudiantes pertenecientes a una comunidad indígena que hablan su lengua materna en el hogar, un docente nuevo decide prohibir el uso de esa lengua dentro del salón de clases argumentando que "retrasa el aprendizaje del castellano". A la luz de la Constitución (art. 10) y la Ley 1381 de 2010, ¿cuál es la valoración correcta?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P34" value="A"> A) La medida es acertada porque el único idioma permitido en Colombia es el castellano.</label>
+                        <label><input type="radio" name="P34" value="B" data-correct="true"> B) La medida vulnera derechos fundamentales y lingüísticos; debe promoverse un modelo bilingüe e intercultural que fortalezca la lengua materna como base cognitiva e identitaria y enseñe el castellano de manera aditiva y respetuosa.</label>
+                        <label><input type="radio" name="P34" value="C"> C) Solo se debe permitir la lengua materna en la clase de Educación Física.</label>
+                        <label><input type="radio" name="P34" value="D"> D) Se debe trasladar a los estudiantes a un colegio nocturno para adultos.</label>
+                        </div>
+                    </div>
+                    <!-- P35 -->
+                    <div class="question-block">
+                        <div class="question-text">35. CASO 3: Una docente de Ciencias Naturales en un municipio ribereño del Caribe quiere enseñar el tema de ecosistemas, biodiversidad y sostenibilidad. En lugar de limitarse a ejemplos de bosques de pinos europeos del libro de texto, decide organizar una salida de observación al humedal local acompañada de pescadores y mayores de la comunidad para contrastar saberes tradicionales con conceptos científicos. ¿Qué enfoque aplica?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P35" value="A"> A) Memorización descontextualizada tradicional.</label>
+                        <label><input type="radio" name="P35" value="B" data-correct="true"> B) Diálogo de saberes e innovación etnoeducativa situada en el territorio, articulando el saber local con los Estándares Básicos de Competencias en Ciencias Naturales.</label>
+                        <label><input type="radio" name="P35" value="C"> C) Abandono del rigor científico escolar.</label>
+                        <label><input type="radio" name="P35" value="D"> D) Sustitución del currículo por turismo recreativo.</label>
+                        </div>
+                    </div>
+                    <!-- P36 -->
+                    <div class="question-block">
+                        <div class="question-text">36. CASO 4: Durante el descanso, un grupo de estudiantes se burla repetidamente de un compañero afrocolombiano por su tipo de cabello y color de piel, excluyéndolo de los juegos y creando un grupo de chat para ridiculizarlo. ¿Qué actuación institucional corresponde según la Ley 1482 de 2011, la Ley 1620 de 2013 y el Decreto 1965 de 2013?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P36" value="A"> A) Pedir al estudiante afectado que no le preste importancia y cambie de salón.</label>
+                        <label><input type="radio" name="P36" value="B" data-correct="true"> B) Activar de inmediato la Ruta de Atención Integral para la Convivencia Escolar (Situación Tipo II por acoso y discriminación), proteger y restablecer los derechos de la víctima, informar a las familias, reportar al Comité Escolar de Convivencia y desarrollar acciones pedagógicas antirracistas con todo el grupo.</label>
+                        <label><input type="radio" name="P36" value="C"> C) Ignorar los hechos ocurridos en el chat porque sucedieron desde celulares personales.</label>
+                        <label><input type="radio" name="P36" value="D"> D) Expulsar automáticamente a todos los estudiantes del curso sin debido proceso.</label>
+                        </div>
+                    </div>
+                    <!-- P37 -->
+                    <div class="question-block">
+                        <div class="question-text">37. CASO 5: Un profesor de Matemáticas desea implementar Etnomatemática en grado séptimo aprovechando que las familias de muchos estudiantes se dedican a la artesanía del tejido y al comercio agrícola. ¿Cuál de las siguientes actividades representa mejor una innovación didáctica intercultural?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P37" value="A"> A) Hacer que los estudiantes copien 20 definiciones de polígonos del diccionario sin relacionarlas con su entorno.</label>
+                        <label><input type="radio" name="P37" value="B" data-correct="true"> B) Analizar las simetrías, patrones geométricos, secuencias y proporcionalidad presentes en los tejidos artesanales locales, diseñar un catálogo digital explicando las relaciones matemáticas descubiertas y socializarlo con la comunidad.</label>
+                        <label><input type="radio" name="P37" value="C"> C) Calificar únicamente el valor económico en que se venden las artesanías en la plaza.</label>
+                        <label><input type="radio" name="P37" value="D"> D) Prohibir hablar de artesanías durante las clases de Matemáticas.</label>
+                        </div>
+                    </div>
+                    <!-- P38 -->
+                    <div class="question-block">
+                        <div class="question-text">38. CASO 6: Un docente utiliza una herramienta de Inteligencia Artificial generativa para elaborar una lectura sobre la historia de los pueblos indígenas de Colombia. Al revisarla, detecta que el texto presenta estereotipos antiguos, omite el papel histórico de líderes indígenas y menciona hechos inventados. ¿Cuál debe ser su decisión?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P38" value="A"> A) Imprimir y entregar la lectura tal cual porque fue generada por tecnología avanzada.</label>
+                        <label><input type="radio" name="P38" value="B" data-correct="true"> B) Descartar o corregir rigurosamente el texto contrastándolo con fuentes históricas verificadas, autores propios y memoria comunitaria, y usar el caso para fomentar el pensamiento crítico frente a los sesgos algorítmicos y alucinaciones de la IA.</label>
+                        <label><input type="radio" name="P38" value="C"> C) Pedirle a la IA que alargue el mismo texto con más detalles inventados.</label>
+                        <label><input type="radio" name="P38" value="D"> D) Prohibir la enseñanza de la historia indígena en la institución.</label>
+                        </div>
+                    </div>
+                    <!-- P39 -->
+                    <div class="question-block">
+                        <div class="question-text">39. CASO 7: Un estudiante con discapacidad auditiva perteneciente además a una comunidad afrocolombiana requiere apoyos pedagógicos para participar en un proyecto intercultural sobre memoria oral. A la luz del enfoque interseccional, el DUA y el Decreto 1421 de 2017, ¿cómo debe diseñar la actividad el docente?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P39" value="A"> A) Eximirlo del proyecto argumentando que la memoria oral no es accesible para él.</label>
+                        <label><input type="radio" name="P39" value="B" data-correct="true"> B) Garantizar accesibilidad e inclusión real integrando interpretación en Lengua de Señas Colombiana (LSC), transcripciones y subtítulos de los relatos, apoyos visuales y permitiéndole expresar su producción mediante video con subtítulos, infografía o relato en LSC.</label>
+                        <label><input type="radio" name="P39" value="C"> C) Pedirle que solo transcriba a mano un libro antiguo en una esquina del salón.</label>
+                        <label><input type="radio" name="P39" value="D"> D) Evaluarlo con criterios diferentes y de menor exigencia sin consultar su PIAR.</label>
+                        </div>
+                    </div>
+                    <!-- P40 -->
+                    <div class="question-block">
+                        <div class="question-text">40. CASO 8: Al finalizar el año escolar, un equipo de docentes sistematiza con éxito un proyecto intercultural llamado "Voces y Memorias del Sinú" y desea publicar en la página web abierta del colegio un video documental con los rostros, nombres completos y testimonios de los niños participantes. ¿Qué requisito legal es indispensable cumplir antes de la publicación?</div>
+                        <div class="options-group">
+                        <label><input type="radio" name="P40" value="A"> A) Ninguno, porque los videos educativos no están sujetos a normas de privacidad.</label>
+                        <label><input type="radio" name="P40" value="B" data-correct="true"> B) Obtener el consentimiento informado previo, escrito y expreso de los padres o representantes legales de cada menor (Ley 1581 de 2012 y Ley 1098 de 2006) y verificar el respeto por los derechos de autor de la música o imágenes utilizadas (Ley 23 de 1982).</label>
+                        <label><input type="radio" name="P40" value="C"> C) Pedir únicamente un aplauso de aprobación a los niños en el aula de clase.</label>
+                        <label><input type="radio" name="P40" value="D"> D) Subir el video ocultando únicamente el nombre del colegio.</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" class="btn-nav" onclick="irA('tab2')"><i class="fas fa-arrow-left"></i> Anterior</button>
+                        <button type="button" class="btn-enviar" id="btnEnviar" onclick="procesarYCalificar()">
+                            <i class="fas fa-paper-plane"></i> Finalizar y Calificar
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- RESULTADO FINAL OCULTO -->
+        <div id="resultadoFinal">
+            <div class="resultado-card">
+                <div id="iconoNota" class="nota-circulo"></div>
+                <h2 style="color: #1f3565; margin-bottom: 12px; font-size: 26px;" id="tituloResultado"></h2>
+                <p style="color: #475569; font-size: 17px; margin-bottom: 25px; line-height: 1.5;" id="detalleResultado"></p>
+                
+                <div style="background: #f8fafc; border-left: 4px solid #1f3565; padding: 16px 20px; border-radius: 6px; font-size: 14.5px; text-align: left; color: #334155; margin-bottom: 30px;">
+                    <i class="fas fa-check-circle" style="color: #10b981; margin-right: 6px;"></i>
+                    Los resultados y el reporte detallado de aciertos fueron guardados en el sistema institucional.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/573045778728" class="whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS DE INTERFAZ -->
+    <script>
+        document.getElementById('fechaActual').valueAsDate = new Date();
+
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("active");
+        }
+
+        function openTab(evt, tabId) {
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            window.scrollTo({ top: document.getElementById('contenedorForm').offsetTop - 60, behavior: 'smooth' });
+        }
+
+        function irA(tabId) {
+            let index = tabId === 'tab1' ? 0 : tabId === 'tab2' ? 1 : 2;
+            document.querySelectorAll('.tab-btn')[index].click();
+        }
+
+        function cerrarModal() {
+            document.getElementById("alertaModal").classList.remove("active");
+        }
+    </script>
+
+    <!-- FIREBASE, CONTROL DE 2 INTENTOS Y CALIFICACIÓN AUTOMÁTICA -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB_p4Ha6LhDneiqxu-HLFt9G8BRnszH1ho",
+            authDomain: "elite-matriculas.firebaseapp.com",
+            projectId: "elite-matriculas",
+            storageBucket: "elite-matriculas.firebasestorage.app",
+            messagingSenderId: "836674120343",
+            appId: "1:836674120343:web:c4ae124456a764045b97d2"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const NOMBRE_EXAMEN = "Etnoeducación, Interculturalidad e Innovación Docente";
+        const NOTA_APROBATORIA = 70;
+        const TOTAL_PREGUNTAS = 40;
+        const MAX_INTENTOS = 2;
+
+        window.verificarIntentos = async (cedula) => {
+            const docLimpio = String(cedula || '').trim();
+            const aviso = document.getElementById('avisoIntentos');
+            const btn = document.getElementById('btnEnviar');
+            if (!docLimpio || docLimpio.length < 5) {
+                aviso.innerHTML = '';
+                if (btn) btn.disabled = false;
+                return true;
+            }
+            aviso.innerHTML = '<div class="aviso-box" style="background:#f1f5f9;color:#475569;">Verificando intentos disponibles...</div>';
+            try {
+                const q = query(
+                    collection(db, "evaluaciones"),
+                    where("documento", "==", docLimpio),
+                    where("examen", "==", NOMBRE_EXAMEN)
+                );
+                const snap = await getDocs(q);
+                const usados = snap.size;
+                if (usados === 0) {
+                    aviso.innerHTML = `<div class="aviso-box aviso-ok"><i class="fas fa-check-circle"></i> Habilitado: <strong>Intento 1 de ${MAX_INTENTOS}</strong> para este diplomado.</div>`;
+                    if (btn) btn.disabled = false;
+                    return true;
+                } else if (usados < MAX_INTENTOS) {
+                    const ultimo = snap.docs[snap.docs.length - 1].data();
+                    aviso.innerHTML = `<div class="aviso-box aviso-warn"><i class="fas fa-triangle-exclamation"></i> Ya tienes 1 intento registrado (Puntaje anterior: ${ultimo.puntaje ?? 'N/A'}%). Este será tu <strong>Intento ${usados + 1} de ${MAX_INTENTOS} (último)</strong>.</div>`;
+                    if (btn) btn.disabled = false;
+                    return true;
+                } else {
+                    aviso.innerHTML = `<div class="aviso-box aviso-block"><i class="fas fa-ban"></i> Límite alcanzado: ya completaste los <strong>${MAX_INTENTOS} intentos permitidos</strong> para este diplomado.</div>`;
+                    if (btn) btn.disabled = true;
+                    return false;
+                }
+            } catch (err) {
+                console.error("Error verificando intentos:", err);
+                aviso.innerHTML = '';
+                if (btn) btn.disabled = false;
+                return true;
+            }
+        };
+
+        window.procesarYCalificar = async function() {
+            const nombre = document.getElementById('nombreEstudiante').value.trim();
+            const profesion = document.getElementById('profesionEstudiante').value.trim();
+            const documento = document.getElementById('documentoEstudiante').value.trim();
+
+            if (!nombre || !profesion || !documento) {
+                alert("Por favor complete sus datos personales (Nombre, Profesión/Área y Documento).");
+                window.scrollTo({ top: document.getElementById('contenedorForm').offsetTop - 60, behavior: 'smooth' });
+                return;
+            }
+
+            let esValido = true;
+            let primerIncompleto = null;
+            document.querySelectorAll('.error-highlight').forEach(el => el.classList.remove('error-highlight'));
+
+            document.querySelectorAll('.question-block').forEach((block) => {
+                const seleccion = block.querySelector('input[type="radio"]:checked');
+                if (!seleccion) {
+                    esValido = false;
+                    block.classList.add('error-highlight');
+                    if (!primerIncompleto) primerIncompleto = block;
+                }
+            });
+
+            if (!esValido) {
+                const tabPadre = primerIncompleto.closest('.tab-content');
+                if (tabPadre && !tabPadre.classList.contains('active')) {
+                    const tabId = tabPadre.id;
+                    const index = tabId === 'tab1' ? 0 : tabId === 'tab2' ? 1 : 2;
+                    document.querySelectorAll('.tab-btn')[index].click();
+                }
+
+                document.getElementById('alertaModal').classList.add('active');
+                setTimeout(() => {
+                    primerIncompleto.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 400);
+                return;
+            }
+
+            const permitido = await window.verificarIntentos(documento);
+            if (!permitido) {
+                alert("Ya alcanzaste el límite máximo de 2 intentos permitidos para esta evaluación.");
+                return;
+            }
+
+            document.getElementById('loadingPdf').classList.add('active');
+
+            let correctas = 0;
+            let reporte = [];
+
+            document.querySelectorAll('.question-block').forEach((block, idx) => {
+                const textoPregunta = block.querySelector('.question-text').innerText;
+                const radioSeleccionado = block.querySelector('input[type="radio"]:checked');
+                const esCorrecta = radioSeleccionado.hasAttribute('data-correct');
+
+                if (esCorrecta) correctas++;
+
+                const radioCorrecto = block.querySelector('input[type="radio"][data-correct="true"]');
+                const textoDado = radioSeleccionado.parentElement.innerText.trim();
+                const textoCorrecto = radioCorrecto ? radioCorrecto.parentElement.innerText.trim() : '';
+
+                reporte.push({
+                    numero: idx + 1,
+                    pregunta: textoPregunta,
+                    respuestaDada: textoDado,
+                    respuestaCorrecta: textoCorrecto,
+                    esCorrecta: esCorrecta
+                });
+            });
+
+            const puntaje = Math.round((correctas / TOTAL_PREGUNTAS) * 100);
+            const estado = puntaje >= NOTA_APROBATORIA ? "Aprobado" : "No Aprobado";
+
+            const payloadExamen = {
+                origen: "Examen",
+                examen: NOMBRE_EXAMEN,
+                nombre: nombre,
+                profesion: profesion,
+                documento: documento,
+                fechaRegistro: serverTimestamp(),
+                puntaje: puntaje,
+                estado: estado,
+                aciertos: correctas,
+                totalPreguntas: TOTAL_PREGUNTAS,
+                reporte: reporte
+            };
+
+            try {
+                await addDoc(collection(db, "evaluaciones"), payloadExamen);
+
+                document.getElementById('loadingPdf').classList.remove('active');
+                document.getElementById('contenedorForm').style.display = 'none';
+                document.getElementById('heroSection').style.display = 'none';
+
+                const divRes = document.getElementById('resultadoFinal');
+                const circulo = document.getElementById('iconoNota');
+                divRes.style.display = 'block';
+
+                circulo.innerText = puntaje + "%";
+                if (estado === "Aprobado") {
+                    circulo.className = "nota-circulo nota-aprobado";
+                    document.getElementById('tituloResultado').innerText = "¡Felicitaciones! Has Aprobado";
+                } else {
+                    circulo.className = "nota-circulo nota-reprobado";
+                    document.getElementById('tituloResultado').innerText = "Evaluación No Aprobada";
+                }
+
+                document.getElementById('detalleResultado').innerText = `Has obtenido ${correctas} aciertos sobre ${TOTAL_PREGUNTAS} preguntas evaluadas. La calificación mínima requerida para aprobar es ${NOTA_APROBATORIA}%.`;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                console.error("Error al guardar en Firebase:", error);
+                document.getElementById('loadingPdf').classList.remove('active');
+                alert("Hubo un inconveniente al registrar la evaluación. Por favor verifica tu conexión a internet.");
+            }
+        };
+
+        document.addEventListener('change', function(e) {
+            if(e.target.type === 'radio') {
+                e.target.closest('.question-block').classList.remove('error-highlight');
+            }
+        });
+    </script>
+</body>
+</html>
