@@ -4,10 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Examen Final: Conocimientos Académicos en Biodiversidad y Gestión Ambiental | Instituto Técnico Élite</title>
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
         body { background: #f3f5f8; color: #1f2a44; }
+
+        /* NAVBAR */
         .navbar { background: #1f3565; color: white; display: flex; justify-content: space-between; align-items: center; padding: 15px 60px; position: sticky; top: 0; z-index: 1000; }
         .logo { font-weight: 600; font-size: 18px; }
         .navbar nav { display: flex; align-items: center; }
@@ -15,65 +19,117 @@
         .navbar nav a:hover { opacity: 0.8; }
         .btn-blanco { background: white; color: #1f3565 !important; padding: 6px 14px; border-radius: 6px; font-weight: 600; }
         .menu-toggle { display: none; font-size: 26px; cursor: pointer; }
-        .hero { height: 170px; background: linear-gradient(rgba(6,95,70,0.90), rgba(5,150,105,0.84)), url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80"); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 0 20px; }
-        .hero h1 { font-size: 24px; max-width: 900px; }
-        .hero p { font-size: 14px; opacity: 0.92; margin-top: 6px; }
-        .contenedor { padding: 40px 20px; max-width: 940px; margin: auto; }
-        .form-evaluacion { background: white; padding: 38px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
-        .section-title { color: #065f46; border-bottom: 2px solid #d1fae5; padding-bottom: 10px; margin-bottom: 22px; margin-top: 10px; font-size: 19px; }
-        .mod-divider { background: #ecfdf5; color: #065f46; border-left: 5px solid #059669; padding: 11px 16px; border-radius: 8px; font-weight: 700; font-size: 14.5px; margin: 26px 0 16px 0; }
-        .form-group { margin-bottom: 18px; }
-        label.field-label { display: block; font-weight: bold; color: #333; margin-bottom: 6px; font-size: 14px; }
-        input[type="text"], input[type="date"] { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; }
-        input[type="text"]:focus, input[type="date"]:focus { border-color: #059669; outline: none; box-shadow: 0 0 0 3px rgba(5,150,105,0.15); }
+
+        /* PORTADA */
+        .hero { height: 180px; background: linear-gradient(rgba(31,53,101,0.85),rgba(42,82,152,0.85)), url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80"); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 0 20px; }
+        .hero h1 { font-size: 26px; max-width: 900px; }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor { padding: 40px 20px; max-width: 950px; margin: auto; }
+        .form-evaluacion { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+
+        /* PESTAÑAS (TABS) */
+        .tab-buttons { display: flex; border-bottom: 2px solid #e0e6ed; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn { background: none; border: none; padding: 15px 20px; font-size: 15px; font-weight: 600; color: #666; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s; flex-grow: 1; text-align: center; }
+        .tab-btn:hover { color: #1f3565; background: #f8fafc; }
+        .tab-btn.active { color: #1f3565; border-bottom: 3px solid #1f3565; background: #f0f4f8; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ESTILOS DE CAMPOS Y PREGUNTAS */
+        .section-title { color: #1f3565; border-bottom: 2px solid #e0e6ed; padding-bottom: 10px; margin-bottom: 25px; margin-top: 20px; font-size: 20px; }
+        .form-group { margin-bottom: 20px; transition: all 0.3s; }
+        label.field-label { display: block; font-weight: bold; color: #333; margin-bottom: 8px; font-size: 14.5px; }
+        input[type="text"], input[type="date"] { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; transition: border-color 0.3s, box-shadow 0.3s; }
+        input[type="text"]:focus, input[type="date"]:focus { border-color: #1f3565; outline: none; box-shadow: 0 0 0 3px rgba(31,53,101,0.1); }
+
+        .question-block { background: #f9fafb; padding: 20px; border-radius: 8px; margin-bottom: 25px; border-left: 4px solid #1f3565; transition: all 0.3s; }
+        .question-text { font-weight: 600; margin-bottom: 15px; color: #1f2a44; font-size: 15.5px; line-height: 1.45; }
+        .options-group label { display: flex; align-items: flex-start; padding: 12px 14px; background: white; border: 1px solid #e0e6ed; border-radius: 6px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; font-size: 14.5px; line-height: 1.4; color: #334155; }
+        .options-group label:hover { border-color: #1f3565; background: #f0f4f8; }
+        .options-group input[type="radio"] { margin-right: 12px; margin-top: 3px; width: 18px; height: 18px; accent-color: #1f3565; flex-shrink: 0; }
+
+        /* AVISO INTENTOS */
         #avisoIntentos { margin-bottom: 18px; }
         .aviso-box { padding: 11px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
         .aviso-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
         .aviso-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
         .aviso-block { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
-        .pregunta-card { background: #f9fafb; padding: 18px; border-radius: 8px; margin-bottom: 18px; border-left: 4px solid #059669; transition: all 0.3s; }
-        .error-highlight { border-left: 4px solid #dc3545 !important; background-color: #fff8f8 !important; }
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: opacity 0.3s; }
-        .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal-box { background: white; padding: 28px; border-radius: 12px; text-align: center; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
-        .btn-cerrar-modal { background: #059669; color: white; border: none; padding: 10px 24px; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 15px; }
-        .pregunta-texto { font-weight: 600; margin-bottom: 12px; color: #1f2a44; font-size: 15px; line-height: 1.45; }
-        .opcion { display: flex; align-items: flex-start; padding: 10px 12px; background: white; border: 1px solid #e0e6ed; border-radius: 6px; margin-bottom: 7px; cursor: pointer; transition: all 0.2s; font-size: 14px; line-height: 1.4; color: #334155; }
-        .opcion:hover { border-color: #059669; background: #ecfdf5; }
-        .opcion input[type="radio"] { margin-right: 10px; margin-top: 3px; width: 17px; height: 17px; accent-color: #059669; flex-shrink: 0; }
-        .action-buttons { display: flex; justify-content: flex-end; margin-top: 28px; border-top: 2px solid #e0e6ed; padding-top: 22px; }
-        .btn-submit { background: #059669; color: white; padding: 14px 36px; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.3s; }
-        .btn-submit:hover:not(:disabled) { background: #065f46; }
-        .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        /* VALIDACIÓN VISUAL */
+        .error-highlight { border-color: #dc3545 !important; box-shadow: 0 0 5px rgba(220, 53, 69, 0.4); }
+        .question-block.error-highlight { border-left: 4px solid #dc3545; background-color: #fff8f8; }
+
+        /* BOTONES */
+        .action-buttons { display: flex; justify-content: space-between; margin-top: 30px; border-top: 2px solid #e0e6ed; padding-top: 25px; }
+        .btn-nav { background: #e2e8f0; color: #1f2a44; padding: 12px 25px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .btn-nav:hover { background: #cbd5e1; }
+        .btn-enviar { background: #1f3565; color: white; padding: 15px 40px; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.3s; }
+        .btn-enviar:hover:not(:disabled) { background: #152446; box-shadow: 0 4px 10px rgba(31,53,101,0.3); }
+        .btn-enviar:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        /* WHATSAPP */
         .whatsapp { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; }
-        #resultadoBox { display: none; text-align: center; padding: 38px 28px; border-radius: 16px; max-width: 620px; margin: 20px auto; box-shadow: 0 15px 35px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; background: white; }
-        #resultadoBox.aprobado { border-top: 6px solid #10b981; color: #065f46; }
-        #resultadoBox.reprobado { border-top: 6px solid #ef4444; color: #991b1b; }
-        .score-big { font-size: 46px; font-weight: 900; margin: 10px 0; }
+
+        /* MODALES */
+        .modal-overlay, .loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: opacity 0.3s; }
+        .modal-overlay { background: rgba(0,0,0,0.6); }
+        .loading-overlay { background: rgba(255,255,255,0.95); flex-direction: column; z-index: 3000; }
+        .modal-overlay.active, .loading-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box { background: white; padding: 30px; border-radius: 12px; text-align: center; max-width: 420px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: translateY(-20px); transition: transform 0.3s; }
+        .modal-overlay.active .modal-box { transform: translateY(0); }
+        .modal-icon { font-size: 50px; color: #dc3545; margin-bottom: 15px; }
+        .modal-title { color: #1f3565; font-size: 22px; margin-bottom: 10px; }
+        .modal-text { color: #555; font-size: 15px; margin-bottom: 20px; }
+        .btn-cerrar-modal { background: #1f3565; color: white; border: none; padding: 10px 25px; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #1f3565; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin-bottom: 15px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* RESULTADO FINAL */
+        #resultadoFinal { display: none; text-align: center; padding: 20px 0; }
+        .resultado-card { background: white; max-width: 650px; margin: auto; padding: 40px 30px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .nota-circulo { width: 130px; height: 130px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 800; color: white; margin: 0 auto 20px auto; }
+        .nota-aprobado { background: #10b981; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35); }
+        .nota-reprobado { background: #ef4444; box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35); }
+
+        /* RESPONSIVE */
         @media(max-width: 900px) {
             .navbar { padding: 15px 25px; }
             .menu-toggle { display: block; }
             .navbar nav { position: absolute; top: 65px; left: 0; width: 100%; background: #1f3565; flex-direction: column; display: none; }
-            .navbar nav a { margin: 14px 0; }
+            .navbar nav a { margin: 15px 0; }
             .navbar nav.active { display: flex; }
-            .btn-submit { width: 100%; justify-content: center; }
-            .form-evaluacion { padding: 22px 18px; }
+            .action-buttons { flex-direction: column; gap: 15px; }
+            .btn-nav, .btn-enviar { width: 100%; justify-content: center; }
+            .hero h1 { font-size: 20px; }
+            .tab-btn { padding: 10px; font-size: 14px; width: 100%; border-bottom: 1px solid #e0e6ed; }
+            .tab-btn.active { border-bottom: 1px solid #1f3565; border-left: 4px solid #1f3565; }
         }
     </style>
 </head>
 <body>
+
     <div class="modal-overlay" id="alertaModal">
         <div class="modal-box">
-            <i class="fas fa-exclamation-circle" style="font-size:48px; color:#dc3545; margin-bottom:12px;"></i>
-            <h3 style="color:#1f3565;">Preguntas Pendientes</h3>
-            <p style="color:#555; font-size:14.5px; margin-top:8px;">Hemos marcado en rojo las preguntas sin responder.</p>
-            <button class="btn-cerrar-modal" onclick="document.getElementById('alertaModal').classList.remove('active')">Entendido</button>
+            <i class="fas fa-exclamation-circle modal-icon"></i>
+            <h3 class="modal-title">Preguntas Pendientes</h3>
+            <p class="modal-text">Hemos marcado en rojo las preguntas sin responder y nos desplazamos a la sección correspondiente.</p>
+            <button class="btn-cerrar-modal" onclick="cerrarModal()">Entendido</button>
         </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingPdf">
+        <div class="spinner"></div>
+        <h3 style="color:#1f3565;">Procesando y Calificando Evaluación...</h3>
+        <p style="color:#666;">Guardando registro institucional en tiempo real.</p>
     </div>
 
     <header class="navbar">
         <div class="logo">Instituto Técnico Élite</div>
-        <div class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('active')"><i class="fas fa-bars"></i></div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
         <nav id="menu">
             <a href="inicio.html">Inicio</a>
             <a href="oferta-academica.html">Oferta Académica</a>
@@ -86,48 +142,566 @@
     </header>
 
     <section class="hero" id="heroSection">
-        <div>
-            <h1>Examen Final: Biodiversidad y Gestión Ambiental</h1>
-            <p>Programa de Conocimientos Académicos • 180 Horas • 40 Preguntas</p>
-        </div>
+        <h1>Evaluación Final: Conocimientos Académicos en Biodiversidad y Gestión Ambiental</h1>
     </section>
 
     <section class="contenedor">
         <div class="form-evaluacion" id="contenedorForm">
-            <form id="formExamen" novalidate>
-                <h2 class="section-title"><i class="fas fa-user-graduate"></i> Datos del Estudiante (Máximo 2 intentos)</h2>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-bottom:10px;">
-                    <div class="form-group">
-                        <label class="field-label" for="documento">Número de Documento (C.C. / T.I.):</label>
-                        <input type="text" id="documento" required placeholder="Ej: 1022960206" onblur="verificarIntentos(this.value)">
+            <form id="evaluacionForm" novalidate>
+                
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-user-graduate"></i> Datos del Estudiante / Profesional</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px;">
+                        <div class="form-group">
+                            <label class="field-label">Nombre del estudiante:</label>
+                            <input type="text" id="nombreEstudiante" required placeholder="Nombres y Apellidos">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Profesión / Área:</label>
+                            <input type="text" id="profesionEstudiante" value="Biodiversidad y Gestión Ambiental" required placeholder="Su profesión o área">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Documento de identidad:</label>
+                            <input type="text" id="documentoEstudiante" required placeholder="Ej. 1000123456" onblur="verificarIntentos(this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Fecha:</label>
+                            <input type="date" id="fechaActual" required>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label class="field-label" for="nombre">Nombre Completo:</label>
-                        <input type="text" id="nombre" required placeholder="Nombres y Apellidos">
+                    <div id="avisoIntentos"></div>
+                </div>
+
+                <!-- CONTROLES DE PESTAÑAS -->
+                <div class="tab-buttons" id="tabControls">
+                    <button type="button" class="tab-btn active" onclick="openTab(event, 'tab1')">1. Normativa, Biodiversidad y SGA (1-16)</button>
+                    <button type="button" class="tab-btn" onclick="openTab(event, 'tab2')">2. Gestión Ambiental, Residuos y Clima (17-32)</button>
+                    <button type="button" class="tab-btn" onclick="openTab(event, 'tab3')">3. Educación Ambiental y Casos Prácticos (33-40)</button>
+                </div>
+
+                <!-- PESTAÑA 1 -->
+                <div id="tab1" class="tab-content active">
+                    <h2 class="section-title"><i class="fas fa-leaf"></i> Módulos 1, 2 y 3: Biodiversidad, Áreas Protegidas y Sistemas de Gestión Ambiental</h2>
+
+                    <!-- P1 -->
+                    <div class="question-block">
+                        <div class="question-text">1. De acuerdo con el Convenio sobre la Diversidad Biológica (CDB) y la Política Nacional para la Gestión Integral de la Biodiversidad, los tres niveles fundamentales en los que se manifiesta la biodiversidad son:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P1" value="A"> A) Diversidad climática, diversidad mineral y diversidad industrial.</label>
+                            <label><input type="radio" name="P1" value="B" data-correct="true"> B) Diversidad genética, diversidad de especies y diversidad de ecosistemas.</label>
+                            <label><input type="radio" name="P1" value="C"> C) Diversidad urbana, diversidad comercial y diversidad tecnológica.</label>
+                            <label><input type="radio" name="P1" value="D"> D) Diversidad agrícola, diversidad portuaria y diversidad energética.</label>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label class="field-label" for="profesion">Programa / Área:</label>
-                        <input type="text" id="profesion" value="Biodiversidad y Gestión Ambiental" required>
+
+                    <!-- P2 -->
+                    <div class="question-block">
+                        <div class="question-text">2. ¿Qué son los &#x27;servicios ecosistémicos&#x27; y cómo se clasifican generalmente?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P2" value="A"> A) Son impuestos exclusivos que cobran las empresas de aseo por recolectar residuos.</label>
+                            <label><input type="radio" name="P2" value="B" data-correct="true"> B) Son los beneficios que los seres humanos obtienen de los ecosistemas, clasificados en provisión, regulación, soporte y culturales.</label>
+                            <label><input type="radio" name="P2" value="C"> C) Son permisos de construcción otorgados únicamente en zonas urbanas.</label>
+                            <label><input type="radio" name="P2" value="D"> D) Son herramientas de software para diseñar planos arquitectónicos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P3 -->
+                    <div class="question-block">
+                        <div class="question-text">3. La Constitución Política de Colombia de 1991 es llamada la &#x27;Constitución Ecológica&#x27; porque en artículos como el 79 y el 80 consagra que:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P3" value="A"> A) El medio ambiente puede explotarse libremente sin límites ni control estatal.</label>
+                            <label><input type="radio" name="P3" value="B" data-correct="true"> B) Todas las personas tienen derecho a gozar de un ambiente sano y el Estado debe planificar el manejo y aprovechamiento de los recursos naturales para garantizar su desarrollo sostenible.</label>
+                            <label><input type="radio" name="P3" value="C"> C) La protección ambiental solo aplica en los departamentos costeros del país.</label>
+                            <label><input type="radio" name="P3" value="D"> D) Los recursos naturales pertenecen exclusivamente a corporaciones extranjeras.</label>
+                        </div>
+                    </div>
+
+                    <!-- P4 -->
+                    <div class="question-block">
+                        <div class="question-text">4. La Ley 99 de 1993 creó el Ministerio del Medio Ambiente (hoy Ministerio de Ambiente y Desarrollo Sostenible) y organizó el Sistema Nacional Ambiental (SINA) para:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P4" value="A"> A) Reemplazar el Código Nacional de Tránsito en municipios rurales.</label>
+                            <label><input type="radio" name="P4" value="B" data-correct="true"> B) Orientar, coordinar y ejecutar la política ambiental nacional mediante normas, autoridades regionales (CAR) e institutos de investigación.</label>
+                            <label><input type="radio" name="P4" value="C"> C) Centralizar únicamente la recaudación de impuestos prediales urbanos.</label>
+                            <label><input type="radio" name="P4" value="D"> D) Privatizar los parques nacionales y reservas forestales del Estado.</label>
+                        </div>
+                    </div>
+
+                    <!-- P5 -->
+                    <div class="question-block">
+                        <div class="question-text">5. ¿Cuál es la función principal del Decreto Único Reglamentario 1076 de 2015 en el sector ambiental colombiano?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P5" value="A" data-correct="true"> A) Compilar y racionalizar la normativa reglamentaria vigente del sector ambiente y desarrollo sostenible en un solo cuerpo normativo.</label>
+                            <label><input type="radio" name="P5" value="B"> B) Regular los horarios escolares de la educación básica primaria.</label>
+                            <label><input type="radio" name="P5" value="C"> C) Establecer el valor del salario mínimo mensual legal vigente.</label>
+                            <label><input type="radio" name="P5" value="D"> D) Prohibir todas las actividades agropecuarias en territorio colombiano.</label>
+                        </div>
+                    </div>
+
+                    <!-- P6 -->
+                    <div class="question-block">
+                        <div class="question-text">6. El principio de &#x27;Precaución&#x27; en la gestión ambiental (consagrado en la Ley 99 de 1993) establece que:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P6" value="A"> A) Solo se puede actuar contra un daño ambiental cuando ya sea irreversible y esté demostrado al 100 %.</label>
+                            <label><input type="radio" name="P6" value="B" data-correct="true"> B) Cuando exista peligro de daño grave e irreversible, la falta de certeza científica absoluta no deberá utilizarse como razón para postergar la adopción de medidas eficaces para impedir la degradación del medio ambiente.</label>
+                            <label><input type="radio" name="P6" value="C"> C) Se debe esperar a que la comunidad internacional imponga una multa antes de proteger un río.</label>
+                            <label><input type="radio" name="P6" value="D"> D) Las empresas pueden verter sustancias tóxicas si prometen limpiarlas en diez años.</label>
+                        </div>
+                    </div>
+
+                    <!-- P7 -->
+                    <div class="question-block">
+                        <div class="question-text">7. ¿Qué derechos fundamentales ambientales promueve el Acuerdo de Escazú en América Latina y el Caribe?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P7" value="A" data-correct="true"> A) Acceso a la información ambiental, participación pública en la toma de decisiones y acceso a la justicia en asuntos ambientales, además de la protección a defensores del ambiente.</label>
+                            <label><input type="radio" name="P7" value="B"> B) Exención de impuestos para industrias extractivas y mineras.</label>
+                            <label><input type="radio" name="P7" value="C"> C) Restricción total de la participación ciudadana en audiencias públicas.</label>
+                            <label><input type="radio" name="P7" value="D"> D) Venta libre de especies silvestres amenazadas.</label>
+                        </div>
+                    </div>
+
+                    <!-- P8 -->
+                    <div class="question-block">
+                        <div class="question-text">8. En Colombia, ¿qué es el Sistema Nacional de Áreas Protegidas (SINAP)?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P8" value="A"> A) Una red de centros comerciales ecológicos en las capitales de departamento.</label>
+                            <label><input type="radio" name="P8" value="B" data-correct="true"> B) El conjunto de áreas protegidas públicas y privadas, actores sociales y estrategias que contribuyen a la conservación de la biodiversidad del país.</label>
+                            <label><input type="radio" name="P8" value="C"> C) Un programa temporal de turismo de lujo en playas privadas.</label>
+                            <label><input type="radio" name="P8" value="D"> D) Un inventario exclusivo de carreteras nacionales.</label>
+                        </div>
+                    </div>
+
+                    <!-- P9 -->
+                    <div class="question-block">
+                        <div class="question-text">9. ¿Cuál es la importancia ecológica estratégica de los humedales y ciénagas (como la Ciénaga Grande de Lorica en el río Sinú)?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P9" value="A"> A) Son terrenos improductivos que deben rellenarse para construir urbanizaciones.</label>
+                            <label><input type="radio" name="P9" value="B" data-correct="true"> B) Actúan como reguladores hídricos frente a inundaciones, depuran el agua, almacenan carbono y son refugio vital de biodiversidad y aves migratorias.</label>
+                            <label><input type="radio" name="P9" value="C"> C) Solo sirven como depósitos de residuos de construcción.</label>
+                            <label><input type="radio" name="P9" value="D"> D) Impiden el ciclo natural del agua en la región.</label>
+                        </div>
+                    </div>
+
+                    <!-- P10 -->
+                    <div class="question-block">
+                        <div class="question-text">10. En ecología de la conservación, una &#x27;especie endémica&#x27; es aquella que:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P10" value="A"> A) Fue traída recientemente de otro continente y se reproduce sin control.</label>
+                            <label><input type="radio" name="P10" value="B" data-correct="true"> B) Habita de manera natural y exclusiva en un territorio o región geográfica específica.</label>
+                            <label><input type="radio" name="P10" value="C"> C) Solo existe en zoológicos o jardines botánicos cerrados.</label>
+                            <label><input type="radio" name="P10" value="D"> D) No cumple ninguna función dentro de la cadena trófica.</label>
+                        </div>
+                    </div>
+
+                    <!-- P11 -->
+                    <div class="question-block">
+                        <div class="question-text">11. ¿Por qué las &#x27;especies exóticas invasoras&#x27; representan una de las principales amenazas para la biodiversidad global?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P11" value="A"> A) Porque siempre aumentan la población de las especies nativas.</label>
+                            <label><input type="radio" name="P11" value="B" data-correct="true"> B) Porque al introducirse fuera de su hábitat natural compiten agresivamente, depredan o transmiten enfermedades a las especies nativas, alterando el equilibrio del ecosistema.</label>
+                            <label><input type="radio" name="P11" value="C"> C) Porque reducen la temperatura global de los océanos.</label>
+                            <label><input type="radio" name="P11" value="D"> D) Porque solo crecen en laboratorios controlados.</label>
+                        </div>
+                    </div>
+
+                    <!-- P12 -->
+                    <div class="question-block">
+                        <div class="question-text">12. ¿Qué diferencia principal existe entre &#x27;Restauración Ecológica&#x27; y &#x27;Rehabilitación&#x27; de un ecosistema degradado?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P12" value="A" data-correct="true"> A) La restauración busca restablecer la estructura, función y composición original del ecosistema; la rehabilitación recupera algunos servicios ecosistémicos y productividad sin volver necesariamente al estado original exacto.</label>
+                            <label><input type="radio" name="P12" value="B"> B) Ambas consisten en pavimentar el área afectada para evitar erosión.</label>
+                            <label><input type="radio" name="P12" value="C"> C) La rehabilitación prohíbe sembrar árboles nativos.</label>
+                            <label><input type="radio" name="P12" value="D"> D) No existe ninguna diferencia técnica ni conceptual.</label>
+                        </div>
+                    </div>
+
+                    <!-- P13 -->
+                    <div class="question-block">
+                        <div class="question-text">13. Los bosques de manglar en las zonas costeras cumplen un papel esencial en la conservación porque:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P13" value="A"> A) Aumentan la erosión costera y contaminan los esteros.</label>
+                            <label><input type="radio" name="P13" value="B" data-correct="true"> B) Protegen la línea de costa contra tormentas y erosión, actúan como guardería de especies marinas y capturan grandes cantidades de &#x27;carbono azul&#x27;.</label>
+                            <label><input type="radio" name="P13" value="C"> C) Deben talarse completamente para ampliar muelles comerciales.</label>
+                            <label><input type="radio" name="P13" value="D"> D) No toleran la salinidad del agua de mar.</label>
+                        </div>
+                    </div>
+
+                    <!-- P14 -->
+                    <div class="question-block">
+                        <div class="question-text">14. ¿Para qué se utilizan los &#x27;Libros Rojos&#x27; de flora y fauna en Colombia?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P14" value="A"> A) Para registrar el presupuesto anual de las alcaldías.</label>
+                            <label><input type="radio" name="P14" value="B" data-correct="true"> B) Para clasificar y documentar el estado de amenaza y riesgo de extinción de las especies nativas, orientando prioridades de conservación.</label>
+                            <label><input type="radio" name="P14" value="C"> C) Para publicar recetas de gastronomía típica regional.</label>
+                            <label><input type="radio" name="P14" value="D"> D) Para listar empresas privadas del sector turístico.</label>
+                        </div>
+                    </div>
+
+                    <!-- P15 -->
+                    <div class="question-block">
+                        <div class="question-text">15. La norma internacional ISO 14001:2015 establece los requisitos para implementar un:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P15" value="A" data-correct="true"> A) Sistema de Gestión Ambiental (SGA) basado en la mejora continua.</label>
+                            <label><input type="radio" name="P15" value="B"> B) Sistema de contabilidad tributaria para empresas comerciales.</label>
+                            <label><input type="radio" name="P15" value="C"> C) Protocolo de atención médica de urgencias.</label>
+                            <label><input type="radio" name="P15" value="D"> D) Manual exclusivo de mantenimiento de vehículos pesados.</label>
+                        </div>
+                    </div>
+
+                    <!-- P16 -->
+                    <div class="question-block">
+                        <div class="question-text">16. El ciclo PHVA en un Sistema de Gestión Ambiental (ISO 14001) corresponde a las cuatro fases de:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P16" value="A"> A) Prohibir, Hallar, Vigilar y Archivar.</label>
+                            <label><input type="radio" name="P16" value="B" data-correct="true"> B) Planificar, Hacer, Verificar y Actuar.</label>
+                            <label><input type="radio" name="P16" value="C"> C) Producir, Habitar, Vender y Ahorrar.</label>
+                            <label><input type="radio" name="P16" value="D"> D) Pesar, Homogeneizar, Validar y Anular.</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <div></div>
+                        <button type="button" class="btn-nav" onclick="irA('tab2')">Siguiente: Gestión Ambiental y Clima <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </div>
-                <div id="avisoIntentos"></div>
 
-                <h2 class="section-title"><i class="fas fa-leaf"></i> Evaluación Final Integradora (1-40)</h2>
-                <div id="contenedorPreguntas"></div>
+                <!-- PESTAÑA 2 -->
+                <div id="tab2" class="tab-content">
+                    <h2 class="section-title"><i class="fas fa-recycle"></i> Módulos 3, 4 y 5: SGA, Residuos, Recurso Hídrico y Cambio Climático</h2>
 
-                <div class="action-buttons">
-                    <button type="submit" class="btn-submit" id="btnEnviar">
-                        <i class="fas fa-paper-plane"></i> Enviar Evaluación
-                    </button>
+                    <!-- P17 -->
+                    <div class="question-block">
+                        <div class="question-text">17. En gestión ambiental empresarial, ¿cuál es la diferencia entre un &#x27;aspecto ambiental&#x27; y un &#x27;impacto ambiental&#x27;?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P17" value="A"> A) Son términos idénticos sin diferencia práctica.</label>
+                            <label><input type="radio" name="P17" value="B" data-correct="true"> B) El aspecto es la causa (elemento de una actividad que interactúa con el ambiente, ej. vertimiento de agua residual) y el impacto es el efecto o cambio generado (ej. contaminación del río).</label>
+                            <label><input type="radio" name="P17" value="C"> C) El impacto siempre es positivo y el aspecto siempre es negativo.</label>
+                            <label><input type="radio" name="P17" value="D"> D) El aspecto solo existe en oficinas y el impacto solo en bosques.</label>
+                        </div>
+                    </div>
+
+                    <!-- P18 -->
+                    <div class="question-block">
+                        <div class="question-text">18. ¿Qué es una Licencia Ambiental según el Decreto 1076 de 2015 en Colombia?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P18" value="A"> A) Un carné de afiliación a una organización ecológica juvenil.</label>
+                            <label><input type="radio" name="P18" value="B" data-correct="true"> B) La autorización que otorga la autoridad ambiental competente (ANLA o CAR) para ejecutar un proyecto, obra o actividad que pueda producir deterioro grave a los recursos naturales o modificaciones considerables al paisaje.</label>
+                            <label><input type="radio" name="P18" value="C"> C) Un permiso verbal del dueño del predio vecino.</label>
+                            <label><input type="radio" name="P18" value="D"> D) Un recibo de pago de energía eléctrica.</label>
+                        </div>
+                    </div>
+
+                    <!-- P19 -->
+                    <div class="question-block">
+                        <div class="question-text">19. ¿Cuál es la función principal de un Plan de Manejo Ambiental (PMA)?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P19" value="A"> A) Justificar legalmente la tala indiscriminada sin medidas de compensación.</label>
+                            <label><input type="radio" name="P19" value="B" data-correct="true"> B) Establecer de manera detallada las acciones y fichas de manejo orientadas a prevenir, mitigar, corregir o compensar los impactos ambientales de un proyecto.</label>
+                            <label><input type="radio" name="P19" value="C"> C) Reemplazar el reglamento interno de trabajo en recursos humanos.</label>
+                            <label><input type="radio" name="P19" value="D"> D) Registrar únicamente la asistencia diaria de los operarios.</label>
+                        </div>
+                    </div>
+
+                    <!-- P20 -->
+                    <div class="question-block">
+                        <div class="question-text">20. En Colombia, ¿cuál es la diferencia de competencia entre la ANLA y las Corporaciones Autónomas Regionales (CAR)?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P20" value="A" data-correct="true"> A) La ANLA evalúa y hace seguimiento a proyectos de gran escala o interés nacional; las CAR son las máximas autoridades ambientales en su jurisdicción regional.</label>
+                            <label><input type="radio" name="P20" value="B"> B) Las CAR solo funcionan fuera de Colombia.</label>
+                            <label><input type="radio" name="P20" value="C"> C) La ANLA únicamente recoge basuras en los parques municipales.</label>
+                            <label><input type="radio" name="P20" value="D"> D) No existe ninguna diferencia de competencia.</label>
+                        </div>
+                    </div>
+
+                    <!-- P21 -->
+                    <div class="question-block">
+                        <div class="question-text">21. ¿Para qué sirve una &#x27;auditoría ambiental interna&#x27; dentro de una organización?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P21" value="A"> A) Para sancionar económicamente a los empleados sin revisar procesos.</label>
+                            <label><input type="radio" name="P21" value="B" data-correct="true"> B) Para evaluar de forma objetiva y sistemática si el SGA cumple con la normativa, los requisitos internos y la política ambiental, identificando no conformidades y oportunidades de mejora.</label>
+                            <label><input type="radio" name="P21" value="C"> C) Para ocultar derrames o fallas ante las autoridades ambientales.</label>
+                            <label><input type="radio" name="P21" value="D"> D) Para eliminar el registro de consumo de agua y energía.</label>
+                        </div>
+                    </div>
+
+                    <!-- P22 -->
+                    <div class="question-block">
+                        <div class="question-text">22. Según el código de colores unificado para la separación en la fuente en Colombia (Resolución 2184 de 2019), ¿qué tipo de residuos deben depositarse en cada bolsa?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P22" value="A"> A) Blanca: orgánicos; Verde: plásticos; Negra: vidrio.</label>
+                            <label><input type="radio" name="P22" value="B" data-correct="true"> B) Blanca: aprovechables (plástico, vidrio, papel, cartón, metal); Verde: orgánicos aprovechables (restos de comida, desechos agrícolas); Negra: no aprovechables.</label>
+                            <label><input type="radio" name="P22" value="C"> C) Blanca: peligrosos; Verde: metal; Negra: orgánicos.</label>
+                            <label><input type="radio" name="P22" value="D"> D) Todas las bolsas se utilizan para mezclar los mismos residuos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P23 -->
+                    <div class="question-block">
+                        <div class="question-text">23. ¿En qué se diferencia el modelo de &#x27;Economía Circular&#x27; del modelo tradicional de &#x27;Economía Lineal&#x27;?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P23" value="A" data-correct="true"> A) La economía lineal produce, usa y desecha; la economía circular busca mantener productos, materiales y recursos en uso el mayor tiempo posible reduciendo residuos y regenerando sistemas naturales.</label>
+                            <label><input type="radio" name="P23" value="B"> B) La economía circular prohíbe reutilizar envases o reciclar materiales.</label>
+                            <label><input type="radio" name="P23" value="C"> C) La economía lineal exige compostar todos los residuos orgánicos.</label>
+                            <label><input type="radio" name="P23" value="D"> D) No existe ninguna diferencia entre ambos modelos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P24 -->
+                    <div class="question-block">
+                        <div class="question-text">24. ¿Qué son los Residuos Peligrosos (RESPEL) y cómo deben gestionarse?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P24" value="A"> A) Son residuos que pueden arrojarse con la basura doméstica común.</label>
+                            <label><input type="radio" name="P24" value="B" data-correct="true"> B) Son residuos con características corrosivas, reactivas, explosivas, tóxicas, inflamables, infecciosas o radiactivas, que deben segregarse, etiquetarse, almacenarse de forma segura y entregarse a gestores autorizados.</label>
+                            <label><input type="radio" name="P24" value="C"> C) Son únicamente cáscaras de frutas y restos de poda.</label>
+                            <label><input type="radio" name="P24" value="D"> D) Son residuos que se eliminan quemándolos a cielo abierto.</label>
+                        </div>
+                    </div>
+
+                    <!-- P25 -->
+                    <div class="question-block">
+                        <div class="question-text">25. ¿Qué obligación establece la Ley 373 de 1997 para los usuarios y entidades encargadas del servicio de agua en Colombia?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P25" value="A"> A) Desperdiciar agua potable para mantener alta la presión de la tubería.</label>
+                            <label><input type="radio" name="P25" value="B" data-correct="true"> B) Elaborar y ejecutar un Programa para el Uso Eficiente y Ahorro del Agua (PUEAA) que reduzca pérdidas, promueva el reúso y proteja las fuentes hídricas.</label>
+                            <label><input type="radio" name="P25" value="C"> C) Eliminar los medidores de consumo hídrico en viviendas y empresas.</label>
+                            <label><input type="radio" name="P25" value="D"> D) Autorizar vertimientos sin tratamiento en ríos y quebradas.</label>
+                        </div>
+                    </div>
+
+                    <!-- P26 -->
+                    <div class="question-block">
+                        <div class="question-text">26. Un &#x27;vertimiento&#x27; hacia un cuerpo de agua superficial o al sistema de alcantarillado requiere:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P26" value="A"> A) Ningún control si se realiza durante la noche.</label>
+                            <label><input type="radio" name="P26" value="B" data-correct="true"> B) Cumplir los límites máximos permisibles de contaminantes y contar con permiso o autorización ambiental según la normativa vigente (Decreto 1076 de 2015 y Resolución 0631 de 2015).</label>
+                            <label><input type="radio" name="P26" value="C"> C) Aumentar la temperatura del agua con aceites usados.</label>
+                            <label><input type="radio" name="P26" value="D"> D) Solo una firma del vigilante de la empresa.</label>
+                        </div>
+                    </div>
+
+                    <!-- P27 -->
+                    <div class="question-block">
+                        <div class="question-text">27. La jerarquía de gestión integral de residuos sólidos (PGIRS) establece como primera y más deseable prioridad:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P27" value="A"> A) La disposición final en relleno sanitario.</label>
+                            <label><input type="radio" name="P27" value="B"> B) La incineración sin aprovechamiento energético.</label>
+                            <label><input type="radio" name="P27" value="C" data-correct="true"> C) La prevención y minimización en la generación de residuos desde la fuente.</label>
+                            <label><input type="radio" name="P27" value="D"> D) El arrojo en botaderos a cielo abierto.</label>
+                        </div>
+                    </div>
+
+                    <!-- P28 -->
+                    <div class="question-block">
+                        <div class="question-text">28. La &#x27;huella hídrica&#x27; de un producto o actividad mide:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P28" value="A"> A) Únicamente el agua que una persona bebe en un día.</label>
+                            <label><input type="radio" name="P28" value="B" data-correct="true"> B) El volumen total de agua dulce utilizada directa e indirectamente a lo largo de toda la cadena de producción y consumo.</label>
+                            <label><input type="radio" name="P28" value="C"> C) La profundidad del mar frente a las costas de un país.</label>
+                            <label><input type="radio" name="P28" value="D"> D) La cantidad de botellas plásticas producidas en una fábrica.</label>
+                        </div>
+                    </div>
+
+                    <!-- P29 -->
+                    <div class="question-block">
+                        <div class="question-text">29. ¿Cuál es la diferencia fundamental entre &#x27;mitigación&#x27; y &#x27;adaptación&#x27; frente al cambio climático?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P29" value="A" data-correct="true"> A) Mitigación busca reducir o capturar emisiones de Gases de Efecto Invernadero (GEI); adaptación busca ajustar sistemas humanos y naturales para reducir la vulnerabilidad frente a los efectos ya presentes o esperados del clima.</label>
+                            <label><input type="radio" name="P29" value="B"> B) Ambas consisten en aumentar el uso de combustibles fósiles.</label>
+                            <label><input type="radio" name="P29" value="C"> C) Adaptación significa ignorar los fenómenos extremos del clima.</label>
+                            <label><input type="radio" name="P29" value="D"> D) Mitigación solo aplica a erupciones volcánicas.</label>
+                        </div>
+                    </div>
+
+                    <!-- P30 -->
+                    <div class="question-block">
+                        <div class="question-text">30. La Ley 2169 de 2021 (Ley de Acción Climática de Colombia) establece metas nacionales de largo plazo, entre ellas:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P30" value="A"> A) Duplicar la deforestación antes del año 2030.</label>
+                            <label><input type="radio" name="P30" value="B" data-correct="true"> B) Alcanzar la carbono neutralidad al año 2050 y reducir en un 51 % las emisiones de gases de efecto invernadero proyectadas para 2030.</label>
+                            <label><input type="radio" name="P30" value="C"> C) Prohibir las energías solar y eólica en todo el territorio nacional.</label>
+                            <label><input type="radio" name="P30" value="D"> D) Eliminar los compromisos del Acuerdo de París.</label>
+                        </div>
+                    </div>
+
+                    <!-- P31 -->
+                    <div class="question-block">
+                        <div class="question-text">31. ¿Qué es la &#x27;huella de carbono&#x27; de una organización o persona?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P31" value="A"> A) La marca física que dejan las llantas de un automóvil sobre el asfalto.</label>
+                            <label><input type="radio" name="P31" value="B" data-correct="true"> B) La medición total de las emisiones de Gases de Efecto Invernadero (GEI), expresada en toneladas de CO2 equivalente, producidas directa o indirectamente por sus actividades.</label>
+                            <label><input type="radio" name="P31" value="C"> C) La cantidad de papel reciclado en una oficina pública.</label>
+                            <label><input type="radio" name="P31" value="D"> D) El peso total de los árboles sembrados en un parque.</label>
+                        </div>
+                    </div>
+
+                    <!-- P32 -->
+                    <div class="question-block">
+                        <div class="question-text">32. ¿Cuál de los siguientes grupos corresponde exclusivamente a fuentes de Energía Renovable No Convencional (ERNC)?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P32" value="A"> A) Carbón mineral, petróleo crudo y gas natural.</label>
+                            <label><input type="radio" name="P32" value="B" data-correct="true"> B) Energía solar fotovoltaica, energía eólica y biomasa sostenible.</label>
+                            <label><input type="radio" name="P32" value="C"> C) Gasolina corriente, diésel y queroseno.</label>
+                            <label><input type="radio" name="P32" value="D"> D) Plásticos derivados del petróleo.</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" class="btn-nav" onclick="irA('tab1')"><i class="fas fa-arrow-left"></i> Anterior</button>
+                        <button type="button" class="btn-nav" onclick="irA('tab3')">Siguiente: Educación y Casos <i class="fas fa-arrow-right"></i></button>
+                    </div>
                 </div>
+
+                <!-- PESTAÑA 3 -->
+                <div id="tab3" class="tab-content">
+                    <h2 class="section-title"><i class="fas fa-balance-scale"></i> Módulo 6: Educación Ambiental, Participación y Casos Prácticos</h2>
+                    <p style="color: #64748b; margin-bottom: 25px;">Analice con criterio técnico, normativo y ambiental cada situación y elija la decisión más fundamentada.</p>
+
+                    <!-- P33 -->
+                    <div class="question-block">
+                        <div class="question-text">33. ¿En qué consiste la &#x27;Adaptación basada en Ecosistemas (AbE)&#x27; frente al cambio climático?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P33" value="A"> A) En reemplazar todos los bosques por muros de concreto.</label>
+                            <label><input type="radio" name="P33" value="B" data-correct="true"> B) En utilizar la biodiversidad y los servicios ecosistémicos (como restaurar manglares, humedales y riberas de ríos) para ayudar a las comunidades a adaptarse a los impactos climáticos.</label>
+                            <label><input type="radio" name="P33" value="C"> C) En trasladar a todas las comunidades rurales a otros continentes.</label>
+                            <label><input type="radio" name="P33" value="D"> D) En depender exclusivamente de sistemas de aire acondicionado.</label>
+                        </div>
+                    </div>
+
+                    <!-- P34 -->
+                    <div class="question-block">
+                        <div class="question-text">34. La Ley 1523 de 2012 adopta la Política Nacional de Gestión del Riesgo de Desastres en Colombia, estructurada en tres procesos fundamentales:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P34" value="A" data-correct="true"> A) Conocimiento del riesgo, reducción del riesgo y manejo de desastres.</label>
+                            <label><input type="radio" name="P34" value="B"> B) Ignorar el riesgo, esperar el desastre y abandonar la zona.</label>
+                            <label><input type="radio" name="P34" value="C"> C) Construcción en zonas de inundación, tala y relleno de ciénagas.</label>
+                            <label><input type="radio" name="P34" value="D"> D) Solo atención hospitalaria sin prevención territorial.</label>
+                        </div>
+                    </div>
+
+                    <!-- P35 -->
+                    <div class="question-block">
+                        <div class="question-text">35. De acuerdo con el Decreto 1743 de 1994, ¿qué es un Proyecto Ambiental Escolar (PRAE)?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P35" value="A"> A) Un concurso de dibujo que se realiza una sola vez al año sin relación con la comunidad.</label>
+                            <label><input type="radio" name="P35" value="B" data-correct="true"> B) Una estrategia pedagógica que incorpora la problemática ambiental local al currículo y al Proyecto Educativo Institucional (PEI), fomentando la solución participativa de problemas del entorno.</label>
+                            <label><input type="radio" name="P35" value="C"> C) Un contrato comercial de recolección de basuras en los colegios.</label>
+                            <label><input type="radio" name="P35" value="D"> D) Una asignatura exclusiva de la educación universitaria.</label>
+                        </div>
+                    </div>
+
+                    <!-- P36 -->
+                    <div class="question-block">
+                        <div class="question-text">36. ¿Qué mecanismo constitucional permite a cualquier ciudadano o comunidad exigir la protección de un derecho colectivo como el goce de un ambiente sano ante un juez?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P36" value="A" data-correct="true"> A) La acción popular (artículo 88 de la Constitución Política).</label>
+                            <label><input type="radio" name="P36" value="B"> B) El contrato de arrendamiento comercial.</label>
+                            <label><input type="radio" name="P36" value="C"> C) La licencia de conducción.</label>
+                            <label><input type="radio" name="P36" value="D"> D) El pagaré bancario.</label>
+                        </div>
+                    </div>
+
+                    <!-- P37 -->
+                    <div class="question-block">
+                        <div class="question-text">37. En la gestión ambiental comunitaria, los Proyectos Ciudadanos de Educación Ambiental (PROCEDA) se diferencian de los PRAE porque:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P37" value="A" data-correct="true"> A) Los PROCEDA nacen de iniciativas comunitarias fuera del ámbito estrictamente escolar para atender problemáticas ambientales locales; los PRAE se desarrollan desde las instituciones educativas.</label>
+                            <label><input type="radio" name="P37" value="B"> B) Los PROCEDA son únicamente para empresas extranjeras.</label>
+                            <label><input type="radio" name="P37" value="C"> C) Los PRAE están prohibidos en zonas rurales.</label>
+                            <label><input type="radio" name="P37" value="D"> D) No guardan ninguna relación con la educación ambiental.</label>
+                        </div>
+                    </div>
+
+                    <!-- P38 -->
+                    <div class="question-block">
+                        <div class="question-text">38. CASO 1: Una empresa de alimentos en Córdoba detecta que el 60 % de sus residuos son restos orgánicos que actualmente se mezclan con plástico y se envían al relleno sanitario. Aplicando economía circular y la Resolución 2184 de 2019, ¿cuál es la acción más acertada?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P38" value="A"> A) Seguir mezclándolos todos en bolsa negra porque es más rápido.</label>
+                            <label><input type="radio" name="P38" value="B" data-correct="true"> B) Separar en la fuente (bolsa verde para orgánicos y blanca para reciclables), implementar compostaje o aprovechamiento de los orgánicos y entregar los aprovechables a asociaciones de recicladores.</label>
+                            <label><input type="radio" name="P38" value="C"> C) Quemar los residuos orgánicos detrás de la planta.</label>
+                            <label><input type="radio" name="P38" value="D"> D) Arrojar los restos de comida directamente al río.</label>
+                        </div>
+                    </div>
+
+                    <!-- P39 -->
+                    <div class="question-block">
+                        <div class="question-text">39. CASO 2: Una comunidad identifica que un predio privado está rellenando con escombros una franja de humedal protegido para construir bodegas sin licencia ambiental. Como gestor ambiental local, ¿qué ruta legal y participativa debe activarse?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P39" value="A"> A) Guardar silencio para evitar incomodar a los propietarios.</label>
+                            <label><input type="radio" name="P39" value="B" data-correct="true"> B) Recopilar evidencia fotográfica y geográfica sin exponerse a riesgos, radicar denuncia y solicitud de información ante la CAR o autoridad ambiental competente y promover la veeduría ciudadana o acción popular si persiste la afectación.</label>
+                            <label><input type="radio" name="P39" value="C"> C) Destruir la maquinaria del predio por cuenta propia.</label>
+                            <label><input type="radio" name="P39" value="D"> D) Cobrar una cuota informal a los constructores para dejarlos continuar.</label>
+                        </div>
+                    </div>
+
+                    <!-- P40 -->
+                    <div class="question-block">
+                        <div class="question-text">40. CASO 3: Al formular un proyecto integrador de gestión ambiental comunitaria en un municipio ribereño, ¿qué elemento garantiza que el proyecto sea sostenible y medible?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P40" value="A"> A) Incluir únicamente deseos generales sin presupuesto, responsables ni indicadores.</label>
+                            <label><input type="radio" name="P40" value="B" data-correct="true"> B) Definir un diagnóstico basado en evidencia, objetivos claros, acciones de educación y participación comunitaria, responsables, cronograma e indicadores verificables de seguimiento.</label>
+                            <label><input type="radio" name="P40" value="C"> C) Copiar un proyecto de otro país sin consultar las necesidades ni la cultura de la comunidad.</label>
+                            <label><input type="radio" name="P40" value="D"> D) Omitir el seguimiento posterior a la inauguración.</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" class="btn-nav" onclick="irA('tab2')"><i class="fas fa-arrow-left"></i> Anterior</button>
+                        <button type="button" class="btn-enviar" id="btnEnviar" onclick="procesarYCalificar()">
+                            <i class="fas fa-paper-plane"></i> Finalizar y Calificar
+                        </button>
+                    </div>
+                </div>
+
             </form>
         </div>
 
-        <div id="resultadoBox"></div>
+        <!-- RESULTADO FINAL OCULTO -->
+        <div id="resultadoFinal">
+            <div class="resultado-card">
+                <div id="iconoNota" class="nota-circulo"></div>
+                <h2 style="color: #1f3565; margin-bottom: 12px; font-size: 26px;" id="tituloResultado"></h2>
+                <p style="color: #475569; font-size: 17px; margin-bottom: 25px; line-height: 1.5;" id="detalleResultado"></p>
+                
+                <div style="background: #f8fafc; border-left: 4px solid #1f3565; padding: 16px 20px; border-radius: 6px; font-size: 14.5px; text-align: left; color: #334155; margin-bottom: 30px;">
+                    <i class="fas fa-check-circle" style="color: #10b981; margin-right: 6px;"></i>
+                    Los resultados y el reporte detallado de aciertos fueron guardados en el sistema institucional.
+                </div>
+
+            </div>
+        </div>
     </section>
 
-    <a href="https://wa.me/573045778728" class="whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/573045778728" class="whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
+    <!-- SCRIPTS -->
+    <script>
+        document.getElementById('fechaActual').valueAsDate = new Date();
+
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("active");
+        }
+
+        function openTab(evt, tabId) {
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            window.scrollTo({ top: document.getElementById('contenedorForm').offsetTop - 60, behavior: 'smooth' });
+        }
+
+        function irA(tabId) {
+            let index = tabId === 'tab1' ? 0 : tabId === 'tab2' ? 1 : 2;
+            document.querySelectorAll('.tab-btn')[index].click();
+        }
+
+        function cerrarModal() {
+            document.getElementById("alertaModal").classList.remove("active");
+        }
+    </script>
+
+    <!-- FIREBASE Y CALIFICACIÓN AUTOMÁTICA -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
@@ -146,485 +720,8 @@
 
         const NOMBRE_EXAMEN = "Conocimientos Académicos en Biodiversidad y Gestión Ambiental";
         const MAX_INTENTOS = 2;
-        const UMBRAL = 70;
-
-        const titulosModulos = {
-            1: "Módulo 1: Fundamentos de biodiversidad, ecología y normativa ambiental (Preguntas 1 a 7)",
-            2: "Módulo 2: Gestión de áreas protegidas, conservación y restauración ecológica (Preguntas 8 a 14)",
-            3: "Módulo 3: Sistemas de Gestión Ambiental (SGA) e instrumentos de control (Preguntas 15 a 21)",
-            4: "Módulo 4: Manejo integral de residuos sólidos, economía circular y recurso hídrico (Preguntas 22 a 28)",
-            5: "Módulo 5: Cambio climático, mitigación, adaptación y transición sostenible (Preguntas 29 a 34)",
-            6: "Módulo 6: Educación ambiental, participación ciudadana y casos prácticos (Preguntas 35 a 40)"
-        };
-
-        const preguntas = [
-            {
-                mod: 1,
-                q: "De acuerdo con el Convenio sobre la Diversidad Biológica (CDB) y la Política Nacional para la Gestión Integral de la Biodiversidad, los tres niveles fundamentales en los que se manifiesta la biodiversidad son:",
-                opciones: [
-                    "Diversidad climática, diversidad mineral y diversidad industrial.",
-                    "Diversidad genética, diversidad de especies y diversidad de ecosistemas.",
-                    "Diversidad urbana, diversidad comercial y diversidad tecnológica.",
-                    "Diversidad agrícola, diversidad portuaria y diversidad energética."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 1,
-                q: "¿Qué son los 'servicios ecosistémicos' y cómo se clasifican generalmente?",
-                opciones: [
-                    "Son impuestos exclusivos que cobran las empresas de aseo por recolectar residuos.",
-                    "Son los beneficios que los seres humanos obtienen de los ecosistemas, clasificados en provisión, regulación, soporte y culturales.",
-                    "Son permisos de construcción otorgados únicamente en zonas urbanas.",
-                    "Son herramientas de software para diseñar planos arquitectónicos."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 1,
-                q: "La Constitución Política de Colombia de 1991 es llamada la 'Constitución Ecológica' porque en artículos como el 79 y el 80 consagra que:",
-                opciones: [
-                    "El medio ambiente puede explotarse libremente sin límites ni control estatal.",
-                    "Todas las personas tienen derecho a gozar de un ambiente sano y el Estado debe planificar el manejo y aprovechamiento de los recursos naturales para garantizar su desarrollo sostenible.",
-                    "La protección ambiental solo aplica en los departamentos costeros del país.",
-                    "Los recursos naturales pertenecen exclusivamente a corporaciones extranjeras."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 1,
-                q: "La Ley 99 de 1993 creó el Ministerio del Medio Ambiente (hoy Ministerio de Ambiente y Desarrollo Sostenible) y organizó el Sistema Nacional Ambiental (SINA) para:",
-                opciones: [
-                    "Reemplazar el Código Nacional de Tránsito en municipios rurales.",
-                    "Orientar, coordinar y ejecutar la política ambiental nacional mediante normas, autoridades regionales (CAR) e institutos de investigación.",
-                    "Centralizar únicamente la recaudación de impuestos prediales urbanos.",
-                    "Privatizar los parques nacionales y reservas forestales del Estado."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 1,
-                q: "¿Cuál es la función principal del Decreto Único Reglamentario 1076 de 2015 en el sector ambiental colombiano?",
-                opciones: [
-                    "Compilar y racionalizar la normativa reglamentaria vigente del sector ambiente y desarrollo sostenible en un solo cuerpo normativo.",
-                    "Regular los horarios escolares de la educación básica primaria.",
-                    "Establecer el valor del salario mínimo mensual legal vigente.",
-                    "Prohibir todas las actividades agropecuarias en territorio colombiano."
-                ],
-                correcta: 0
-            },
-            {
-                mod: 1,
-                q: "El principio de 'Precaución' en la gestión ambiental (consagrado en la Ley 99 de 1993) establece que:",
-                opciones: [
-                    "Solo se puede actuar contra un daño ambiental cuando ya sea irreversible y esté demostrado al 100 %.",
-                    "Cuando exista peligro de daño grave e irreversible, la falta de certeza científica absoluta no deberá utilizarse como razón para postergar la adopción de medidas eficaces para impedir la degradación del medio ambiente.",
-                    "Se debe esperar a que la comunidad internacional imponga una multa antes de proteger un río.",
-                    "Las empresas pueden verter sustancias tóxicas si prometen limpiarlas en diez años."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 1,
-                q: "¿Qué derechos fundamentales ambientales promueve el Acuerdo de Escazú en América Latina y el Caribe?",
-                opciones: [
-                    "Acceso a la información ambiental, participación pública en la toma de decisiones y acceso a la justicia en asuntos ambientales, además de la protección a defensores del ambiente.",
-                    "Exención de impuestos para industrias extractivas y mineras.",
-                    "Restricción total de la participación ciudadana en audiencias públicas.",
-                    "Venta libre de especies silvestres amenazadas."
-                ],
-                correcta: 0
-            },
-            {
-                mod: 2,
-                q: "En Colombia, ¿qué es el Sistema Nacional de Áreas Protegidas (SINAP)?",
-                opciones: [
-                    "Una red de centros comerciales ecológicos en las capitales de departamento.",
-                    "El conjunto de áreas protegidas públicas y privadas, actores sociales y estrategias que contribuyen a la conservación de la biodiversidad del país.",
-                    "Un programa temporal de turismo de lujo en playas privadas.",
-                    "Un inventario exclusivo de carreteras nacionales."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 2,
-                q: "¿Cuál es la importancia ecológica estratégica de los humedales y ciénagas (como la Ciénaga Grande de Lorica en el río Sinú)?",
-                opciones: [
-                    "Son terrenos improductivos que deben rellenarse para construir urbanizaciones.",
-                    "Actúan como reguladores hídricos frente a inundaciones, depuran el agua, almacenan carbono y son refugio vital de biodiversidad y aves migratorias.",
-                    "Solo sirven como depósitos de residuos de construcción.",
-                    "Impiden el ciclo natural del agua en la región."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 2,
-                q: "En ecología de la conservación, una 'especie endémica' es aquella que:",
-                opciones: [
-                    "Fue traída recientemente de otro continente y se reproduce sin control.",
-                    "Habita de manera natural y exclusiva en un territorio o región geográfica específica.",
-                    "Solo existe en zoológicos o jardines botánicos cerrados.",
-                    "No cumple ninguna función dentro de la cadena trófica."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 2,
-                q: "¿Por qué las 'especies exóticas invasoras' representan una de las principales amenazas para la biodiversidad global?",
-                opciones: [
-                    "Porque siempre aumentan la población de las especies nativas.",
-                    "Porque al introducirse fuera de su hábitat natural compiten agresivamente, depredan o transmiten enfermedades a las especies nativas, alterando el equilibrio del ecosistema.",
-                    "Porque reducen la temperatura global de los océanos.",
-                    "Porque solo crecen en laboratorios controlados."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 2,
-                q: "¿Qué diferencia principal existe entre 'Restauración Ecológica' y 'Rehabilitación' de un ecosistema degradado?",
-                opciones: [
-                    "La restauración busca restablecer la estructura, función y composición original del ecosistema; la rehabilitación recupera algunos servicios ecosistémicos y productividad sin volver necesariamente al estado original exacto.",
-                    "Ambas consisten en pavimentar el área afectada para evitar erosión.",
-                    "La rehabilitación prohíbe sembrar árboles nativos.",
-                    "No existe ninguna diferencia técnica ni conceptual."
-                ],
-                correcta: 0
-            },
-            {
-                mod: 2,
-                q: "Los bosques de manglar en las zonas costeras cumplen un papel esencial en la conservación porque:",
-                opciones: [
-                    "Aumentan la erosión costera y contaminan los esteros.",
-                    "Protegen la línea de costa contra tormentas y erosión, actúan como guardería de especies marinas y capturan grandes cantidades de 'carbono azul'.",
-                    "Deben talarse completamente para ampliar muelles comerciales.",
-                    "No toleran la salinidad del agua de mar."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 2,
-                q: "¿Para qué se utilizan los 'Libros Rojos' de flora y fauna en Colombia?",
-                opciones: [
-                    "Para registrar el presupuesto anual de las alcaldías.",
-                    "Para clasificar y documentar el estado de amenaza y riesgo de extinción de las especies nativas, orientando prioridades de conservación.",
-                    "Para publicar recetas de gastronomía típica regional.",
-                    "Para listar empresas privadas del sector turístico."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 3,
-                q: "La norma internacional ISO 14001:2015 establece los requisitos para implementar un:",
-                opciones: [
-                    "Sistema de Gestión Ambiental (SGA) basado en la mejora continua.",
-                    "Sistema de contabilidad tributaria para empresas comerciales.",
-                    "Protocolo de atención médica de urgencias.",
-                    "Manual exclusivo de mantenimiento de vehículos pesados."
-                ],
-                correcta: 0
-            },
-            {
-                mod: 3,
-                q: "El ciclo PHVA en un Sistema de Gestión Ambiental (ISO 14001) corresponde a las cuatro fases de:",
-                opciones: [
-                    "Prohibir, Hallar, Vigilar y Archivar.",
-                    "Planificar, Hacer, Verificar y Actuar.",
-                    "Producir, Habitar, Vender y Ahorrar.",
-                    "Pesar, Homogeneizar, Validar y Anular."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 3,
-                q: "En gestión ambiental empresarial, ¿cuál es la diferencia entre un 'aspecto ambiental' y un 'impacto ambiental'?",
-                opciones: [
-                    "Son términos idénticos sin diferencia práctica.",
-                    "El aspecto es la causa (elemento de una actividad que interactúa con el ambiente, ej. vertimiento de agua residual) y el impacto es el efecto o cambio generado (ej. contaminación del río).",
-                    "El impacto siempre es positivo y el aspecto siempre es negativo.",
-                    "El aspecto solo existe en oficinas y el impacto solo en bosques."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 3,
-                q: "¿Qué es una Licencia Ambiental según el Decreto 1076 de 2015 en Colombia?",
-                opciones: [
-                    "Un carné de afiliación a una organización ecológica juvenil.",
-                    "La autorización que otorga la autoridad ambiental competente (ANLA o CAR) para ejecutar un proyecto, obra o actividad que pueda producir deterioro grave a los recursos naturales o modificaciones considerables al paisaje.",
-                    "Un permiso verbal del dueño del predio vecino.",
-                    "Un recibo de pago de energía eléctrica."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 3,
-                q: "¿Cuál es la función principal de un Plan de Manejo Ambiental (PMA)?",
-                opciones: [
-                    "Justificar legalmente la tala indiscriminada sin medidas de compensación.",
-                    "Establecer de manera detallada las acciones y fichas de manejo orientadas a prevenir, mitigar, corregir o compensar los impactos ambientales de un proyecto.",
-                    "Reemplazar el reglamento interno de trabajo en recursos humanos.",
-                    "Registrar únicamente la asistencia diaria de los operarios."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 3,
-                q: "En Colombia, ¿cuál es la diferencia de competencia entre la ANLA y las Corporaciones Autónomas Regionales (CAR)?",
-                opciones: [
-                    "La ANLA evalúa y hace seguimiento a proyectos de gran escala o interés nacional; las CAR son las máximas autoridades ambientales en su jurisdicción regional.",
-                    "Las CAR solo funcionan fuera de Colombia.",
-                    "La ANLA únicamente recoge basuras en los parques municipales.",
-                    "No existe ninguna diferencia de competencia."
-                ],
-                correcta: 0
-            },
-            {
-                mod: 3,
-                q: "¿Para qué sirve una 'auditoría ambiental interna' dentro de una organización?",
-                opciones: [
-                    "Para sancionar económicamente a los empleados sin revisar procesos.",
-                    "Para evaluar de forma objetiva y sistemática si el SGA cumple con la normativa, los requisitos internos y la política ambiental, identificando no conformidades y oportunidades de mejora.",
-                    "Para ocultar derrames o fallas ante las autoridades ambientales.",
-                    "Para eliminar el registro de consumo de agua y energía."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 4,
-                q: "Según el código de colores unificado para la separación en la fuente en Colombia (Resolución 2184 de 2019), ¿qué tipo de residuos deben depositarse en cada bolsa?",
-                opciones: [
-                    "Blanca: orgánicos; Verde: plásticos; Negra: vidrio.",
-                    "Blanca: aprovechables (plástico, vidrio, papel, cartón, metal); Verde: orgánicos aprovechables (restos de comida, desechos agrícolas); Negra: no aprovechables.",
-                    "Blanca: peligrosos; Verde: metal; Negra: orgánicos.",
-                    "Todas las bolsas se utilizan para mezclar los mismos residuos."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 4,
-                q: "¿En qué se diferencia el modelo de 'Economía Circular' del modelo tradicional de 'Economía Lineal'?",
-                opciones: [
-                    "La economía lineal produce, usa y desecha; la economía circular busca mantener productos, materiales y recursos en uso el mayor tiempo posible reduciendo residuos y regenerando sistemas naturales.",
-                    "La economía circular prohíbe reutilizar envases o reciclar materiales.",
-                    "La economía lineal exige compostar todos los residuos orgánicos.",
-                    "No existe ninguna diferencia entre ambos modelos."
-                ],
-                correcta: 0
-            },
-            {
-                mod: 4,
-                q: "¿Qué son los Residuos Peligrosos (RESPEL) y cómo deben gestionarse?",
-                opciones: [
-                    "Son residuos que pueden arrojarse con la basura doméstica común.",
-                    "Son residuos con características corrosivas, reactivas, explosivas, tóxicas, inflamables, infecciosas o radiactivas, que deben segregarse, etiquetarse, almacenarse de forma segura y entregarse a gestores autorizados.",
-                    "Son únicamente cáscaras de frutas y restos de poda.",
-                    "Son residuos que se eliminan quemándolos a cielo abierto."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 4,
-                q: "¿Qué obligación establece la Ley 373 de 1997 para los usuarios y entidades encargadas del servicio de agua en Colombia?",
-                opciones: [
-                    "Desperdiciar agua potable para mantener alta la presión de la tubería.",
-                    "Elaborar y ejecutar un Programa para el Uso Eficiente y Ahorro del Agua (PUEAA) que reduzca pérdidas, promueva el reúso y proteja las fuentes hídricas.",
-                    "Eliminar los medidores de consumo hídrico en viviendas y empresas.",
-                    "Autorizar vertimientos sin tratamiento en ríos y quebradas."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 4,
-                q: "Un 'vertimiento' hacia un cuerpo de agua superficial o al sistema de alcantarillado requiere:",
-                opciones: [
-                    "Ningún control si se realiza durante la noche.",
-                    "Cumplir los límites máximos permisibles de contaminantes y contar con permiso o autorización ambiental según la normativa vigente (Decreto 1076 de 2015 y Resolución 0631 de 2015).",
-                    "Aumentar la temperatura del agua con aceites usados.",
-                    "Solo una firma del vigilante de la empresa."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 4,
-                q: "La jerarquía de gestión integral de residuos sólidos (PGIRS) establece como primera y más deseable prioridad:",
-                opciones: [
-                    "La disposición final en relleno sanitario.",
-                    "La incineración sin aprovechamiento energético.",
-                    "La prevención y minimización en la generación de residuos desde la fuente.",
-                    "El arrojo en botaderos a cielo abierto."
-                ],
-                correcta: 2
-            },
-            {
-                mod: 4,
-                q: "La 'huella hídrica' de un producto o actividad mide:",
-                opciones: [
-                    "Únicamente el agua que una persona bebe en un día.",
-                    "El volumen total de agua dulce utilizada directa e indirectamente a lo largo de toda la cadena de producción y consumo.",
-                    "La profundidad del mar frente a las costas de un país.",
-                    "La cantidad de botellas plásticas producidas en una fábrica."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 5,
-                q: "¿Cuál es la diferencia fundamental entre 'mitigación' y 'adaptación' frente al cambio climático?",
-                opciones: [
-                    "Mitigación busca reducir o capturar emisiones de Gases de Efecto Invernadero (GEI); adaptación busca ajustar sistemas humanos y naturales para reducir la vulnerabilidad frente a los efectos ya presentes o esperados del clima.",
-                    "Ambas consisten en aumentar el uso de combustibles fósiles.",
-                    "Adaptación significa ignorar los fenómenos extremos del clima.",
-                    "Mitigación solo aplica a erupciones volcánicas."
-                ],
-                correcta: 0
-            },
-            {
-                mod: 5,
-                q: "La Ley 2169 de 2021 (Ley de Acción Climática de Colombia) establece metas nacionales de largo plazo, entre ellas:",
-                opciones: [
-                    "Duplicar la deforestación antes del año 2030.",
-                    "Alcanzar la carbono neutralidad al año 2050 y reducir en un 51 % las emisiones de gases de efecto invernadero proyectadas para 2030.",
-                    "Prohibir las energías solar y eólica en todo el territorio nacional.",
-                    "Eliminar los compromisos del Acuerdo de París."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 5,
-                q: "¿Qué es la 'huella de carbono' de una organización o persona?",
-                opciones: [
-                    "La marca física que dejan las llantas de un automóvil sobre el asfalto.",
-                    "La medición total de las emisiones de Gases de Efecto Invernadero (GEI), expresada en toneladas de CO2 equivalente, producidas directa o indirectamente por sus actividades.",
-                    "La cantidad de papel reciclado en una oficina pública.",
-                    "El peso total de los árboles sembrados en un parque."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 5,
-                q: "¿Cuál de los siguientes grupos corresponde exclusivamente a fuentes de Energía Renovable No Convencional (ERNC)?",
-                opciones: [
-                    "Carbón mineral, petróleo crudo y gas natural.",
-                    "Energía solar fotovoltaica, energía eólica y biomasa sostenible.",
-                    "Gasolina corriente, diésel y queroseno.",
-                    "Plásticos derivados del petróleo."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 5,
-                q: "¿En qué consiste la 'Adaptación basada en Ecosistemas (AbE)' frente al cambio climático?",
-                opciones: [
-                    "En reemplazar todos los bosques por muros de concreto.",
-                    "En utilizar la biodiversidad y los servicios ecosistémicos (como restaurar manglares, humedales y riberas de ríos) para ayudar a las comunidades a adaptarse a los impactos climáticos.",
-                    "En trasladar a todas las comunidades rurales a otros continentes.",
-                    "En depender exclusivamente de sistemas de aire acondicionado."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 5,
-                q: "La Ley 1523 de 2012 adopta la Política Nacional de Gestión del Riesgo de Desastres en Colombia, estructurada en tres procesos fundamentales:",
-                opciones: [
-                    "Conocimiento del riesgo, reducción del riesgo y manejo de desastres.",
-                    "Ignorar el riesgo, esperar el desastre y abandonar la zona.",
-                    "Construcción en zonas de inundación, tala y relleno de ciénagas.",
-                    "Solo atención hospitalaria sin prevención territorial."
-                ],
-                correcta: 0
-            },
-            {
-                mod: 6,
-                q: "De acuerdo con el Decreto 1743 de 1994, ¿qué es un Proyecto Ambiental Escolar (PRAE)?",
-                opciones: [
-                    "Un concurso de dibujo que se realiza una sola vez al año sin relación con la comunidad.",
-                    "Una estrategia pedagógica que incorpora la problemática ambiental local al currículo y al Proyecto Educativo Institucional (PEI), fomentando la solución participativa de problemas del entorno.",
-                    "Un contrato comercial de recolección de basuras en los colegios.",
-                    "Una asignatura exclusiva de la educación universitaria."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 6,
-                q: "¿Qué mecanismo constitucional permite a cualquier ciudadano o comunidad exigir la protección de un derecho colectivo como el goce de un ambiente sano ante un juez?",
-                opciones: [
-                    "La acción popular (artículo 88 de la Constitución Política).",
-                    "El contrato de arrendamiento comercial.",
-                    "La licencia de conducción.",
-                    "El pagaré bancario."
-                ],
-                correcta: 0
-            },
-            {
-                mod: 6,
-                q: "En la gestión ambiental comunitaria, los Proyectos Ciudadanos de Educación Ambiental (PROCEDA) se diferencian de los PRAE porque:",
-                opciones: [
-                    "Los PROCEDA nacen de iniciativas comunitarias fuera del ámbito estrictamente escolar para atender problemáticas ambientales locales; los PRAE se desarrollan desde las instituciones educativas.",
-                    "Los PROCEDA son únicamente para empresas extranjeras.",
-                    "Los PRAE están prohibidos en zonas rurales.",
-                    "No guardan ninguna relación con la educación ambiental."
-                ],
-                correcta: 0
-            },
-            {
-                mod: 6,
-                q: "CASO 1: Una empresa de alimentos en Córdoba detecta que el 60 % de sus residuos son restos orgánicos que actualmente se mezclan con plástico y se envían al relleno sanitario. Aplicando economía circular y la Resolución 2184 de 2019, ¿cuál es la acción más acertada?",
-                opciones: [
-                    "Seguir mezclándolos todos en bolsa negra porque es más rápido.",
-                    "Separar en la fuente (bolsa verde para orgánicos y blanca para reciclables), implementar compostaje o aprovechamiento de los orgánicos y entregar los aprovechables a asociaciones de recicladores.",
-                    "Quemar los residuos orgánicos detrás de la planta.",
-                    "Arrojar los restos de comida directamente al río."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 6,
-                q: "CASO 2: Una comunidad identifica que un predio privado está rellenando con escombros una franja de humedal protegido para construir bodegas sin licencia ambiental. Como gestor ambiental local, ¿qué ruta legal y participativa debe activarse?",
-                opciones: [
-                    "Guardar silencio para evitar incomodar a los propietarios.",
-                    "Recopilar evidencia fotográfica y geográfica sin exponerse a riesgos, radicar denuncia y solicitud de información ante la CAR o autoridad ambiental competente y promover la veeduría ciudadana o acción popular si persiste la afectación.",
-                    "Destruir la maquinaria del predio por cuenta propia.",
-                    "Cobrar una cuota informal a los constructores para dejarlos continuar."
-                ],
-                correcta: 1
-            },
-            {
-                mod: 6,
-                q: "CASO 3: Al formular un proyecto integrador de gestión ambiental comunitaria en un municipio ribereño, ¿qué elemento garantiza que el proyecto sea sostenible y medible?",
-                opciones: [
-                    "Incluir únicamente deseos generales sin presupuesto, responsables ni indicadores.",
-                    "Definir un diagnóstico basado en evidencia, objetivos claros, acciones de educación y participación comunitaria, responsables, cronograma e indicadores verificables de seguimiento.",
-                    "Copiar un proyecto de otro país sin consultar las necesidades ni la cultura de la comunidad.",
-                    "Omitir el seguimiento posterior a la inauguración."
-                ],
-                correcta: 1
-            }
-        ];
-
-        const contenedor = document.getElementById('contenedorPreguntas');
-        let modActual = 0;
-        let htmlAcc = '';
-        preguntas.forEach((item, idx) => {
-            if (item.mod !== modActual) {
-                modActual = item.mod;
-                htmlAcc += `<div class="mod-divider"><i class="fas fa-seedling"></i> ${titulosModulos[modActual]}</div>`;
-            }
-            let opcionesHtml = '';
-            item.opciones.forEach((op, i) => {
-                opcionesHtml += `
-                    <label class="opcion">
-                        <input type="radio" name="p${idx}" value="${i}" required>
-                        <span><strong>${String.fromCharCode(65 + i)}.</strong> ${op}</span>
-                    </label>
-                `;
-            });
-            htmlAcc += `
-                <div class="pregunta-card">
-                    <div class="pregunta-texto">${idx + 1}. ${item.q}</div>
-                    ${opcionesHtml}
-                </div>
-            `;
-        });
-        contenedor.innerHTML = htmlAcc;
+        const NOTA_APROBATORIA = 70;
+        const TOTAL_PREGUNTAS = 40;
 
         window.verificarIntentos = async (cedula) => {
             const docLimpio = String(cedula || '').trim();
@@ -666,94 +763,127 @@
             }
         };
 
-        document.getElementById('formExamen').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            let esValido = true, primerIncompleto = null;
-            document.querySelectorAll('.error-highlight').forEach(el => el.classList.remove('error-highlight'));
-            document.querySelectorAll('.pregunta-card').forEach((card, idx) => {
-                if (!document.querySelector(`input[name="p${idx}"]:checked`)) {
-                    esValido = false;
-                    card.classList.add('error-highlight');
-                    if (!primerIncompleto) primerIncompleto = card;
-                }
-            });
-            if (!esValido) {
-                document.getElementById('alertaModal').classList.add('active');
-                primerIncompleto.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        window.procesarYCalificar = async function() {
+            const nombre = document.getElementById('nombreEstudiante').value.trim();
+            const profesion = document.getElementById('profesionEstudiante').value.trim();
+            const documento = document.getElementById('documentoEstudiante').value.trim();
+
+            if (!nombre || !profesion || !documento) {
+                alert("Por favor complete sus datos personales (Nombre, Profesión/Área y Documento).");
+                window.scrollTo({ top: document.getElementById('contenedorForm').offsetTop - 60, behavior: 'smooth' });
                 return;
             }
-            const documento = document.getElementById('documento').value.trim();
-            const nombre = document.getElementById('nombre').value.trim();
-            const profesion = document.getElementById('profesion').value.trim();
-            const btn = document.getElementById('btnEnviar');
 
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verificando y calificando...';
+            let esValido = true;
+            let primerIncompleto = null;
+            document.querySelectorAll('.error-highlight').forEach(el => el.classList.remove('error-highlight'));
+
+            document.querySelectorAll('.question-block').forEach((block) => {
+                const seleccion = block.querySelector('input[type="radio"]:checked');
+                if (!seleccion) {
+                    esValido = false;
+                    block.classList.add('error-highlight');
+                    if (!primerIncompleto) primerIncompleto = block;
+                }
+            });
+
+            if (!esValido) {
+                const tabPadre = primerIncompleto.closest('.tab-content');
+                if (tabPadre && !tabPadre.classList.contains('active')) {
+                    const tabId = tabPadre.id;
+                    const index = tabId === 'tab1' ? 0 : tabId === 'tab2' ? 1 : 2;
+                    document.querySelectorAll('.tab-btn')[index].click();
+                }
+
+                document.getElementById('alertaModal').classList.add('active');
+                setTimeout(() => {
+                    primerIncompleto.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 400);
+                return;
+            }
 
             const permitido = await window.verificarIntentos(documento);
             if (!permitido) {
-                btn.innerHTML = '<i class="fas fa-ban"></i> Límite de intentos alcanzado';
+                alert("Ya alcanzaste el límite máximo de 2 intentos permitidos para esta evaluación.");
                 return;
             }
 
-            let aciertos = 0;
-            const reporte = [];
+            document.getElementById('loadingPdf').classList.add('active');
 
-            preguntas.forEach((item, idx) => {
-                const sel = document.querySelector(`input[name="p${idx}"]:checked`);
-                const val = sel ? parseInt(sel.value, 10) : -1;
-                const esCorrecta = (val === item.correcta);
-                if (esCorrecta) aciertos++;
+            let correctas = 0;
+            let reporte = [];
+
+            document.querySelectorAll('.question-block').forEach((block, idx) => {
+                const textoPregunta = block.querySelector('.question-text').innerText;
+                const radioSeleccionado = block.querySelector('input[type="radio"]:checked');
+                const esCorrecta = radioSeleccionado.hasAttribute('data-correct');
+
+                if (esCorrecta) correctas++;
+
+                const radioCorrecto = block.querySelector('input[type="radio"][data-correct="true"]');
+                const textoDado = radioSeleccionado.parentElement.innerText.trim();
+                const textoCorrecto = radioCorrecto ? radioCorrecto.parentElement.innerText.trim() : '';
+
                 reporte.push({
-                    pregunta: item.q,
-                    respuestaDada: val >= 0 ? item.opciones[val] : "Sin responder",
-                    respuestaCorrecta: item.opciones[item.correcta],
-                    esCorrecta
+                    numero: idx + 1,
+                    pregunta: textoPregunta,
+                    respuestaDada: textoDado,
+                    respuestaCorrecta: textoCorrecto,
+                    esCorrecta: esCorrecta
                 });
             });
 
-            const puntaje = Math.round((aciertos / preguntas.length) * 100);
-            const aprobado = puntaje >= UMBRAL;
+            const puntaje = Math.round((correctas / TOTAL_PREGUNTAS) * 100);
+            const estado = puntaje >= NOTA_APROBATORIA ? "Aprobado" : "No Aprobado";
+
+            const payloadExamen = {
+                origen: "Examen",
+                examen: NOMBRE_EXAMEN,
+                nombre: nombre,
+                profesion: profesion,
+                documento: documento,
+                fechaRegistro: serverTimestamp(),
+                puntaje: puntaje,
+                estado: estado,
+                aciertos: correctas,
+                totalPreguntas: TOTAL_PREGUNTAS,
+                reporte: reporte
+            };
 
             try {
-                await addDoc(collection(db, "evaluaciones"), {
-                    documento,
-                    nombre,
-                    profesion,
-                    examen: NOMBRE_EXAMEN,
-                    aciertos,
-                    totalPreguntas: preguntas.length,
-                    puntaje,
-                    estado: aprobado ? "Aprobado" : "No Aprobado",
-                    reporte,
-                    fechaRegistro: serverTimestamp()
-                });
-            } catch (err) {
-                console.error("Error guardando evaluación:", err);
-                alert("Hubo un error de conexión al guardar tu evaluación. Verifica tu internet e intenta nuevamente.");
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Evaluación';
-                return;
+                await addDoc(collection(db, "evaluaciones"), payloadExamen);
+
+                document.getElementById('loadingPdf').classList.remove('active');
+                document.getElementById('contenedorForm').style.display = 'none';
+                document.getElementById('heroSection').style.display = 'none';
+
+                const divRes = document.getElementById('resultadoFinal');
+                const circulo = document.getElementById('iconoNota');
+                divRes.style.display = 'block';
+
+                circulo.innerText = puntaje + "%";
+                if (estado === "Aprobado") {
+                    circulo.className = "nota-circulo nota-aprobado";
+                    document.getElementById('tituloResultado').innerText = "¡Felicitaciones! Has Aprobado";
+                } else {
+                    circulo.className = "nota-circulo nota-reprobado";
+                    document.getElementById('tituloResultado').innerText = "Evaluación No Aprobada";
+                }
+
+                document.getElementById('detalleResultado').innerText = `Has obtenido ${correctas} aciertos sobre ${TOTAL_PREGUNTAS} preguntas evaluadas. La calificación mínima requerida para aprobar es ${NOTA_APROBATORIA}%.`;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                console.error("Error al guardar en Firebase:", error);
+                document.getElementById('loadingPdf').classList.remove('active');
+                alert("Hubo un inconveniente al registrar la evaluación. Por favor verifica tu conexión a internet.");
             }
+        };
 
-            document.getElementById('contenedorForm').style.display = 'none';
-            document.getElementById('heroSection').style.display = 'none';
-            const resBox = document.getElementById('resultadoBox');
-            resBox.className = aprobado ? 'aprobado' : 'reprobado';
-            resBox.style.display = 'block';
-            resBox.innerHTML = `
-                <i class="fas ${aprobado ? 'fa-award' : 'fa-circle-exclamation'}" style="font-size:48px;"></i>
-                <h2 style="margin-top:10px;">${aprobado ? '¡Evaluación Aprobada!' : 'Evaluación No Aprobada'}</h2>
-                <div class="score-big">${puntaje}%</div>
-                <p style="font-size:15px;"><strong>${nombre}</strong> (C.C. ${documento})</p>
-                <p style="margin-top:6px;">Obtuviste <strong>${aciertos} de ${preguntas.length}</strong> aciertos (Mínimo requerido: ${UMBRAL}%).</p>
-                <p style="margin-top:14px; font-size:13px; opacity:0.85;">Tu resultado ya quedó registrado en el sistema académico del Instituto Técnico Élite.</p>
-            `;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        document.addEventListener('change', e => {
-            if (e.target.type === 'radio') e.target.closest('.pregunta-card').classList.remove('error-highlight');
+        document.addEventListener('change', function(e) {
+            if(e.target.type === 'radio') {
+                e.target.closest('.question-block').classList.remove('error-highlight');
+            }
         });
     </script>
 </body>
