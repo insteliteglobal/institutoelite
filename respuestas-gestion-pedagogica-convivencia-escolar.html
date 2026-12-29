@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Pedagógico de Respuestas | Gestión Pedagógica de la Convivencia Escolar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1f3565;
+            --secondary: #2a5298;
+            --accent: #10b981;
+            --bg-body: #f3f5f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2a44;
+            --text-muted: #5a6a85;
+            --border-color: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg-body); color: var(--text-main); line-height: 1.6; padding: 30px 15px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        .report-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 35px 30px; border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(31, 53, 101, 0.15); margin-bottom: 30px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+        .report-title h1 { font-size: 23px; font-weight: 800; margin-bottom: 6px; }
+        .report-title p { font-size: 14px; opacity: 0.9; }
+
+        .btn-print {
+            background: #fff; color: var(--primary); border: none; padding: 10px 18px;
+            border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+
+        .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .stat-card .num { font-size: 24px; font-weight: 800; color: var(--primary); }
+        .stat-card .lbl { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+
+        .module-header {
+            background: #eef2f7; color: var(--primary); padding: 14px 20px;
+            border-radius: 10px; font-weight: 800; font-size: 16px; margin: 30px 0 18px 0;
+            display: flex; align-items: center; gap: 10px; border-left: 5px solid var(--primary);
+        }
+
+        .item-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .item-num { display: inline-block; font-size: 12px; font-weight: 800; background: var(--primary); color: white; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; text-transform: uppercase; }
+        .item-question { font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 12px; line-height: 1.45; }
+        
+        .correct-answer-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 11px 15px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; font-size: 13.8px; color: #065f46; font-weight: 600; }
+        .correct-answer-box i { margin-top: 3px; color: var(--accent); }
+        .justification-box { background: #f8fafc; border-left: 3px solid var(--secondary); padding: 11px 15px; border-radius: 0 8px 8px 0; font-size: 13.3px; color: #475569; }
+        .justification-box strong { color: var(--primary); }
+
+        @media print { .btn-print { display: none; } body { background: white; padding: 0; } .report-header { box-shadow: none; border-radius: 0; } .item-card { break-inside: avoid; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header class="report-header">
+        <div class="report-title">
+            <h1>Informe Pedagógico y Matriz de Respuestas</h1>
+            <p>Diplomado en Gestión Pedagógica de la Convivencia Escolar, Prevención de Violencias y Resolución de Conflictos (120 horas)</p>
+        </div>
+        <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Imprimir Clave</button>
+    </header>
+
+    <section class="stats-bar">
+        <div class="stat-card">
+            <div class="num">40</div>
+            <div class="lbl">Preguntas Totales</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">2.5 pts</div>
+            <div class="lbl">Valor por Pregunta</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">70%</div>
+            <div class="lbl">Umbral de Aprobación (28 aciertos)</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">100%</div>
+            <div class="lbl">Opción Múltiple / Casos</div>
+        </div>
+    </section>
+
+    <div class="module-header">
+        <i class="fas fa-shield-heart"></i> Módulos 1, 2 y 3: Marco Normativo, Educación Socioemocional y Prevención (Preguntas 1 a 16)
+    </div>
+    <article class="item-card">
+        <span class="item-num">Pregunta 1</span>
+        <div class="item-question">De acuerdo con la Ley 115 de 1994 y la Ley 1620 de 2013, ¿cuál es el propósito central del Sistema Nacional de Convivencia Escolar?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Promover y fortalecer la formación ciudadana, el ejercicio de los derechos humanos, sexuales y reproductivos y la prevención y mitigación de la violencia escolar.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La Ley 1620 de 2013 crea el Sistema Nacional de Convivencia Escolar para formar en ciudadanía, derechos humanos y prevenir la violencia escolar.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 2</span>
+        <div class="item-question">En el marco del Decreto 1075 de 2015, ¿cómo debe concebirse la actualización y resignificación del Manual de Convivencia?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Como una herramienta pedagógica participativa que incorpora derechos, deberes, la Ruta de Atención Integral y los protocolos de convivencia.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El Manual de Convivencia debe construirse y actualizarse con participación de la comunidad educativa y articularse con la Ley 1620 de 2013.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 3</span>
+        <div class="item-question">¿Qué principio garantiza que ningún estudiante sea sancionado en la institución educativa sin ser escuchado, conocer los cargos y presentar sus descargos?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) El derecho fundamental al debido proceso (artículo 29 de la Constitución Política).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El debido proceso es obligatorio en toda actuación disciplinaria o pedagógica escolar, asegurando defensa, imparcialidad y proporcionalidad.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 4</span>
+        <div class="item-question">Según la Ley 1620 de 2013, ¿quién lidera y preside el Comité Escolar de Convivencia en la institución educativa?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) El rector del establecimiento educativo.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El rector preside el Comité Escolar de Convivencia, encargado de apoyar la promoción, prevención, atención y seguimiento de la convivencia.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 5</span>
+        <div class="item-question">Dentro de las responsabilidades pedagógicas del docente frente a la convivencia escolar se encuentra:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Transformar las prácticas pedagógicas para fomentar el respeto, identificar factores de riesgo y activar oportunamente los protocolos institucionales.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El docente es un agente clave en la construcción de clima escolar seguro, la detección temprana de riesgos y la activación de rutas.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 6</span>
+        <div class="item-question">En la educación socioemocional aplicada a la escuela, ¿qué es la &#x27;autorregulación emocional&#x27;?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) La capacidad de identificar, comprender y gestionar de manera constructiva las propias emociones, impulsos y frustraciones ante situaciones difíciles.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La autorregulación permite responder de forma reflexiva y respetuosa en lugar de reaccionar con agresión.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 7</span>
+        <div class="item-question">¿Qué caracteriza a la &#x27;comunicación asertiva&#x27; en la resolución de conflictos entre docentes, estudiantes y familias?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> A) Expresar ideas y límites con claridad, firmeza y respeto, sin agredir ni someterse pasivamente.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La asertividad equilibra el respeto por los propios derechos y límites con el respeto por la dignidad del interlocutor.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 8</span>
+        <div class="item-question">Las competencias ciudadanas en el ámbito escolar buscan que niños, niñas y adolescentes desarrollen habilidades para:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Participar democráticamente, valorar la pluralidad, resolver conflictos pacíficamente y defender los derechos humanos.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Las competencias ciudadanas articulan convivencia y paz, participación democrática y valoración de las diferencias.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 9</span>
+        <div class="item-question">¿Por qué es clave el bienestar emocional y la salud mental escolar en la prevención de conductas agresivas?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Porque los entornos afectivamente seguros reducen el estrés tóxico, fortalecen la empatía y ofrecen factores protectores frente a la violencia.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El acompañamiento socioemocional fortalece la resiliencia y previene la escalada de conductas disruptivas y violentas.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 10</span>
+        <div class="item-question">En el contexto educativo, ¿qué diferencia al &#x27;acoso escolar&#x27; (bullying) de un conflicto ocasional entre estudiantes?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) El acoso escolar implica una conducta negativa intencional, repetitiva y sistemática con desequilibrio de poder entre agresor(es) y víctima.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Los tres criterios clásicos del bullying son intencionalidad, repetición en el tiempo y asimetría de poder.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 11</span>
+        <div class="item-question">De acuerdo con la Ley 1620 de 2013 y el Decreto 1965 de 2013, el &#x27;ciberacoso escolar&#x27; (ciberbullying) se entiende como:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Toda forma de intimidación con uso deliberado de tecnologías de información (internet, redes sociales, mensajería) para ejercer maltrato psicológico y continuado.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El ciberacoso extiende el maltrato al entorno digital y exige la activación de la Ruta de Atención Integral escolar.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 12</span>
+        <div class="item-question">Frente al uso de inteligencia artificial para manipular imágenes o audios (deepfakes) con fines de burla o humillación en el colegio, la institución debe:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Considerarlo una grave vulneración a la dignidad, imagen y datos personales, activando la Ruta de Atención Integral (Situación Tipo II o III según corresponda).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La manipulación digital ofensiva atenta contra la dignidad e intimidad y puede configurar ciberacoso o delitos informáticos.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 13</span>
+        <div class="item-question">En la prevención de violencias basadas en género (VBG) en entornos escolares, la práctica pedagógica adecuada consiste en:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Promover la equidad, el respeto por el cuerpo, la eliminación de estereotipos y la atención protectora sin revictimización ante cualquier denuncia.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La escuela debe ser un espacio libre de discriminación y violencias de género, garantizando protección y enfoque de derechos.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 14</span>
+        <div class="item-question">¿Cuál es la actuación obligatoria de un docente cuando identifica señales de alerta o recibe el relato de una posible violencia sexual contra un menor?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Garantizar protección inmediata, escuchar sin juzgar ni revictimizar, mantener confidencialidad y activar de inmediato el protocolo de Situación Tipo III ante directivos y autoridades competentes.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Ante sospecha de violencia sexual prima el interés superior del menor: protección inmediata, no revictimización y reporte urgente.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 15</span>
+        <div class="item-question">Frente a conductas de discriminación, racismo o exclusión escolar, el enfoque pedagógico de convivencia exige:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Sancionar y prevenir toda forma de discriminación, promoviendo la interculturalidad, el respeto a la diversidad y la inclusión.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La Ley 1482 de 2011 y la Ley 1620 de 2013 protegen contra la discriminación y promueven la igualdad en la escuela.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 16</span>
+        <div class="item-question">Los factores de riesgo y señales de alerta temprana en la escuela permiten al docente:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Detectar cambios bruscos de conducta, aislamiento o bajo rendimiento para activar acciones preventivas y de acompañamiento oportuno.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La detección temprana facilita la intervención preventiva antes de que las situaciones escalen a violencias graves.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-handshake-angle"></i> Módulos 4, 5 y 6: Mediación, Ruta Integral e Inclusión (Preguntas 17 a 32)
+    </div>
+    <article class="item-card">
+        <span class="item-num">Pregunta 17</span>
+        <div class="item-question">En el enfoque de convivencia escolar, ¿cómo se entiende el &#x27;conflicto&#x27; entre miembros de la comunidad educativa?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Como una situación natural e inherente a las relaciones humanas que, manejada pedagógicamente, es una oportunidad de aprendizaje y construcción de acuerdos.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El conflicto no es sinónimo de violencia; su gestión pacífica desarrolla habilidades socioemocionales y democráticas.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 18</span>
+        <div class="item-question">¿Cuál es la finalidad principal de la &#x27;mediación escolar&#x27; como estrategia de resolución pacífica?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Facilitar el diálogo voluntario y respetuoso entre las partes en conflicto para que ellas mismas construyan acuerdos mutuamente satisfactorios.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> En la mediación el tercero facilita el diálogo y la escucha activa, sin imponer decisiones ni juzgar.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 19</span>
+        <div class="item-question">La &#x27;justicia restaurativa&#x27; en el ámbito escolar se diferencia de la justicia punitiva tradicional porque se enfoca principalmente en:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Reconocer el daño causado, promover la responsabilidad activa, reparar el daño en la medida de lo posible y restablecer las relaciones comunitarias.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Las prácticas restaurativas transforman el conflicto en aprendizaje moral, empatía y reparación del vínculo.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 20</span>
+        <div class="item-question">Los &#x27;círculos de diálogo&#x27; en el aula son una práctica restaurativa diseñada para:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Crear un espacio seguro de palabra igualitaria, escucha empática y construcción colectiva de acuerdos de convivencia.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Los círculos de diálogo fortalecen la cohesión del grupo, la confianza y la corresponsabilidad en el aula.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 21</span>
+        <div class="item-question">La &#x27;disciplina positiva&#x27; en la gestión pedagógica del aula se fundamenta en:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> C) La combinación equilibrada de firmeza (normas y límites claros) y amabilidad (respeto mutuo, dignidad y consecuencias lógicas educativas).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La disciplina positiva enseña autorregulación y respeto a través de límites coherentes y relaciones afectivas seguras.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 22</span>
+        <div class="item-question">¿Cuál es el límite ético y legal fundamental de la mediación escolar?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Nunca debe utilizarse la mediación en situaciones de vulneración grave de derechos, acoso sistemático con fuerte asimetría de poder, violencia sexual o presuntos delitos (Situaciones Tipo III).</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La mediación exige voluntariedad y equilibrio de poder; ante delitos o violencias graves proceden protocolos de protección inmediata.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 23</span>
+        <div class="item-question">De acuerdo con la Ley 1620 de 2013, los cuatro componentes de la Ruta de Atención Integral para la Convivencia Escolar son:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Promoción, Prevención, Atención y Seguimiento.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Estos cuatro componentes garantizan una gestión integral que va más allá de la atención reactiva de conflictos.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 24</span>
+        <div class="item-question">Según el artículo 40 del Decreto 1965 de 2013, las &#x27;Situaciones Tipo I&#x27; corresponden a:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Conflictos manejados inadecuadamente y situaciones esporádicas que inciden negativamente en el clima escolar sin generar daños al cuerpo ni a la salud.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Las Situaciones Tipo I se resuelven de manera pedagógica, restaurativa y mediante mediación escolar.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 25</span>
+        <div class="item-question">Las &#x27;Situaciones Tipo II&#x27; en el Decreto 1965 de 2013 comprenden:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Situaciones de agresión escolar, acoso escolar (bullying) y ciberacoso que no revistan comisión de delito, pero se presenten de manera repetida o causen daño al cuerpo o a la salud sin generar incapacidad.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Las Situaciones Tipo II exigen atención inmediata, comunicación a familias, medidas de protección y reporte al Comité Escolar de Convivencia.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 26</span>
+        <div class="item-question">¿Qué caracteriza a las &#x27;Situaciones Tipo III&#x27; y cuál es la acción inmediata obligatoria?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Son situaciones de agresión escolar que sean constitutivas de presuntos delitos; obligan a activar atención en salud si aplica, informar a familias y poner el caso de manera inmediata en conocimiento de la Policía Nacional o autoridades competentes.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Ante presuntos delitos (Situaciones Tipo III), la remisión inmediata a autoridades externas es un deber legal ineludible.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 27</span>
+        <div class="item-question">¿Para qué sirve el Sistema de Información Unificado de Convivencia Escolar (SIUCE)?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Para identificar, registrar y hacer seguimiento estadístico y de gestión a los casos de acoso, violencia escolar y vulneración de derechos reportados en el sistema educativo.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El SIUCE permite el monitoreo oficial y la toma de decisiones de política pública en convivencia escolar.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 28</span>
+        <div class="item-question">En la activación de rutas interinstitucionales para la protección integral de niños, niñas y adolescentes, ¿cuáles entidades articulan acciones con la escuela?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) ICBF, Comisarías de Familia, Policía de Infancia y Adolescencia, sector salud (EPS/hospitales) y Fiscalía cuando proceda.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La corresponsabilidad interinstitucional garantiza el restablecimiento efectivo de los derechos de los menores.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 29</span>
+        <div class="item-question">Respecto al registro, documentación y confidencialidad de los casos de convivencia escolar, el docente y directivo deben:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Llevar actas objetivas, verificables y en custodia reservada, protegiendo los datos personales sensibles conforme a la Ley 1581 de 2012 y la Ley 1098 de 2006.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La reserva legal protege la intimidad, dignidad y debido proceso de los menores de edad.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 30</span>
+        <div class="item-question">Desde la gestión pedagógica del aula y el enfoque de educación inclusiva (Decreto 1421 de 2017), ¿cómo contribuye el DUA a un ambiente escolar protector?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Ofreciendo múltiples formas de motivación, representación y expresión que reducen la frustración, valoran la diversidad y promueven la participación equitativa de todos los estudiantes.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Un aula accesible e inclusiva reduce las barreras para la participación y previene la exclusión escolar.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 31</span>
+        <div class="item-question">En contextos rurales y multiculturales, la gestión de la convivencia escolar debe priorizar:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) El diálogo intercultural, el respeto por las identidades étnicas y comunitarias y la articulación con familias y líderes territoriales.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La convivencia intercultural reconoce y valora la diversidad territorial, étnica y cultural del país.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 32</span>
+        <div class="item-question">La corresponsabilidad entre familia, escuela y comunidad en la convivencia escolar significa que:</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Los tres actores comparten deberes articulados en la formación ciudadana, el cuidado afectivo y la protección integral de niños, niñas y adolescentes.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El artículo 10 de la Ley 1098 de 2006 establece la corresponsabilidad de familia, sociedad y Estado.</div>
+    </article>
+
+    <div class="module-header">
+        <i class="fas fa-balance-scale"></i> Aplicación Práctica: Casos de Convivencia Escolar (Preguntas 33 a 40)
+    </div>
+    <article class="item-card">
+        <span class="item-num">Pregunta 33</span>
+        <div class="item-question">CASO 1: Durante un descanso, dos estudiantes de grado sexto discuten por el turno en la cancha y se lanzan insultos aislados sin agresiones físicas ni antecedentes previos de acoso. ¿Cómo se clasifica y maneja esta situación según el Decreto 1965 de 2013?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Como Situación Tipo I: se realiza mediación pedagógica, escucha activa de ambas partes, reflexión sobre acuerdos y seguimiento en el aula.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Un conflicto esporádico sin daño físico ni repetición corresponde a Situación Tipo I y se aborda mediante mediación y prácticas restaurativas.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 34</span>
+        <div class="item-question">CASO 2: Una estudiante de octavo reporta que durante tres meses varias compañeras la han excluido deliberadamente, le han escondido sus útiles y se burlan de ella en un grupo de mensajería. ¿Qué tipo de situación es y cuál es el protocolo correcto?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Situación Tipo II (acoso escolar y ciberacoso repetitivo): atención inmediata, protección a la víctima, informe a acudientes, reporte al Comité Escolar de Convivencia y acciones restaurativas y de seguimiento.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La repetición, intencionalidad y uso de medios digitales configuran Situación Tipo II con activación obligatoria de protocolo.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 35</span>
+        <div class="item-question">CASO 3: Un estudiante confiesa con temor a su director de grupo que un adulto cercano lo está tocando indebidamente en su casa. ¿Cuál debe ser la actuación inmediata del docente?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Brindar contención emocional sin interrogar ni revictimizar, activar de inmediato el protocolo de Situación Tipo III ante la rectoría para remitir el caso a ICBF/Comisaría de Familia/Policía de Infancia y Adolescencia y sector salud, y mantener estricta confidencialidad.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La presunta violencia sexual es una Situación Tipo III que exige reporte inmediato a autoridades de protección y salud, sin revictimizar.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 36</span>
+        <div class="item-question">CASO 4: Un padre de familia acude muy alterado y gritando al colegio porque su hijo tuvo un llamado de atención en clase. Aplicando comunicación asertiva y manejo de situaciones difíciles, ¿cómo debe proceder el docente?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Mantener la calma, invitar al padre a un espacio privado, escuchar activamente su preocupación, exponer los hechos de forma objetiva y respetuosa y acordar compromisos centrados en el bienestar del estudiante.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> La autorregulación, el espacio privado y el enfoque objetivo permiten desescalar el conflicto con las familias.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 37</span>
+        <div class="item-question">CASO 5: En un colegio se descubre que un grupo de estudiantes creó imágenes falsas ofensivas con inteligencia artificial (deepfakes) usando la foto de una compañera y las difundió en redes. ¿Qué medida institucional procede?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Activar la Ruta de Atención Integral (Situación Tipo II/III según el impacto y posible delito informático/violación de imagen), proteger a la víctima, citar a familias, reportar al Comité de Convivencia e implementar talleres de ética y ciudadanía digital.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> El uso de IA para vulnerar la imagen y dignidad escolar exige protección de la víctima, debido proceso y educación en ciudadanía digital.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 38</span>
+        <div class="item-question">CASO 6: Un estudiante con discapacidad psicosocial y Trastorno por Déficit de Atención recibe burlas constantes de algunos compañeros durante las exposiciones. ¿Qué estrategia articula convivencia e inclusión?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Activar la Ruta de Atención Integral contra la discriminación, aplicar ajustes razonables desde el DUA/PIAR (múltiples formas de expresión) y desarrollar círculos de empatía y aprendizaje cooperativo con todo el curso.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Integra la protección contra la discriminación (Ley 1620) con los ajustes razonables del Decreto 1421 de 2017.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 39</span>
+        <div class="item-question">CASO 7: El Comité Escolar de Convivencia decide suspender por diez días a un estudiante sin haberle escuchado sus descargos ni citado a sus padres, argumentando que &#x27;hay testigos&#x27;. ¿Qué vicio legal presenta esta decisión?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Vulnera el derecho fundamental al debido proceso (descargos, contradicción, proporcionalidad y participación de los representantes legales), por lo que la medida carece de validez jurídica.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Toda medida disciplinaria escolar debe respetar estrictamente el debido proceso y los procedimientos del Manual de Convivencia.</div>
+    </article>
+    <article class="item-card">
+        <span class="item-num">Pregunta 40</span>
+        <div class="item-question">CASO 8: Al diseñar un proyecto institucional de mejoramiento de la convivencia escolar para el año lectivo, ¿qué elemento garantiza que tenga impacto real y sostenible?</div>
+        <div class="correct-answer-box"><i class="fas fa-check-circle"></i><span><strong>Respuesta:</strong> B) Partir de un diagnóstico participativo del clima escolar, integrar acciones de promoción/prevención en el currículo, involucrar a familias y estudiantes, y definir metas e indicadores verificables de seguimiento.</span></div>
+        <div class="justification-box"><strong>Justificación:</strong> Un proyecto de convivencia efectivo articula diagnóstico, participación comunitaria, transversalización curricular y seguimiento con indicadores.</div>
+    </article>
+
+</div>
+
+</body>
+</html>

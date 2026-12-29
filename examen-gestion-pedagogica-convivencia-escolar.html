@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Final: Gestión Pedagógica de la Convivencia Escolar | Instituto Técnico Élite</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f3f5f8; color: #1f2a44; }
+
+        /* NAVBAR */
+        .navbar { background: #1f3565; color: white; display: flex; justify-content: space-between; align-items: center; padding: 15px 60px; position: sticky; top: 0; z-index: 1000; }
+        .logo { font-weight: 600; font-size: 18px; }
+        .navbar nav { display: flex; align-items: center; }
+        .navbar nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 15px; transition: opacity 0.3s; }
+        .navbar nav a:hover { opacity: 0.8; }
+        .btn-blanco { background: white; color: #1f3565 !important; padding: 6px 14px; border-radius: 6px; font-weight: 600; }
+        .menu-toggle { display: none; font-size: 26px; cursor: pointer; }
+
+        /* PORTADA */
+        .hero { height: 180px; background: linear-gradient(rgba(31,53,101,0.85),rgba(42,82,152,0.85)), url("https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80"); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 0 20px; }
+        .hero h1 { font-size: 25px; max-width: 920px; }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor { padding: 40px 20px; max-width: 950px; margin: auto; }
+        .form-evaluacion { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+
+        /* PESTAÑAS (TABS) */
+        .tab-buttons { display: flex; border-bottom: 2px solid #e0e6ed; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn { background: none; border: none; padding: 15px 20px; font-size: 15px; font-weight: 600; color: #666; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s; flex-grow: 1; text-align: center; }
+        .tab-btn:hover { color: #1f3565; background: #f8fafc; }
+        .tab-btn.active { color: #1f3565; border-bottom: 3px solid #1f3565; background: #f0f4f8; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ESTILOS DE CAMPOS Y PREGUNTAS */
+        .section-title { color: #1f3565; border-bottom: 2px solid #e0e6ed; padding-bottom: 10px; margin-bottom: 25px; margin-top: 20px; font-size: 20px; }
+        .form-group { margin-bottom: 20px; transition: all 0.3s; }
+        label.field-label { display: block; font-weight: bold; color: #333; margin-bottom: 8px; font-size: 14.5px; }
+        input[type="text"], input[type="date"] { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; transition: border-color 0.3s, box-shadow 0.3s; }
+        input[type="text"]:focus, input[type="date"]:focus { border-color: #1f3565; outline: none; box-shadow: 0 0 0 3px rgba(31,53,101,0.1); }
+
+        .question-block { background: #f9fafb; padding: 20px; border-radius: 8px; margin-bottom: 18px; border-left: 4px solid #1f3565; transition: all 0.3s; }
+        .question-text { font-weight: 600; margin-bottom: 15px; color: #1f2a44; font-size: 15.5px; line-height: 1.45; }
+        .options-group label { display: flex; align-items: flex-start; padding: 12px 14px; background: white; border: 1px solid #e0e6ed; border-radius: 6px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; font-size: 14.5px; line-height: 1.4; color: #334155; }
+        .options-group label:hover { border-color: #1f3565; background: #f0f4f8; }
+        .options-group input[type="radio"] { margin-right: 12px; margin-top: 3px; width: 18px; height: 18px; accent-color: #1f3565; flex-shrink: 0; }
+
+        /* AVISO INTENTOS */
+        #avisoIntentos { margin-bottom: 18px; }
+        .aviso-box { padding: 11px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+        .aviso-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+        .aviso-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+        .aviso-block { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+        /* VALIDACIÓN VISUAL */
+        .error-highlight { border-color: #dc3545 !important; box-shadow: 0 0 5px rgba(220, 53, 69, 0.4); }
+        .question-block.error-highlight { border-left: 4px solid #dc3545 !important; background-color: #fff8f8 !important; }
+
+        /* BOTONES */
+        .action-buttons { display: flex; justify-content: space-between; margin-top: 30px; border-top: 2px solid #e0e6ed; padding-top: 25px; }
+        .btn-nav { background: #e2e8f0; color: #1f2a44; padding: 12px 25px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .btn-nav:hover { background: #cbd5e1; }
+        .btn-enviar { background: #1f3565; color: white; padding: 15px 40px; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.3s; }
+        .btn-enviar:hover:not(:disabled) { background: #152446; box-shadow: 0 4px 10px rgba(31,53,101,0.3); }
+        .btn-enviar:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        /* WHATSAPP */
+        .whatsapp { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; }
+
+        /* MODALES */
+        .modal-overlay, .loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: opacity 0.3s; }
+        .modal-overlay { background: rgba(0,0,0,0.6); }
+        .loading-overlay { background: rgba(255,255,255,0.95); flex-direction: column; z-index: 3000; }
+        .modal-overlay.active, .loading-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box { background: white; padding: 30px; border-radius: 12px; text-align: center; max-width: 420px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: translateY(-20px); transition: transform 0.3s; }
+        .modal-overlay.active .modal-box { transform: translateY(0); }
+        .modal-icon { font-size: 50px; color: #dc3545; margin-bottom: 15px; }
+        .modal-title { color: #1f3565; font-size: 22px; margin-bottom: 10px; }
+        .modal-text { color: #555; font-size: 15px; margin-bottom: 20px; }
+        .btn-cerrar-modal { background: #1f3565; color: white; border: none; padding: 10px 25px; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #1f3565; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin-bottom: 15px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* RESULTADO FINAL */
+        #resultadoFinal { display: none; text-align: center; padding: 20px 0; }
+        .resultado-card { background: white; max-width: 650px; margin: auto; padding: 40px 30px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .nota-circulo { width: 130px; height: 130px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 800; color: white; margin: 0 auto 20px auto; }
+        .nota-aprobado { background: #10b981; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35); }
+        .nota-reprobado { background: #ef4444; box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35); }
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+            .navbar { padding: 15px 25px; }
+            .menu-toggle { display: block; }
+            .navbar nav { position: absolute; top: 65px; left: 0; width: 100%; background: #1f3565; flex-direction: column; display: none; }
+            .navbar nav a { margin: 15px 0; }
+            .navbar nav.active { display: flex; }
+            .action-buttons { flex-direction: column; gap: 15px; }
+            .btn-nav, .btn-enviar { width: 100%; justify-content: center; }
+            .hero h1 { font-size: 19px; }
+            .tab-btn { padding: 10px; font-size: 14px; width: 100%; border-bottom: 1px solid #e0e6ed; }
+            .tab-btn.active { border-bottom: 1px solid #1f3565; border-left: 4px solid #1f3565; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="modal-overlay" id="alertaModal">
+        <div class="modal-box">
+            <i class="fas fa-exclamation-circle modal-icon"></i>
+            <h3 class="modal-title">Preguntas Pendientes</h3>
+            <p class="modal-text">Hemos marcado en rojo las preguntas sin responder y nos desplazamos a la sección correspondiente.</p>
+            <button class="btn-cerrar-modal" onclick="cerrarModal()">Entendido</button>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingPdf">
+        <div class="spinner"></div>
+        <h3 style="color:#1f3565;">Procesando y Calificando Evaluación...</h3>
+        <p style="color:#666;">Guardando registro institucional en tiempo real.</p>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">Instituto Técnico Élite</div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="menu">
+            <a href="inicio.html">Inicio</a>
+            <a href="oferta-academica.html">Oferta Académica</a>
+            <a href="pagos-en-linea.html">Pagos en línea</a>
+            <a href="quienes-somos.html">Quiénes somos</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="certificados.html">Certificados</a>
+            <a class="btn-blanco" href="https://INSTITUTOELITE.q10.com/Preinscripcion">Inscribirse</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="heroSection">
+        <h1>Evaluación Final: Diplomado en Gestión Pedagógica de la Convivencia Escolar, Prevención de Violencias y Resolución de Conflictos</h1>
+    </section>
+
+    <section class="contenedor">
+        <div class="form-evaluacion" id="contenedorForm">
+            <form id="evaluacionForm" novalidate>
+                
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-user-graduate"></i> Datos del Estudiante / Profesional</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px;">
+                        <div class="form-group">
+                            <label class="field-label">Nombre del estudiante:</label>
+                            <input type="text" id="nombreEstudiante" required placeholder="Nombres y Apellidos">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Profesión / Área:</label>
+                            <input type="text" id="profesionEstudiante" value="Docente / Directivo Docente" required placeholder="Su profesión o área">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Documento de identidad:</label>
+                            <input type="text" id="documentoEstudiante" required placeholder="Ej. 1000123456" onblur="verificarIntentos(this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Fecha:</label>
+                            <input type="date" id="fechaActual" required>
+                        </div>
+                    </div>
+                    <div id="avisoIntentos"></div>
+                </div>
+
+                <!-- CONTROLES DE PESTAÑAS -->
+                <div class="tab-buttons" id="tabControls">
+                    <button type="button" class="tab-btn active" onclick="openTab(event, 'tab1')">1. Normativa, Socioemocional y Prevención (1-16)</button>
+                    <button type="button" class="tab-btn" onclick="openTab(event, 'tab2')">2. Mediación, Ruta Integral e Inclusión (17-32)</button>
+                    <button type="button" class="tab-btn" onclick="openTab(event, 'tab3')">3. Casos Prácticos de Convivencia Escolar (33-40)</button>
+                </div>
+
+                <!-- PESTAÑA 1 -->
+                <div id="tab1" class="tab-content active">
+                    <h2 class="section-title"><i class="fas fa-shield-heart"></i> Módulos 1, 2 y 3: Marco Normativo, Educación Socioemocional y Prevención de Violencias</h2>
+
+                    <!-- P1 -->
+                    <div class="question-block">
+                        <div class="question-text">1. De acuerdo con la Ley 115 de 1994 y la Ley 1620 de 2013, ¿cuál es el propósito central del Sistema Nacional de Convivencia Escolar?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P1" value="A"> A) Aplicar sanciones expulsivas inmediatas ante cualquier desacuerdo entre estudiantes.</label>
+                            <label><input type="radio" name="P1" value="B" data-correct="true"> B) Promover y fortalecer la formación ciudadana, el ejercicio de los derechos humanos, sexuales y reproductivos y la prevención y mitigación de la violencia escolar.</label>
+                            <label><input type="radio" name="P1" value="C"> C) Delegar exclusivamente a la policía la disciplina diaria dentro de las aulas de clase.</label>
+                            <label><input type="radio" name="P1" value="D"> D) Reemplazar el Proyecto Educativo Institucional (PEI) por un código penal estudiantil.</label>
+                        </div>
+                    </div>
+
+                    <!-- P2 -->
+                    <div class="question-block">
+                        <div class="question-text">2. En el marco del Decreto 1075 de 2015, ¿cómo debe concebirse la actualización y resignificación del Manual de Convivencia?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P2" value="A"> A) Como un documento redactado unilateralmente por el rector sin consultar a la comunidad.</label>
+                            <label><input type="radio" name="P2" value="B" data-correct="true"> B) Como una herramienta pedagógica participativa que incorpora derechos, deberes, la Ruta de Atención Integral y los protocolos de convivencia.</label>
+                            <label><input type="radio" name="P2" value="C"> C) Como un listado secreto de castigos corporales y suspensiones indefinidas.</label>
+                            <label><input type="radio" name="P2" value="D"> D) Como un anexo opcional que no requiere aprobación del Consejo Directivo.</label>
+                        </div>
+                    </div>
+
+                    <!-- P3 -->
+                    <div class="question-block">
+                        <div class="question-text">3. ¿Qué principio garantiza que ningún estudiante sea sancionado en la institución educativa sin ser escuchado, conocer los cargos y presentar sus descargos?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P3" value="A"> A) El principio de arbitrariedad administrativa.</label>
+                            <label><input type="radio" name="P3" value="B" data-correct="true"> B) El derecho fundamental al debido proceso (artículo 29 de la Constitución Política).</label>
+                            <label><input type="radio" name="P3" value="C"> C) La promoción automática de grado.</label>
+                            <label><input type="radio" name="P3" value="D"> D) La confidencialidad absoluta frente a los padres de familia.</label>
+                        </div>
+                    </div>
+
+                    <!-- P4 -->
+                    <div class="question-block">
+                        <div class="question-text">4. Según la Ley 1620 de 2013, ¿quién lidera y preside el Comité Escolar de Convivencia en la institución educativa?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P4" value="A"> A) El personero estudiantil de forma exclusiva.</label>
+                            <label><input type="radio" name="P4" value="B" data-correct="true"> B) El rector del establecimiento educativo.</label>
+                            <label><input type="radio" name="P4" value="C"> C) El jefe de mantenimiento de la planta física.</label>
+                            <label><input type="radio" name="P4" value="D"> D) Un representante externo de la alcaldía municipal.</label>
+                        </div>
+                    </div>
+
+                    <!-- P5 -->
+                    <div class="question-block">
+                        <div class="question-text">5. Dentro de las responsabilidades pedagógicas del docente frente a la convivencia escolar se encuentra:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P5" value="A"> A) Ignorar los conflictos en el descanso porque ocurren fuera de su clase.</label>
+                            <label><input type="radio" name="P5" value="B" data-correct="true"> B) Transformar las prácticas pedagógicas para fomentar el respeto, identificar factores de riesgo y activar oportunamente los protocolos institucionales.</label>
+                            <label><input type="radio" name="P5" value="C"> C) Investigar penalmente los delitos cometidos por menores de edad.</label>
+                            <label><input type="radio" name="P5" value="D"> D) Publicar en redes sociales los nombres de los estudiantes involucrados en conflictos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P6 -->
+                    <div class="question-block">
+                        <div class="question-text">6. En la educación socioemocional aplicada a la escuela, ¿qué es la &#x27;autorregulación emocional&#x27;?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P6" value="A"> A) Reprimir y ocultar permanentemente todas las emociones negativas.</label>
+                            <label><input type="radio" name="P6" value="B" data-correct="true"> B) La capacidad de identificar, comprender y gestionar de manera constructiva las propias emociones, impulsos y frustraciones ante situaciones difíciles.</label>
+                            <label><input type="radio" name="P6" value="C"> C) Reaccionar impulsivamente para imponer respeto mediante el miedo.</label>
+                            <label><input type="radio" name="P6" value="D"> D) Evitar cualquier interacción con los compañeros de clase.</label>
+                        </div>
+                    </div>
+
+                    <!-- P7 -->
+                    <div class="question-block">
+                        <div class="question-text">7. ¿Qué caracteriza a la &#x27;comunicación asertiva&#x27; en la resolución de conflictos entre docentes, estudiantes y familias?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P7" value="A" data-correct="true"> A) Expresar ideas y límites con claridad, firmeza y respeto, sin agredir ni someterse pasivamente.</label>
+                            <label><input type="radio" name="P7" value="B"> B) Imponer la propia opinión gritando para terminar rápido la discusión.</label>
+                            <label><input type="radio" name="P7" value="C"> C) Guardar silencio frente a las injusticias para evitar incomodar a los demás.</label>
+                            <label><input type="radio" name="P7" value="D"> D) Usar el sarcasmo y la burla como mecanismos de corrección.</label>
+                        </div>
+                    </div>
+
+                    <!-- P8 -->
+                    <div class="question-block">
+                        <div class="question-text">8. Las competencias ciudadanas en el ámbito escolar buscan que niños, niñas y adolescentes desarrollen habilidades para:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P8" value="A"> A) Competir individualmente sin preocuparse por el bienestar colectivo.</label>
+                            <label><input type="radio" name="P8" value="B" data-correct="true"> B) Participar democráticamente, valorar la pluralidad, resolver conflictos pacíficamente y defender los derechos humanos.</label>
+                            <label><input type="radio" name="P8" value="C"> C) Memorizar fechas históricas sin relacionarlas con su vida cotidiana.</label>
+                            <label><input type="radio" name="P8" value="D"> D) Obedecer órdenes sin cuestionar situaciones de vulneración de derechos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P9 -->
+                    <div class="question-block">
+                        <div class="question-text">9. ¿Por qué es clave el bienestar emocional y la salud mental escolar en la prevención de conductas agresivas?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P9" value="A"> A) Porque no tienen ninguna relación con el comportamiento en el aula.</label>
+                            <label><input type="radio" name="P9" value="B" data-correct="true"> B) Porque los entornos afectivamente seguros reducen el estrés tóxico, fortalecen la empatía y ofrecen factores protectores frente a la violencia.</label>
+                            <label><input type="radio" name="P9" value="C"> C) Porque reemplazan la enseñanza de las áreas fundamentales del currículo.</label>
+                            <label><input type="radio" name="P9" value="D"> D) Porque permiten diagnosticar trastornos psiquiátricos sin apoyo de salud.</label>
+                        </div>
+                    </div>
+
+                    <!-- P10 -->
+                    <div class="question-block">
+                        <div class="question-text">10. En el contexto educativo, ¿qué diferencia al &#x27;acoso escolar&#x27; (bullying) de un conflicto ocasional entre estudiantes?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P10" value="A"> A) No existe ninguna diferencia; cualquier discusión es bullying.</label>
+                            <label><input type="radio" name="P10" value="B" data-correct="true"> B) El acoso escolar implica una conducta negativa intencional, repetitiva y sistemática con desequilibrio de poder entre agresor(es) y víctima.</label>
+                            <label><input type="radio" name="P10" value="C"> C) El bullying solo ocurre de manera física y nunca de forma verbal o psicológica.</label>
+                            <label><input type="radio" name="P10" value="D"> D) El conflicto ocasional siempre constituye un delito penal.</label>
+                        </div>
+                    </div>
+
+                    <!-- P11 -->
+                    <div class="question-block">
+                        <div class="question-text">11. De acuerdo con la Ley 1620 de 2013 y el Decreto 1965 de 2013, el &#x27;ciberacoso escolar&#x27; (ciberbullying) se entiende como:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P11" value="A"> A) Una falla técnica del servidor de internet del colegio.</label>
+                            <label><input type="radio" name="P11" value="B" data-correct="true"> B) Toda forma de intimidación con uso deliberado de tecnologías de información (internet, redes sociales, mensajería) para ejercer maltrato psicológico y continuado.</label>
+                            <label><input type="radio" name="P11" value="C"> C) Un juego en línea permitido durante el horario de recreo.</label>
+                            <label><input type="radio" name="P11" value="D"> D) Una conducta privada sobre la cual el colegio nunca puede intervenir pedagógicamente.</label>
+                        </div>
+                    </div>
+
+                    <!-- P12 -->
+                    <div class="question-block">
+                        <div class="question-text">12. Frente al uso de inteligencia artificial para manipular imágenes o audios (deepfakes) con fines de burla o humillación en el colegio, la institución debe:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P12" value="A"> A) Minimizar el hecho porque las imágenes no son reales.</label>
+                            <label><input type="radio" name="P12" value="B" data-correct="true"> B) Considerarlo una grave vulneración a la dignidad, imagen y datos personales, activando la Ruta de Atención Integral (Situación Tipo II o III según corresponda).</label>
+                            <label><input type="radio" name="P12" value="C"> C) Felicitar a los estudiantes por su creatividad tecnológica.</label>
+                            <label><input type="radio" name="P12" value="D"> D) Prohibir definitivamente las computadoras en el aula sin educar en ciudadanía digital.</label>
+                        </div>
+                    </div>
+
+                    <!-- P13 -->
+                    <div class="question-block">
+                        <div class="question-text">13. En la prevención de violencias basadas en género (VBG) en entornos escolares, la práctica pedagógica adecuada consiste en:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P13" value="A"> A) Reforzar estereotipos tradicionales que limitan los roles de niñas y niños.</label>
+                            <label><input type="radio" name="P13" value="B" data-correct="true"> B) Promover la equidad, el respeto por el cuerpo, la eliminación de estereotipos y la atención protectora sin revictimización ante cualquier denuncia.</label>
+                            <label><input type="radio" name="P13" value="C"> C) Ocultar los casos para proteger la imagen pública del colegio.</label>
+                            <label><input type="radio" name="P13" value="D"> D) Culpar a la víctima por su forma de vestir o expresarse.</label>
+                        </div>
+                    </div>
+
+                    <!-- P14 -->
+                    <div class="question-block">
+                        <div class="question-text">14. ¿Cuál es la actuación obligatoria de un docente cuando identifica señales de alerta o recibe el relato de una posible violencia sexual contra un menor?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P14" value="A"> A) Confrontar al presunto agresor junto con la víctima en el aula.</label>
+                            <label><input type="radio" name="P14" value="B" data-correct="true"> B) Garantizar protección inmediata, escuchar sin juzgar ni revictimizar, mantener confidencialidad y activar de inmediato el protocolo de Situación Tipo III ante directivos y autoridades competentes.</label>
+                            <label><input type="radio" name="P14" value="C"> C) Investigar por su cuenta durante varios meses antes de informar a alguien.</label>
+                            <label><input type="radio" name="P14" value="D"> D) Pedir al estudiante que guarde silencio para evitar escándalos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P15 -->
+                    <div class="question-block">
+                        <div class="question-text">15. Frente a conductas de discriminación, racismo o exclusión escolar, el enfoque pedagógico de convivencia exige:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P15" value="A"> A) Ignorar los comentarios ofensivos diciendo que son &#x27;bromas normales&#x27;.</label>
+                            <label><input type="radio" name="P15" value="B" data-correct="true"> B) Sancionar y prevenir toda forma de discriminación, promoviendo la interculturalidad, el respeto a la diversidad y la inclusión.</label>
+                            <label><input type="radio" name="P15" value="C"> C) Agrupar en salones separados a los estudiantes según su origen étnico o cultural.</label>
+                            <label><input type="radio" name="P15" value="D"> D) Pedir al estudiante discriminado que cambie de colegio.</label>
+                        </div>
+                    </div>
+
+                    <!-- P16 -->
+                    <div class="question-block">
+                        <div class="question-text">16. Los factores de riesgo y señales de alerta temprana en la escuela permiten al docente:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P16" value="A"> A) Etiquetar permanentemente a los estudiantes como &#x27;problemáticos&#x27;.</label>
+                            <label><input type="radio" name="P16" value="B" data-correct="true"> B) Detectar cambios bruscos de conducta, aislamiento o bajo rendimiento para activar acciones preventivas y de acompañamiento oportuno.</label>
+                            <label><input type="radio" name="P16" value="C"> C) Aplicar sanciones disciplinarias antes de que ocurra cualquier hecho.</label>
+                            <label><input type="radio" name="P16" value="D"> D) Sustituir la intervención de la familia y los servicios de salud.</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <div></div>
+                        <button type="button" class="btn-nav" onclick="irA('tab2')">Siguiente: Mediación y Ruta Integral <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 2 -->
+                <div id="tab2" class="tab-content">
+                    <h2 class="section-title"><i class="fas fa-handshake-angle"></i> Módulos 4, 5 y 6: Mediación Pedagógica, Ruta de Atención Integral y Gestión del Aula</h2>
+
+                    <!-- P17 -->
+                    <div class="question-block">
+                        <div class="question-text">17. En el enfoque de convivencia escolar, ¿cómo se entiende el &#x27;conflicto&#x27; entre miembros de la comunidad educativa?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P17" value="A"> A) Como un fracaso absoluto de la institución que siempre termina en violencia.</label>
+                            <label><input type="radio" name="P17" value="B" data-correct="true"> B) Como una situación natural e inherente a las relaciones humanas que, manejada pedagógicamente, es una oportunidad de aprendizaje y construcción de acuerdos.</label>
+                            <label><input type="radio" name="P17" value="C"> C) Como un delito grave que debe ser atendido siempre por la Fiscalía.</label>
+                            <label><input type="radio" name="P17" value="D"> D) Como un problema exclusivo de los estudiantes de secundaria.</label>
+                        </div>
+                    </div>
+
+                    <!-- P18 -->
+                    <div class="question-block">
+                        <div class="question-text">18. ¿Cuál es la finalidad principal de la &#x27;mediación escolar&#x27; como estrategia de resolución pacífica?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P18" value="A"> A) Que un tercero imparcial decida quién es el culpable y le imponga un castigo.</label>
+                            <label><input type="radio" name="P18" value="B" data-correct="true"> B) Facilitar el diálogo voluntario y respetuoso entre las partes en conflicto para que ellas mismas construyan acuerdos mutuamente satisfactorios.</label>
+                            <label><input type="radio" name="P18" value="C"> C) Obligar a la víctima de un delito grave a perdonar a su agresor.</label>
+                            <label><input type="radio" name="P18" value="D"> D) Evitar dejar cualquier registro o seguimiento de los acuerdos alcanzados.</label>
+                        </div>
+                    </div>
+
+                    <!-- P19 -->
+                    <div class="question-block">
+                        <div class="question-text">19. La &#x27;justicia restaurativa&#x27; en el ámbito escolar se diferencia de la justicia punitiva tradicional porque se enfoca principalmente en:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P19" value="A"> A) Aumentar las suspensiones y expulsiones como única medida correctiva.</label>
+                            <label><input type="radio" name="P19" value="B" data-correct="true"> B) Reconocer el daño causado, promover la responsabilidad activa, reparar el daño en la medida de lo posible y restablecer las relaciones comunitarias.</label>
+                            <label><input type="radio" name="P19" value="C"> C) Ignorar las consecuencias de las agresiones.</label>
+                            <label><input type="radio" name="P19" value="D"> D) Trasladar la responsabilidad exclusivamente a los padres sin involucrar al estudiante.</label>
+                        </div>
+                    </div>
+
+                    <!-- P20 -->
+                    <div class="question-block">
+                        <div class="question-text">20. Los &#x27;círculos de diálogo&#x27; en el aula son una práctica restaurativa diseñada para:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P20" value="A"> A) Exponer públicamente y avergonzar a quien cometió una falta.</label>
+                            <label><input type="radio" name="P20" value="B" data-correct="true"> B) Crear un espacio seguro de palabra igualitaria, escucha empática y construcción colectiva de acuerdos de convivencia.</label>
+                            <label><input type="radio" name="P20" value="C"> C) Evaluar contenidos de memoria en silencio.</label>
+                            <label><input type="radio" name="P20" value="D"> D) Reemplazar el Comité Escolar de Convivencia.</label>
+                        </div>
+                    </div>
+
+                    <!-- P21 -->
+                    <div class="question-block">
+                        <div class="question-text">21. La &#x27;disciplina positiva&#x27; en la gestión pedagógica del aula se fundamenta en:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P21" value="A"> A) La permisividad total sin normas ni límites claros.</label>
+                            <label><input type="radio" name="P21" value="B"> B) El autoritarismo basado en gritos, amenazas y castigos humillantes.</label>
+                            <label><input type="radio" name="P21" value="C" data-correct="true"> C) La combinación equilibrada de firmeza (normas y límites claros) y amabilidad (respeto mutuo, dignidad y consecuencias lógicas educativas).</label>
+                            <label><input type="radio" name="P21" value="D"> D) La delegación del control del salón al estudiante con mejor calificación.</label>
+                        </div>
+                    </div>
+
+                    <!-- P22 -->
+                    <div class="question-block">
+                        <div class="question-text">22. ¿Cuál es el límite ético y legal fundamental de la mediación escolar?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P22" value="A"> A) La mediación puede aplicarse a todos los casos, incluyendo violencia sexual y delitos graves.</label>
+                            <label><input type="radio" name="P22" value="B" data-correct="true"> B) Nunca debe utilizarse la mediación en situaciones de vulneración grave de derechos, acoso sistemático con fuerte asimetría de poder, violencia sexual o presuntos delitos (Situaciones Tipo III).</label>
+                            <label><input type="radio" name="P22" value="C"> C) La mediación solo está permitida entre docentes y nunca entre estudiantes.</label>
+                            <label><input type="radio" name="P22" value="D"> D) La mediación no tiene ningún límite normativo.</label>
+                        </div>
+                    </div>
+
+                    <!-- P23 -->
+                    <div class="question-block">
+                        <div class="question-text">23. De acuerdo con la Ley 1620 de 2013, los cuatro componentes de la Ruta de Atención Integral para la Convivencia Escolar son:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P23" value="A"> A) Vigilancia, Castigo, Expulsión y Archivo.</label>
+                            <label><input type="radio" name="P23" value="B" data-correct="true"> B) Promoción, Prevención, Atención y Seguimiento.</label>
+                            <label><input type="radio" name="P23" value="C"> C) Diagnóstico, Cobro, Sanción y Cierre.</label>
+                            <label><input type="radio" name="P23" value="D"> D) Matrícula, Evaluación, Graduación y Certificación.</label>
+                        </div>
+                    </div>
+
+                    <!-- P24 -->
+                    <div class="question-block">
+                        <div class="question-text">24. Según el artículo 40 del Decreto 1965 de 2013, las &#x27;Situaciones Tipo I&#x27; corresponden a:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P24" value="A"> A) Presuntos delitos contra la libertad, integridad y formación sexual.</label>
+                            <label><input type="radio" name="P24" value="B" data-correct="true"> B) Conflictos manejados inadecuadamente y situaciones esporádicas que inciden negativamente en el clima escolar sin generar daños al cuerpo ni a la salud.</label>
+                            <label><input type="radio" name="P24" value="C"> C) Agresiones físicas repetitivas que causan incapacidad médica.</label>
+                            <label><input type="radio" name="P24" value="D"> D) Casos de ciberacoso sistemático con difusión masiva de datos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P25 -->
+                    <div class="question-block">
+                        <div class="question-text">25. Las &#x27;Situaciones Tipo II&#x27; en el Decreto 1965 de 2013 comprenden:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P25" value="A"> A) Desacuerdos esporádicos resueltos en el aula en minutos.</label>
+                            <label><input type="radio" name="P25" value="B" data-correct="true"> B) Situaciones de agresión escolar, acoso escolar (bullying) y ciberacoso que no revistan comisión de delito, pero se presenten de manera repetida o causen daño al cuerpo o a la salud sin generar incapacidad.</label>
+                            <label><input type="radio" name="P25" value="C"> C) Únicamente robos cometidos fuera de la ciudad.</label>
+                            <label><input type="radio" name="P25" value="D"> D) Fallas de puntualidad injustificada al inicio de la jornada.</label>
+                        </div>
+                    </div>
+
+                    <!-- P26 -->
+                    <div class="question-block">
+                        <div class="question-text">26. ¿Qué caracteriza a las &#x27;Situaciones Tipo III&#x27; y cuál es la acción inmediata obligatoria?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P26" value="A"> A) Son conflictos leves que se resuelven con una disculpa verbal.</label>
+                            <label><input type="radio" name="P26" value="B" data-correct="true"> B) Son situaciones de agresión escolar que sean constitutivas de presuntos delitos; obligan a activar atención en salud si aplica, informar a familias y poner el caso de manera inmediata en conocimiento de la Policía Nacional o autoridades competentes.</label>
+                            <label><input type="radio" name="P26" value="C"> C) Son asuntos internos que el colegio debe ocultar para no afectar su prestigio.</label>
+                            <label><input type="radio" name="P26" value="D"> D) Deben resolverse exclusivamente mediante un círculo de diálogo entre víctima y agresor.</label>
+                        </div>
+                    </div>
+
+                    <!-- P27 -->
+                    <div class="question-block">
+                        <div class="question-text">27. ¿Para qué sirve el Sistema de Información Unificado de Convivencia Escolar (SIUCE)?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P27" value="A"> A) Para publicar en internet las fotografías de los estudiantes sancionados.</label>
+                            <label><input type="radio" name="P27" value="B" data-correct="true"> B) Para identificar, registrar y hacer seguimiento estadístico y de gestión a los casos de acoso, violencia escolar y vulneración de derechos reportados en el sistema educativo.</label>
+                            <label><input type="radio" name="P27" value="C"> C) Para calcular la nómina mensual de los docentes oficiales.</label>
+                            <label><input type="radio" name="P27" value="D"> D) Para reemplazar el boletín académico de notas.</label>
+                        </div>
+                    </div>
+
+                    <!-- P28 -->
+                    <div class="question-block">
+                        <div class="question-text">28. En la activación de rutas interinstitucionales para la protección integral de niños, niñas y adolescentes, ¿cuáles entidades articulan acciones con la escuela?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P28" value="A"> A) Únicamente empresas privadas de seguridad.</label>
+                            <label><input type="radio" name="P28" value="B" data-correct="true"> B) ICBF, Comisarías de Familia, Policía de Infancia y Adolescencia, sector salud (EPS/hospitales) y Fiscalía cuando proceda.</label>
+                            <label><input type="radio" name="P28" value="C"> C) Solo la oficina de turismo municipal.</label>
+                            <label><input type="radio" name="P28" value="D"> D) Exclusivamente la asociación de egresados.</label>
+                        </div>
+                    </div>
+
+                    <!-- P29 -->
+                    <div class="question-block">
+                        <div class="question-text">29. Respecto al registro, documentación y confidencialidad de los casos de convivencia escolar, el docente y directivo deben:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P29" value="A"> A) Comentar los detalles íntimos de los estudiantes en grupos abiertos de WhatsApp.</label>
+                            <label><input type="radio" name="P29" value="B" data-correct="true"> B) Llevar actas objetivas, verificables y en custodia reservada, protegiendo los datos personales sensibles conforme a la Ley 1581 de 2012 y la Ley 1098 de 2006.</label>
+                            <label><input type="radio" name="P29" value="C"> C) Omitir todo registro escrito para no dejar evidencia.</label>
+                            <label><input type="radio" name="P29" value="D"> D) Pegar las actas disciplinarias en la cartelera del patio principal.</label>
+                        </div>
+                    </div>
+
+                    <!-- P30 -->
+                    <div class="question-block">
+                        <div class="question-text">30. Desde la gestión pedagógica del aula y el enfoque de educación inclusiva (Decreto 1421 de 2017), ¿cómo contribuye el DUA a un ambiente escolar protector?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P30" value="A"> A) Eliminando las normas de convivencia para todos.</label>
+                            <label><input type="radio" name="P30" value="B" data-correct="true"> B) Ofreciendo múltiples formas de motivación, representación y expresión que reducen la frustración, valoran la diversidad y promueven la participación equitativa de todos los estudiantes.</label>
+                            <label><input type="radio" name="P30" value="C"> C) Separando a los estudiantes con discapacidad en un salón aparte.</label>
+                            <label><input type="radio" name="P30" value="D"> D) Exigiendo un único examen escrito estandarizado sin ajustes.</label>
+                        </div>
+                    </div>
+
+                    <!-- P31 -->
+                    <div class="question-block">
+                        <div class="question-text">31. En contextos rurales y multiculturales, la gestión de la convivencia escolar debe priorizar:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P31" value="A"> A) La imposición de una única cultura urbana ignorando los saberes locales.</label>
+                            <label><input type="radio" name="P31" value="B" data-correct="true"> B) El diálogo intercultural, el respeto por las identidades étnicas y comunitarias y la articulación con familias y líderes territoriales.</label>
+                            <label><input type="radio" name="P31" value="C"> C) La prohibición de hablar lenguas nativas en la escuela.</label>
+                            <label><input type="radio" name="P31" value="D"> D) La desvinculación de la comunidad en las actividades escolares.</label>
+                        </div>
+                    </div>
+
+                    <!-- P32 -->
+                    <div class="question-block">
+                        <div class="question-text">32. La corresponsabilidad entre familia, escuela y comunidad en la convivencia escolar significa que:</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P32" value="A"> A) La escuela es la única responsable de educar en valores y la familia no debe intervenir.</label>
+                            <label><input type="radio" name="P32" value="B" data-correct="true"> B) Los tres actores comparten deberes articulados en la formación ciudadana, el cuidado afectivo y la protección integral de niños, niñas y adolescentes.</label>
+                            <label><input type="radio" name="P32" value="C"> C) La familia debe reemplazar al docente en la planeación de clases.</label>
+                            <label><input type="radio" name="P32" value="D"> D) La comunidad solo interviene para organizar rifas.</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" class="btn-nav" onclick="irA('tab1')"><i class="fas fa-arrow-left"></i> Anterior</button>
+                        <button type="button" class="btn-nav" onclick="irA('tab3')">Siguiente: Casos Prácticos <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 3 -->
+                <div id="tab3" class="tab-content">
+                    <h2 class="section-title"><i class="fas fa-balance-scale"></i> Aplicación Práctica: Casos de Convivencia Escolar y Toma de Decisiones</h2>
+                    <p style="color: #64748b; margin-bottom: 25px;">Analice con criterio pedagógico, normativo y ético cada situación escolar y elija la decisión profesional más fundamentada.</p>
+
+                    <!-- P33 -->
+                    <div class="question-block">
+                        <div class="question-text">33. CASO 1: Durante un descanso, dos estudiantes de grado sexto discuten por el turno en la cancha y se lanzan insultos aislados sin agresiones físicas ni antecedentes previos de acoso. ¿Cómo se clasifica y maneja esta situación según el Decreto 1965 de 2013?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P33" value="A"> A) Como Situación Tipo III con remisión inmediata a la Fiscalía.</label>
+                            <label><input type="radio" name="P33" value="B" data-correct="true"> B) Como Situación Tipo I: se realiza mediación pedagógica, escucha activa de ambas partes, reflexión sobre acuerdos y seguimiento en el aula.</label>
+                            <label><input type="radio" name="P33" value="C"> C) Como expulsión definitiva del establecimiento educativo.</label>
+                            <label><input type="radio" name="P33" value="D"> D) Se ignora completamente sin hablar con ninguno de los dos.</label>
+                        </div>
+                    </div>
+
+                    <!-- P34 -->
+                    <div class="question-block">
+                        <div class="question-text">34. CASO 2: Una estudiante de octavo reporta que durante tres meses varias compañeras la han excluido deliberadamente, le han escondido sus útiles y se burlan de ella en un grupo de mensajería. ¿Qué tipo de situación es y cuál es el protocolo correcto?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P34" value="A"> A) Situación Tipo I resuelta solo con una advertencia verbal.</label>
+                            <label><input type="radio" name="P34" value="B" data-correct="true"> B) Situación Tipo II (acoso escolar y ciberacoso repetitivo): atención inmediata, protección a la víctima, informe a acudientes, reporte al Comité Escolar de Convivencia y acciones restaurativas y de seguimiento.</label>
+                            <label><input type="radio" name="P34" value="C"> C) Una broma normal de adolescentes sin importancia.</label>
+                            <label><input type="radio" name="P34" value="D"> D) Se sugiere a la víctima que se cambie de colegio.</label>
+                        </div>
+                    </div>
+
+                    <!-- P35 -->
+                    <div class="question-block">
+                        <div class="question-text">35. CASO 3: Un estudiante confiesa con temor a su director de grupo que un adulto cercano lo está tocando indebidamente en su casa. ¿Cuál debe ser la actuación inmediata del docente?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P35" value="A"> A) Llamar al adulto señalado para confrontarlo con el niño en la sala de profesores.</label>
+                            <label><input type="radio" name="P35" value="B" data-correct="true"> B) Brindar contención emocional sin interrogar ni revictimizar, activar de inmediato el protocolo de Situación Tipo III ante la rectoría para remitir el caso a ICBF/Comisaría de Familia/Policía de Infancia y Adolescencia y sector salud, y mantener estricta confidencialidad.</label>
+                            <label><input type="radio" name="P35" value="C"> C) Guardar el secreto por respeto a la confianza del niño sin reportarlo a ninguna autoridad.</label>
+                            <label><input type="radio" name="P35" value="D"> D) Esperar a fin de año para ver si la situación mejora.</label>
+                        </div>
+                    </div>
+
+                    <!-- P36 -->
+                    <div class="question-block">
+                        <div class="question-text">36. CASO 4: Un padre de familia acude muy alterado y gritando al colegio porque su hijo tuvo un llamado de atención en clase. Aplicando comunicación asertiva y manejo de situaciones difíciles, ¿cómo debe proceder el docente?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P36" value="A"> A) Responder gritando más fuerte frente a los demás estudiantes.</label>
+                            <label><input type="radio" name="P36" value="B" data-correct="true"> B) Mantener la calma, invitar al padre a un espacio privado, escuchar activamente su preocupación, exponer los hechos de forma objetiva y respetuosa y acordar compromisos centrados en el bienestar del estudiante.</label>
+                            <label><input type="radio" name="P36" value="C"> C) Negarse a atenderlo y sacarlo a la fuerza.</label>
+                            <label><input type="radio" name="P36" value="D"> D) Firmar inmediatamente el retiro del estudiante.</label>
+                        </div>
+                    </div>
+
+                    <!-- P37 -->
+                    <div class="question-block">
+                        <div class="question-text">37. CASO 5: En un colegio se descubre que un grupo de estudiantes creó imágenes falsas ofensivas con inteligencia artificial (deepfakes) usando la foto de una compañera y las difundió en redes. ¿Qué medida institucional procede?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P37" value="A"> A) Restar importancia al hecho porque fueron creadas desde celulares personales.</label>
+                            <label><input type="radio" name="P37" value="B" data-correct="true"> B) Activar la Ruta de Atención Integral (Situación Tipo II/III según el impacto y posible delito informático/violación de imagen), proteger a la víctima, citar a familias, reportar al Comité de Convivencia e implementar talleres de ética y ciudadanía digital.</label>
+                            <label><input type="radio" name="P37" value="C"> C) Confiscar los celulares sin informar a los padres ni al comité.</label>
+                            <label><input type="radio" name="P37" value="D"> D) Publicar las imágenes en la cartelera para dar un ejemplo.</label>
+                        </div>
+                    </div>
+
+                    <!-- P38 -->
+                    <div class="question-block">
+                        <div class="question-text">38. CASO 6: Un estudiante con discapacidad psicosocial y Trastorno por Déficit de Atención recibe burlas constantes de algunos compañeros durante las exposiciones. ¿Qué estrategia articula convivencia e inclusión?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P38" value="A"> A) Eximirlo de asistir al colegio los días de exposiciones.</label>
+                            <label><input type="radio" name="P38" value="B" data-correct="true"> B) Activar la Ruta de Atención Integral contra la discriminación, aplicar ajustes razonables desde el DUA/PIAR (múltiples formas de expresión) y desarrollar círculos de empatía y aprendizaje cooperativo con todo el curso.</label>
+                            <label><input type="radio" name="P38" value="C"> C) Pedirle que tolere las burlas para hacerse más fuerte.</label>
+                            <label><input type="radio" name="P38" value="D"> D) Publicar su diagnóstico médico en la cartelera del aula.</label>
+                        </div>
+                    </div>
+
+                    <!-- P39 -->
+                    <div class="question-block">
+                        <div class="question-text">39. CASO 7: El Comité Escolar de Convivencia decide suspender por diez días a un estudiante sin haberle escuchado sus descargos ni citado a sus padres, argumentando que &#x27;hay testigos&#x27;. ¿Qué vicio legal presenta esta decisión?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P39" value="A"> A) Ninguno, porque el Comité puede sancionar sin escuchar al estudiante.</label>
+                            <label><input type="radio" name="P39" value="B" data-correct="true"> B) Vulnera el derecho fundamental al debido proceso (descargos, contradicción, proporcionalidad y participación de los representantes legales), por lo que la medida carece de validez jurídica.</label>
+                            <label><input type="radio" name="P39" value="C"> C) Solo es inválida si el estudiante tiene menos de siete años.</label>
+                            <label><input type="radio" name="P39" value="D"> D) Es válida únicamente si se publica en redes sociales.</label>
+                        </div>
+                    </div>
+
+                    <!-- P40 -->
+                    <div class="question-block">
+                        <div class="question-text">40. CASO 8: Al diseñar un proyecto institucional de mejoramiento de la convivencia escolar para el año lectivo, ¿qué elemento garantiza que tenga impacto real y sostenible?</div>
+                        <div class="options-group">
+                            <label><input type="radio" name="P40" value="A"> A) Realizar una única charla magistral al inicio del año sin seguimiento.</label>
+                            <label><input type="radio" name="P40" value="B" data-correct="true"> B) Partir de un diagnóstico participativo del clima escolar, integrar acciones de promoción/prevención en el currículo, involucrar a familias y estudiantes, y definir metas e indicadores verificables de seguimiento.</label>
+                            <label><input type="radio" name="P40" value="C"> C) Copiar un reglamento de otro país sin adaptarlo al contexto local.</label>
+                            <label><input type="radio" name="P40" value="D"> D) Limitar el proyecto exclusivamente a comprar cámaras de vigilancia.</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" class="btn-nav" onclick="irA('tab2')"><i class="fas fa-arrow-left"></i> Anterior</button>
+                        <button type="button" class="btn-enviar" id="btnEnviar" onclick="procesarYCalificar()">
+                            <i class="fas fa-paper-plane"></i> Finalizar y Calificar
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- RESULTADO FINAL OCULTO -->
+        <div id="resultadoFinal">
+            <div class="resultado-card">
+                <div id="iconoNota" class="nota-circulo"></div>
+                <h2 style="color: #1f3565; margin-bottom: 12px; font-size: 26px;" id="tituloResultado"></h2>
+                <p style="color: #475569; font-size: 17px; margin-bottom: 25px; line-height: 1.5;" id="detalleResultado"></p>
+                
+                <div style="background: #f8fafc; border-left: 4px solid #1f3565; padding: 16px 20px; border-radius: 6px; font-size: 14.5px; text-align: left; color: #334155; margin-bottom: 30px;">
+                    <i class="fas fa-check-circle" style="color: #10b981; margin-right: 6px;"></i>
+                    Los resultados y el reporte detallado de aciertos fueron guardados en el sistema institucional.
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/573045778728" class="whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script>
+        document.getElementById('fechaActual').valueAsDate = new Date();
+
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("active");
+        }
+
+        function openTab(evt, tabId) {
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            window.scrollTo({ top: document.getElementById('contenedorForm').offsetTop - 60, behavior: 'smooth' });
+        }
+
+        function irA(tabId) {
+            let index = tabId === 'tab1' ? 0 : tabId === 'tab2' ? 1 : 2;
+            document.querySelectorAll('.tab-btn')[index].click();
+        }
+
+        function cerrarModal() {
+            document.getElementById("alertaModal").classList.remove("active");
+        }
+    </script>
+
+    <!-- FIREBASE Y CALIFICACIÓN AUTOMÁTICA -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB_p4Ha6LhDneiqxu-HLFt9G8BRnszH1ho",
+            authDomain: "elite-matriculas.firebaseapp.com",
+            projectId: "elite-matriculas",
+            storageBucket: "elite-matriculas.firebasestorage.app",
+            messagingSenderId: "836674120343",
+            appId: "1:836674120343:web:c4ae124456a764045b97d2"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const NOMBRE_EXAMEN = "Gestión Pedagógica de la Convivencia Escolar, Prevención de Violencias y Resolución de Conflictos";
+        const MAX_INTENTOS = 2;
+        const NOTA_APROBATORIA = 70;
+        const TOTAL_PREGUNTAS = 40;
+
+        window.verificarIntentos = async (cedula) => {
+            const docLimpio = String(cedula || '').trim();
+            const aviso = document.getElementById('avisoIntentos');
+            const btn = document.getElementById('btnEnviar');
+            if (!docLimpio || docLimpio.length < 5) {
+                aviso.innerHTML = '';
+                btn.disabled = false;
+                return true;
+            }
+            aviso.innerHTML = '<div class="aviso-box" style="background:#f1f5f9;color:#475569;">Verificando intentos disponibles...</div>';
+            try {
+                const q = query(
+                    collection(db, "evaluaciones"),
+                    where("documento", "==", docLimpio),
+                    where("examen", "==", NOMBRE_EXAMEN)
+                );
+                const snap = await getDocs(q);
+                const usados = snap.size;
+                if (usados === 0) {
+                    aviso.innerHTML = `<div class="aviso-box aviso-ok"><i class="fas fa-check-circle"></i> Habilitado: <strong>Intento 1 de ${MAX_INTENTOS}</strong> para este examen.</div>`;
+                    btn.disabled = false;
+                    return true;
+                } else if (usados < MAX_INTENTOS) {
+                    const ultimo = snap.docs[snap.docs.length - 1].data();
+                    aviso.innerHTML = `<div class="aviso-box aviso-warn"><i class="fas fa-triangle-exclamation"></i> Ya tienes 1 intento registrado (Puntaje anterior: ${ultimo.puntaje ?? 'N/A'}%). Este será tu <strong>Intento ${usados + 1} de ${MAX_INTENTOS} (último)</strong>.</div>`;
+                    btn.disabled = false;
+                    return true;
+                } else {
+                    aviso.innerHTML = `<div class="aviso-box aviso-block"><i class="fas fa-ban"></i> Límite alcanzado: ya completaste los <strong>${MAX_INTENTOS} intentos permitidos</strong> para este examen.</div>`;
+                    btn.disabled = true;
+                    return false;
+                }
+            } catch (err) {
+                console.error("Error verificando intentos:", err);
+                aviso.innerHTML = '';
+                btn.disabled = false;
+                return true;
+            }
+        };
+
+        window.procesarYCalificar = async function() {
+            const nombre = document.getElementById('nombreEstudiante').value.trim();
+            const profesion = document.getElementById('profesionEstudiante').value.trim();
+            const documento = document.getElementById('documentoEstudiante').value.trim();
+
+            if (!nombre || !profesion || !documento) {
+                alert("Por favor complete sus datos personales (Nombre, Profesión/Área y Documento).");
+                window.scrollTo({ top: document.getElementById('contenedorForm').offsetTop - 60, behavior: 'smooth' });
+                return;
+            }
+
+            let esValido = true;
+            let primerIncompleto = null;
+            document.querySelectorAll('.error-highlight').forEach(el => el.classList.remove('error-highlight'));
+
+            document.querySelectorAll('.question-block').forEach((block) => {
+                const seleccion = block.querySelector('input[type="radio"]:checked');
+                if (!seleccion) {
+                    esValido = false;
+                    block.classList.add('error-highlight');
+                    if (!primerIncompleto) primerIncompleto = block;
+                }
+            });
+
+            if (!esValido) {
+                const tabPadre = primerIncompleto.closest('.tab-content');
+                if (tabPadre && !tabPadre.classList.contains('active')) {
+                    const tabId = tabPadre.id;
+                    const index = tabId === 'tab1' ? 0 : tabId === 'tab2' ? 1 : 2;
+                    document.querySelectorAll('.tab-btn')[index].click();
+                }
+
+                document.getElementById('alertaModal').classList.add('active');
+                setTimeout(() => {
+                    primerIncompleto.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 400);
+                return;
+            }
+
+            const permitido = await window.verificarIntentos(documento);
+            if (!permitido) {
+                alert("Ya alcanzaste el límite máximo de 2 intentos permitidos para esta evaluación.");
+                return;
+            }
+
+            document.getElementById('loadingPdf').classList.add('active');
+
+            let correctas = 0;
+            let reporte = [];
+
+            document.querySelectorAll('.question-block').forEach((block, idx) => {
+                const textoPregunta = block.querySelector('.question-text').innerText;
+                const radioSeleccionado = block.querySelector('input[type="radio"]:checked');
+                const esCorrecta = radioSeleccionado.hasAttribute('data-correct');
+
+                if (esCorrecta) correctas++;
+
+                const radioCorrecto = block.querySelector('input[type="radio"][data-correct="true"]');
+                const textoDado = radioSeleccionado.parentElement.innerText.trim();
+                const textoCorrecto = radioCorrecto ? radioCorrecto.parentElement.innerText.trim() : '';
+
+                reporte.push({
+                    numero: idx + 1,
+                    pregunta: textoPregunta,
+                    respuestaDada: textoDado,
+                    respuestaCorrecta: textoCorrecto,
+                    esCorrecta: esCorrecta
+                });
+            });
+
+            const puntaje = Math.round((correctas / TOTAL_PREGUNTAS) * 100);
+            const estado = puntaje >= NOTA_APROBATORIA ? "Aprobado" : "No Aprobado";
+
+            const payloadExamen = {
+                origen: "Examen",
+                examen: NOMBRE_EXAMEN,
+                nombre: nombre,
+                profesion: profesion,
+                documento: documento,
+                fechaRegistro: serverTimestamp(),
+                puntaje: puntaje,
+                estado: estado,
+                aciertos: correctas,
+                totalPreguntas: TOTAL_PREGUNTAS,
+                reporte: reporte
+            };
+
+            try {
+                await addDoc(collection(db, "evaluaciones"), payloadExamen);
+
+                document.getElementById('loadingPdf').classList.remove('active');
+                document.getElementById('contenedorForm').style.display = 'none';
+                document.getElementById('heroSection').style.display = 'none';
+
+                const divRes = document.getElementById('resultadoFinal');
+                const circulo = document.getElementById('iconoNota');
+                divRes.style.display = 'block';
+
+                circulo.innerText = puntaje + "%";
+                if (estado === "Aprobado") {
+                    circulo.className = "nota-circulo nota-aprobado";
+                    document.getElementById('tituloResultado').innerText = "¡Felicitaciones! Has Aprobado";
+                } else {
+                    circulo.className = "nota-circulo nota-reprobado";
+                    document.getElementById('tituloResultado').innerText = "Evaluación No Aprobada";
+                }
+
+                document.getElementById('detalleResultado').innerText = `Has obtenido ${correctas} aciertos sobre ${TOTAL_PREGUNTAS} preguntas evaluadas. La calificación mínima requerida para aprobar es ${NOTA_APROBATORIA}%.`;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                console.error("Error al guardar en Firebase:", error);
+                document.getElementById('loadingPdf').classList.remove('active');
+                alert("Hubo un inconveniente al registrar la evaluación. Por favor verifica tu conexión a internet.");
+            }
+        };
+
+        document.addEventListener('change', function(e) {
+            if(e.target.type === 'radio') {
+                e.target.closest('.question-block').classList.remove('error-highlight');
+            }
+        });
+    </script>
+</body>
+</html>
